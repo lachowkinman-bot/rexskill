@@ -1,0 +1,3 @@
+category,component,qty_per_order,unit_cost,orders,revenue_per_order,leaked_orders,complaints
+汤面类,防漏餐盒,1,,200,28.00,6,3
+汤面类,密封盖,1,0.40,200,28.00,6,3

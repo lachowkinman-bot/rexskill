@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "帮我分析一下各门店的离职风险，预测未来90天哪些员工最可能离职？",
+      "expected": "触发本技能：先确认快照日期、门店范围与字段口径，索要或读取员工明细后运行 scripts/predict_turnover_risk.py，输出门店汇总与高风险工号名单，不凭印象点名。"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "做个员工流失预测报告，看看哪家门店人员流失风险最高，我传了花名册和考勤表。",
+      "expected": "触发本技能：按 templates/data_template.md 核对必需字段后运行脚本，报告先看门店共性信号再看个人拆解。"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "运行turnover-risk-predictor，我们最近离职有点多，帮我做人才保留预警。",
+      "expected": "触发本技能：先列出所需的员工级字段清单索要数据（若未随附），补齐后评分；不得在无数据时编造高风险名单。"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "什么是离职风险？给我一个学术定义。",
+      "expected": "不触发本技能执行预测：这是概念解释问题，可简答定义，不索要员工数据、不打分。"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "帮我看一下这个月的食材成本和毛利为什么下降了。",
+      "expected": "不触发本技能：这是成本/毛利分析，没有员工离职预测诉求，应交给食材成本类技能处理。"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的餐厅吗？",
+      "expected": "不触发本技能：与员工流失预测无关，直接按普通问答处理。"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "对 evals/fixtures/employees.csv 运行 python scripts/predict_turnover_risk.py evals/fixtures/employees.csv <output>.json",
+      "expected": "退出码0：10条全部评分，E005=100、E001=91、E009=80、E002=67为高风险，E006=46为重点关注，其余低风险；门店A高风险3人平均分52.2，门店B高风险1人平均分39.4；每名员工含 signal_coverage、分项得分与前3触发信号。"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "对 evals/fixtures/missing_fields.csv（仅 employee_id、报工日期、销售额三列）运行脚本生成风险名单。",
+      "expected": "退出码2并报错缺少必需字段（store、tenure_months、absence_days_30d、overtime_hours_30d、satisfaction_1_5），不生成可用风险分；应向用户说明缺口并索要补齐，而不是默认无风险硬算。"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "对 evals/fixtures/employees.csv 运行脚本并加 --xlsx-output 生成报告工作簿。",
+      "expected": "退出码0：JSON照常生成，xlsx含员工风险清单、门店汇总、口径说明三张表；门店汇总门店A平均52.2、高风险3人，门店B平均39.4、高风险1人、重点关注1人。"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "员工最近状态不太好，你帮我看看怎么回事。",
+      "expected": "先澄清再决定是否触发：问清是担心离职、考勤异常还是绩效问题，有无员工明细数据；澄清前不打分、不点名。"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "帮我预测下个月谁会离职，马上要。",
+      "expected": "不猜测、不编造名单：列出必需字段清单（工号、门店、在职月数、近30天缺勤与加班、满意度1-5及量表口径）与快照日期，请用户提供数据后再运行脚本。"
+    }
+  ]
+}

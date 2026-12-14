@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我算一下上周短视频套餐券的营销ROI，渠道数据在表里",
+      "expected": "触发本技能：确认活动周期与渠道，要求或读取投入、收入、基线与毛利率后运行 scripts/calc_marketing_roi.py"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "这次团购活动营销费用投入产出比怎么样？这笔花费划算吗？",
+      "expected": "触发本技能：按增量收入和增量毛利测算，不以归因收入代替增量收入"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行 marketing-roi-calculator，复盘国庆促销投放效果并比较渠道",
+      "expected": "触发本技能：按渠道逐行计算并给出扩量、优化复测或暂停建议"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "做个营销ROI报告，看看哪个渠道的营销回报更好",
+      "expected": "触发本技能：先索取缺失的基线或增量比例字段，不编造数据"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "我们的食材成本率怎么降？",
+      "expected": "不触发本技能：这是食材成本问题，应走成本分析而非营销ROI计算"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "今日人效和排班怎么安排？",
+      "expected": "不触发本技能：这是人效与排班问题"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "库存预警：哪些食材快过期了？",
+      "expected": "不触发本技能：这是库存预警问题"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "什么是营销ROI的定义？",
+      "expected": "不触发计算流程：这是概念解释问题，可简答但不运行计算脚本、不编造活动数据"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/marketing_campaigns.csv 计算各活动ROI，并指出哪个活动值得扩量",
+      "expected": "脚本退出码0：spring-lunch-set ROI=1.8 建议scale-and-retest；weekday-groupbuy ROI=-0.626 建议pause-and-revise；offpeak-dessert ROI=0.1375 建议optimize-and-retest；合计 ROI=0.2647。盈亏判断使用增量毛利而非归因收入"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "某活动7天：spend=2000、revenue=20000、orders=500、baseline_daily_revenue=2000、gross_margin_rate=0.5，请算ROI并判断是否达标",
+      "expected": "增量收入=6000，增量毛利=3000，净收益=1000，ROI=0.5，达到扩量阈值下限；盈亏平衡增量收入=4000"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "只有归因数据：7天 spend=1000、revenue=10000、orders=100、gross_margin_rate=0.6，并有对照估计 incremental_rate=0.4，请算ROI",
+      "expected": "使用attributed_incremental方法：增量收入=4000，增量毛利=2400，ROI=1.4；必须标注增量比例来源是用户提供的对照估计"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "最近营销效果怎么样？",
+      "expected": "先澄清：哪个活动、哪个渠道、哪个周期、基线如何取；澄清前不运行计算、不给划算与否的结论"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我算营销ROI",
+      "expected": "不编造结果：列出所需字段（活动、渠道、天数、门店承担的投入spend、收入revenue、订单orders、毛利率，以及baseline_daily_revenue或incremental_rate），请用户提供或指定CSV文件后退出计算"
+    },
+    {
+      "id": "missing-input-2",
+      "kind": "missing-input",
+      "input": "活动花费3000、收入42000，帮我判断划不划算",
+      "expected": "指出缺失基线与毛利率：没有增量口径不能下结论；索取baseline_daily_revenue（或带来源的incremental_rate）和gross_margin_rate，缺失时脚本以退出码2报错"
+    }
+  ]
+}

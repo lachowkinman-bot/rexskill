@@ -1,0 +1,20 @@
+{
+ "_说明": "台北故宫采集器配置模板（scripts/collect_npm.py）。复制到项目根改名为 <主题>.npm.json 后使用。",
+ "_许可": "100万像素低阶图档 = CC0 免署名；600万像素中阶图档 = CC BY 4.0 需署名（台账会自动写署名串）。",
+ "_可达性": "先跑 python scripts/collect_npm.py --probe；odapi/digitalarchive 被 Cloudflare 拦时本机无法实采，改走 Commons+Met。",
+ "out": "assets/reference",
+ "cap": 6,
+ "sleep": 1.5,
+ "tier": "m",
+ "themes": {
+  "shanshui": [
+   { "subdir": "北宋郭熙", "category": "paintings", "keyword": "早春圖" },
+   { "subdir": "北宋范寬", "category": "paintings", "keyword": "谿山行旅圖" },
+   { "subdir": "傳李成", "category": "paintings", "keyword": "寒林平野圖" },
+   { "subdir": "夏珪", "category": "paintings", "keyword": "溪山清遠" },
+   { "subdir": "趙孟頫", "category": "paintings", "keyword": "鵲華秋色" },
+   { "subdir": "王希孟", "category": "paintings", "keyword": "千里江山" },
+   { "subdir": "李唐", "category": "paintings", "keyword": "江山小景" }
+  ]
+ }
+}

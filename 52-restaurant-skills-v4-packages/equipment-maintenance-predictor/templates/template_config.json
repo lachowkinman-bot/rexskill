@@ -1,0 +1,46 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "设备维护预测工作表（空白模板，表头即结构，无预填真实数据）",
+        "sheets": [
+          { "name": "执行摘要", "type": "summary", "description": "设备总数、高/中/低风险数、逾期数、最先处理项" },
+          { "name": "设备风险清单", "type": "data", "description": "逐台到期日、剩余天数、风险分与等级、告警原因" },
+          { "name": "维护计划", "type": "analysis", "description": "动作、责任角色、期限、备件预检、验收标准" },
+          { "name": "跟踪表", "type": "tracking", "description": "检查点、计划日期、实际完成、偏差、下次评估日期" }
+        ],
+        "formatting": {
+          "header_style": { "fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true },
+          "data_style": { "border": true, "wrap_text": false },
+          "number_format": { "percentage": "0.00%", "decimal": "0.00" }
+        }
+      },
+      "docx": {
+        "description": "设备维护预测报告（空白模板）",
+        "sections": [
+          { "name": "封面", "type": "cover", "required": true },
+          { "name": "执行摘要", "type": "executive_summary", "required": true },
+          { "name": "风险清单", "type": "detailed_analysis", "required": true },
+          { "name": "维护计划", "type": "recommendations", "required": true },
+          { "name": "重复故障复盘", "type": "appendix", "required": false }
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_columns": [
+        "equipment_id", "equipment_type", "install_date",
+        "last_maintenance_date", "failure_count_90d", "downtime_hours_90d"
+      ],
+      "optional_columns": ["store_id", "maintenance_interval_days", "run_hours_90d"],
+      "date_format": "YYYY-MM-DD",
+      "default_interval_days_by_type": {
+        "refrigeration": 90, "cooking": 90, "exhaust_hood": 90,
+        "dishwashing": 90, "hvac": 180, "hot_water": 180, "other": 90
+      }
+    },
+    "quality_checks": {
+      "pre_output": ["必需列与非空值校验", "日期合法性与重复编号校验", "风险分可按公式复算"],
+      "post_output": ["风险清单行数与输入一致", "逾期数与等级计数分开汇报", "计划项有责任角色与验收标准"]
+    }
+  }
+}

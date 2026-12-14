@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "帮我分析一下堂食外卖对比情况，看看两个渠道订单份额和客单价谁高",
+      "expected": "触发本技能：识别为同店堂食与外卖渠道对比，索要带渠道字段的数据和期间，随后运行 scripts/compare_channels.py。"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "上传了本月门店订单数据，帮我做堂食vs外卖顾客偏好对比分析",
+      "expected": "触发本技能：使用用户上传的数据按渠道比较订单、金额与体验指标，结论必须可追溯到脚本输出。"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "做个渠道对比：堂食和外卖哪个订单份额更高？",
+      "expected": "触发本技能：以订单份额回答，并同时报告营收份额与客单价，避免只看单一总量。"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "内外对比一下最近一周的满意度和等待时长",
+      "expected": "触发本技能：先确认一周内两渠道日期覆盖、评分量表与逐渠道等待定义，再运行脚本比较。"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "帮我订外卖",
+      "expected": "不触发本技能：这是下单请求，没有渠道对比分析需求。"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "我想算人效，这个月每个员工创造了多少营业额？",
+      "expected": "不触发本技能：这是人效计算，属于其他技能范畴，不是堂食与外卖渠道对比。"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的，推荐一家餐厅",
+      "expected": "不触发本技能：这是餐厅推荐请求，与门店自有渠道数据对比无关。"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "餐厅营业时间是几点，菜单都有些什么菜？",
+      "expected": "不触发本技能：这是营业信息与菜单查询，没有提供渠道数据也不要求对比分析。"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "运行 scripts/compare_channels.py --input evals/fixtures/sample_channels.json --output-json <临时输出路径>，对比堂食与外卖",
+      "expected": "退出码 0；输出 JSON 中 dine_in 的 orders=720、order_share_pct=46.01、avg_ticket=68.91、avg_rating=4.55，delivery 的 orders=845、order_share_pct=53.99、avg_ticket=42.64；comparison_delivery_minus_dine_in 的 order_share_pp=7.98、avg_ticket_pct=-38.12；warnings 为空数组。"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "运行 scripts/compare_channels.py --input evals/fixtures/sample_orders.json",
+      "expected": "退出码 0 且 mode=order_level；totals 为 orders=8、revenue=276；两渠道各 4 单，top_items 均为饺子数量 3（60%）与牛肉面数量 2（40%）；warnings 提示 rating_n 与 wait_n 小于 30、期间不足 7 天，结论不得外推。"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "输入数据只有堂食行（例如只有一行 堂食 orders=10 revenue=680），运行渠道对比脚本",
+      "expected": "退出码 2；stderr 指出 channel 'delivery' has no rows/orders；不得把缺行当作外卖零需求，也不输出成功结论，应请用户核实并补齐外卖数据。"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "堂食和外卖对比一下",
+      "expected": "不直接给结论：追问数据文件、对比期间、等待时长定义与评分量表，补齐后再运行脚本。"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "帮我分析堂食外卖偏好",
+      "expected": "请用户提供数据文件路径（CSV/TSV/JSON）及期间；不猜测路径、不编造订单或金额数字。用户补数后再触发分析流程。"
+    }
+  ]
+}

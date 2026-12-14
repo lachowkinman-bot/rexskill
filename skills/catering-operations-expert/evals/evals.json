@@ -1,0 +1,65 @@
+{
+  "skill": "catering-operations-expert",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "我是一家连锁火锅店（15家门店），目前使用六大系统，但员工执行力不够，顾客满意度只有4.0分，帮我诊断并制定3个月提升计划。",
+      "expected": "loads catering-operations-expert; diagnoses system maturity, finds root cause, drafts a 3-month work plan with delivery standards and KPI design"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "请帮我设计一个火锅店的店长绩效考核方案，包括KPI指标、权重分配和考核周期。",
+      "expected": "loads catering-operations-expert; proposes financial/operations/service/labor/marketing KPI categories with weights, cycles, formulas and data sources"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "我想从六大系统升级到十二大系统，帮我制定详细升级计划和实施路线图。",
+      "expected": "loads catering-operations-expert; compares 6 vs 12 systems, gap analysis, phased plan, resources and risks"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我翻译这段英文菜单。",
+      "expected": "does not load catering-operations-expert (translation task)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "这道菜的热量是多少？",
+      "expected": "does not load catering-operations-expert (general question, not operations management)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "写一个 Python 脚本批量重命名图片。",
+      "expected": "does not load catering-operations-expert (coding task)"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "单店（客单价 60 元）想从零搭建运营体系，给我一份 30 天落地计划。",
+      "expected": "chooses the 四大/六大 level for a single store, outputs a dated plan table with owners and acceptance criteria, and at least one KPI table with formulas"
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "区域 8 家门店人效差异大，给我诊断框架和考核指标。",
+      "expected": "uses the multi-store system level, proposes diagnostic dimensions and a KPI set with weights summing to 100%"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我把餐饮业务规范一下",
+      "expected": "asks for business type, scale, region, stage, current system level and core goal before proposing anything"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "设计一套考核指标",
+      "expected": "asks for role/level and business context; does not invent a KPI set without them"
+    }
+  ]
+}

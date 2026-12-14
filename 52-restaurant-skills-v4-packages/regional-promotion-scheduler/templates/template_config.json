@@ -1,0 +1,48 @@
+{
+  "schedule_config": {
+    "script": "scripts/build_schedule.py",
+    "defaults": {
+      "max_per_store": 1,
+      "max_per_region": 2,
+      "min_gap_days": 1,
+      "default_prep_lead_days": 7,
+      "search_window_days": 180
+    },
+    "input_columns_required": [
+      "campaign_id",
+      "campaign_name",
+      "region",
+      "stores",
+      "start_date",
+      "end_date",
+      "priority"
+    ],
+    "input_columns_optional": ["prep_lead_days", "inflexible"],
+    "blackout_columns_required": ["date"],
+    "blackout_columns_optional": ["region", "label"],
+    "outputs": {
+      "schedule.csv": "统一排期总表：原定日期、排定日期、状态、平移天数",
+      "conflicts.csv": "冲突与调期记录：触发规则与依据、未解决冲突",
+      "schedule.md": "可读排期报告：汇总、总表、调期说明、未解决冲突",
+      "summary.json": "机器可读汇总：各状态计数、参数、复检冲突、逐场结果"
+    },
+    "xlsx_sheets_if_converted": [
+      "统一排期总表",
+      "冲突与调期记录",
+      "区域周视图"
+    ],
+    "docx_sections_if_converted": [
+      "汇总",
+      "统一排期总表",
+      "冲突与调期记录",
+      "未解决冲突",
+      "跟踪计划"
+    ],
+    "exit_codes": {
+      "0": "全部活动已排定（允许调期）",
+      "2": "输入或参数错误",
+      "3": "输入合法但仍有未解决冲突或无可行档期",
+      "4": "输出写入失败"
+    }
+  }
+}

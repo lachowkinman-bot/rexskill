@@ -1,0 +1,2 @@
+﻿source,date,summary,amount_inflow,amount_outflow,counterpart_accounts,reason,suggested_classification,suggestion_note
+bank_statement,2026-03-21,账户管理费,0.00,67.36,,no journal bank leg with equal amount in date window,bank_fee,摘要含手续费类，按银行手续费核查

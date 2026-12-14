@@ -1,0 +1,378 @@
+{
+  "input": "evals/fixtures/sample_transcripts.csv",
+  "scenarios": [
+    "迎宾入座",
+    "点单推荐",
+    "用餐跟进",
+    "投诉处理",
+    "送别回访",
+    "全流程"
+  ],
+  "summary": {
+    "rows": 5,
+    "mean_total_score": 65.7
+  },
+  "rows": [
+    {
+      "row_id": "F01",
+      "employee_label": "员工A",
+      "scenario": "全流程",
+      "total_score": 100.0,
+      "grade": "A",
+      "evidence_sufficient": true,
+      "evidence_note": "",
+      "dimensions": {
+        "礼貌规范": {
+          "score": 100.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "问候语",
+              "evidence": "您好"
+            },
+            {
+              "cue": "礼貌词",
+              "evidence": "谢谢"
+            },
+            {
+              "cue": "礼貌请求",
+              "evidence": "请问"
+            }
+          ],
+          "missing": []
+        },
+        "需求探询": {
+          "score": 100.0,
+          "weight": 20,
+          "matched": [
+            {
+              "cue": "人数确认",
+              "evidence": "请问几位"
+            },
+            {
+              "cue": "口味偏好",
+              "evidence": "口味"
+            },
+            {
+              "cue": "忌口过敏",
+              "evidence": "忌口"
+            },
+            {
+              "cue": "特殊需求",
+              "evidence": "宝宝椅"
+            }
+          ],
+          "missing": []
+        },
+        "推荐说明": {
+          "score": 100.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "主动推荐",
+              "evidence": "给您推荐"
+            },
+            {
+              "cue": "推荐依据",
+              "evidence": "清淡"
+            },
+            {
+              "cue": "信息说明",
+              "evidence": "口感"
+            },
+            {
+              "cue": "过敏提醒",
+              "evidence": "忌口"
+            }
+          ],
+          "missing": []
+        },
+        "跟进确认": {
+          "score": 100.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "上菜确认",
+              "evidence": "好了"
+            },
+            {
+              "cue": "口味回访",
+              "evidence": "合口味"
+            },
+            {
+              "cue": "需求追加",
+              "evidence": "还需要"
+            }
+          ],
+          "missing": []
+        },
+        "收尾邀请": {
+          "score": 100.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "致谢",
+              "evidence": "谢谢光临"
+            },
+            {
+              "cue": "慢走提醒",
+              "evidence": "请慢走"
+            },
+            {
+              "cue": "再访邀请",
+              "evidence": "欢迎光临，请问几位？这边请，宝宝椅为您准备好了。请问口味上有什么偏好，有忌口或者过敏吗？给您推荐招牌的清蒸鲈鱼，口感清淡，适合老人和小孩，现点现做大概十五分钟。如果您对海鲜过敏我再帮您换一份。菜上齐后请慢用，您尝尝合不合口味？还需要添水随时叫我。谢谢光临，欢迎下次"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "penalties": [],
+      "penalty_deduction": 0,
+      "recommendations": []
+    },
+    {
+      "row_id": "F02",
+      "employee_label": "员工B",
+      "scenario": "点单推荐",
+      "total_score": 45.0,
+      "grade": "D",
+      "evidence_sufficient": true,
+      "evidence_note": "",
+      "dimensions": {
+        "礼貌规范": {
+          "score": 66.7,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "问候语",
+              "evidence": "您好"
+            },
+            {
+              "cue": "礼貌请求",
+              "evidence": "请问"
+            }
+          ],
+          "missing": [
+            "礼貌词"
+          ]
+        },
+        "需求探询": {
+          "score": 25.0,
+          "weight": 20,
+          "matched": [
+            {
+              "cue": "人数确认",
+              "evidence": "请问几位"
+            }
+          ],
+          "missing": [
+            "口味偏好",
+            "忌口过敏",
+            "特殊需求"
+          ]
+        },
+        "推荐说明": {
+          "score": 50.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "主动推荐",
+              "evidence": "给您推荐"
+            },
+            {
+              "cue": "信息说明",
+              "evidence": "味道"
+            }
+          ],
+          "missing": [
+            "推荐依据",
+            "过敏提醒"
+          ]
+        }
+      },
+      "penalties": [],
+      "penalty_deduction": 0,
+      "recommendations": [
+        "[礼貌规范] 适当使用谢谢/感谢，如“谢谢您告诉我”。",
+        "[需求探询] 询问口味偏好，如“您能吃辣吗，口味偏清淡还是重一点？”",
+        "[需求探询] 点单前确认忌口与过敏，避免推荐后返工或发生风险。",
+        "[需求探询] 主动确认用餐场景的特殊需求，如宝宝椅、安静位置。",
+        "[推荐说明] 说明推荐依据，如“这道适合老人和小孩，口味清淡”。",
+        "[推荐说明] 推荐时提醒主要配料与过敏原，如“这道含有花生，您看可以吗？”"
+      ]
+    },
+    {
+      "row_id": "F03",
+      "employee_label": "员工C",
+      "scenario": "投诉处理",
+      "total_score": 0.0,
+      "grade": "D",
+      "evidence_sufficient": true,
+      "evidence_note": "",
+      "dimensions": {
+        "礼貌规范": {
+          "score": 33.3,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "问候语",
+              "evidence": "您好"
+            }
+          ],
+          "missing": [
+            "礼貌词",
+            "礼貌请求"
+          ]
+        },
+        "问题处理": {
+          "score": 0.0,
+          "weight": 20,
+          "matched": [],
+          "missing": [
+            "倾听复述",
+            "共情致歉",
+            "立即行动",
+            "替代方案",
+            "跟进闭环"
+          ]
+        }
+      },
+      "penalties": [
+        {
+          "type": "推诿归因",
+          "evidence": "不关我事",
+          "points": 15
+        },
+        {
+          "type": "冷处理表述",
+          "evidence": "等着吧",
+          "points": 10
+        }
+      ],
+      "penalty_deduction": 25,
+      "recommendations": [
+        "[礼貌规范] 适当使用谢谢/感谢，如“谢谢您告诉我”。",
+        "[礼貌规范] 用请字句式提出请求，如“请问几位”“请稍等”。",
+        "[问题处理] 先复述并确认顾客的问题，如“我理解您是说上错菜了”。",
+        "[问题处理] 明确致歉，如“让您久等了，实在抱歉”。",
+        "[问题处理] 说明立即行动，如“我马上联系后厨确认”。",
+        "[问题处理] 给出可执行的替代方案，如“换一份不辣的重新为您上”。",
+        "[问题处理] 承诺并确认处理结果，形成闭环，如“做好第一时间告诉您”。",
+        "[推诿归因] 不要归因推诿；先认领问题：“我来帮您处理，我先确认清楚。”",
+        "[冷处理表述] 避免冷处理；给出时间预期和下一步动作。"
+      ]
+    },
+    {
+      "row_id": "F04",
+      "employee_label": "员工D",
+      "scenario": "投诉处理",
+      "total_score": 100.0,
+      "grade": "A",
+      "evidence_sufficient": true,
+      "evidence_note": "",
+      "dimensions": {
+        "礼貌规范": {
+          "score": 100.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "问候语",
+              "evidence": "您好"
+            },
+            {
+              "cue": "礼貌词",
+              "evidence": "谢谢"
+            },
+            {
+              "cue": "礼貌请求",
+              "evidence": "请稍等"
+            }
+          ],
+          "missing": []
+        },
+        "问题处理": {
+          "score": 100.0,
+          "weight": 20,
+          "matched": [
+            {
+              "cue": "倾听复述",
+              "evidence": "我理解"
+            },
+            {
+              "cue": "共情致歉",
+              "evidence": "让您久等"
+            },
+            {
+              "cue": "立即行动",
+              "evidence": "马上"
+            },
+            {
+              "cue": "替代方案",
+              "evidence": "换一"
+            },
+            {
+              "cue": "跟进闭环",
+              "evidence": "告诉您"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "penalties": [],
+      "penalty_deduction": 0,
+      "recommendations": []
+    },
+    {
+      "row_id": "F05",
+      "employee_label": "员工E",
+      "scenario": "用餐跟进",
+      "total_score": 83.3,
+      "grade": "B",
+      "evidence_sufficient": true,
+      "evidence_note": "",
+      "dimensions": {
+        "礼貌规范": {
+          "score": 66.7,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "问候语",
+              "evidence": "您好"
+            },
+            {
+              "cue": "礼貌请求",
+              "evidence": "请慢用"
+            }
+          ],
+          "missing": [
+            "礼貌词"
+          ]
+        },
+        "跟进确认": {
+          "score": 100.0,
+          "weight": 15,
+          "matched": [
+            {
+              "cue": "上菜确认",
+              "evidence": "您的菜"
+            },
+            {
+              "cue": "口味回访",
+              "evidence": "合口味"
+            },
+            {
+              "cue": "需求追加",
+              "evidence": "还需要"
+            }
+          ],
+          "missing": []
+        }
+      },
+      "penalties": [],
+      "penalty_deduction": 0,
+      "recommendations": [
+        "[礼貌规范] 适当使用谢谢/感谢，如“谢谢您告诉我”。"
+      ]
+    }
+  ]
+}

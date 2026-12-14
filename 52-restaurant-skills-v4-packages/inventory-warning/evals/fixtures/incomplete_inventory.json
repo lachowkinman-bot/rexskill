@@ -1,0 +1,5 @@
+{
+  "items": [
+    {"sku": "SKU-001", "item_name": "冷鲜鸡胸肉（示例）", "opening_qty": 50, "inbound_qty": 100, "consumed_qty": 120, "prev_consumed_qty": 80}
+  ]
+}

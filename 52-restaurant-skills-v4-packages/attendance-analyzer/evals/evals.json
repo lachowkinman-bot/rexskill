@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "运行 attendance-analyzer，帮我分析这家单店的人效",
+      "expected": "触发本技能：索取或接收考勤 CSV（含 date、employee_id、scheduled_hours、actual_hours），先跑 validator 再算人效，不在无数据时编造数值。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "帮我分析一下人效情况：我上传了一周排班工时和实际工时，看看加班和缺勤",
+      "expected": "触发本技能：按排班 vs 实际工时对账，逐行取正差额汇总加班/短缺，并单独报缺勤。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "做个人效报告，我想看每小时营业额和员工工时效率，数据在下面这张表里（附考勤 CSV）",
+      "expected": "触发本技能：日级营业额先按日去重后算 revenue/actual labor hour，并同时报 revenue/scheduled hours，注明分母。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "最近半个月考勤怎么样？周末总是加班，这正常吗？（附两周考勤数据）",
+      "expected": "触发本技能：按日拆分周末与工作日，定位加班集中日，再做 5Why 诊断并给复测方案。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是人效？人效的定义和概念是什么？",
+      "expected": "不触发数据分析流程：简短解释人效概念（营业额/工时）即可，不索要文件、不编造门店数值。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我订个外卖，附近有什么好吃的餐厅？",
+      "expected": "不触发：与考勤/工时分析无关，正常回复用餐推荐或说明无法代订。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我核算这道菜的食材成本和毛利率",
+      "expected": "不触发本技能：这是食材成本核算问题，应归属成本类技能，不用考勤口径回答。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，餐厅几点开门？",
+      "expected": "不触发：无考勤数据、无分析意图，按普通问答处理。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "python scripts/analyze_attendance.py --input evals/fixtures/sample_attendance.csv",
+      "expected": "退出码 0。records=21，周期 2026-06-01 至 2026-06-07 共 7 天，completeness_pct=100。总排班 140 小时、实际 138 小时、净差 -2、加班 7 小时（逐行正差额）、短缺 9 小时、缺勤 8 小时；营业额按日去重合计 67300，每实际工时营业额 487.68。EMP002 缺勤 8 小时集中于 2026-06-07，2026-06-05 三人加班合计 5 小时为加班峰值日。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "python scripts/validator.py --input evals/fixtures/missing_columns.csv",
+      "expected": "退出码 2，verdict passed=false，error 指明缺少必需列 scheduled_hours。不得绕过验证下结论，应请用户补排班工时列后重传。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "python scripts/analyze_attendance.py --input evals/fixtures/sample_attendance.csv --output out/summary.json",
+      "expected": "退出码 0，写出 out/summary.json 并回读校验通过：JSON 含 totals 与 per_employee/per_date，文件大小>0，数值为执行用例 1 的同一口径（排班 140、实际 138、加班 7）。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我看看最近人效怎么样",
+      "expected": "先澄清再分析：询问数据周期、是否含营业额列、实际工时是否含休息时间；拿到数据前不给数值结论。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我分析考勤",
+      "expected": "不猜路径不编数据：请用户上传 CSV/XLSX 或粘贴表格，并列明必需列 date、employee_id、scheduled_hours、actual_hours（建议至少 7 天含周末），提醒用工号脱敏真实姓名。"
+    }
+  ]
+}

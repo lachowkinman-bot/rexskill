@@ -1,0 +1,24 @@
+{
+  "skill_name": "emergency-plan-generator",
+  "output_format": "emergency_plan.md + action_checklist.csv + run_summary.json",
+  "assertions": {
+    "format_assertions": [
+      {"id": "A1", "name": "文件存在", "type": "file_exists", "expected": true, "description": "三个输出文件必须存在且非空"},
+      {"id": "A2", "name": "Markdown预案存在", "type": "file_format", "expected_format": ".md", "description": "必须包含 emergency_plan.md"},
+      {"id": "A3", "name": "清单CSV存在", "type": "file_format", "expected_format": ".csv", "description": "必须包含 action_checklist.csv 且有表头行和数据行"}
+    ],
+    "content_assertions": [
+      {"id": "B1", "name": "包含场景与严重程度", "type": "has_section", "expected": "## 场景与严重程度"},
+      {"id": "B2", "name": "包含岗位与替补", "type": "has_section", "expected": "## 岗位与替补"},
+      {"id": "B3", "name": "包含升级阈值", "type": "has_section", "expected": "## 升级阈值"},
+      {"id": "B4", "name": "包含通讯与离线联系", "type": "has_section", "expected": "## 通讯与离线联系"},
+      {"id": "B5", "name": "包含复盘", "type": "has_section", "expected": "## 复盘"},
+      {"id": "B6", "name": "无未解决占位符", "type": "no_placeholder", "description": "不得残留 [待填写]、[输入]、XX% 一类占位标记"}
+    ],
+    "quality_assertions": [
+      {"id": "C1", "name": "峰值计算正确", "type": "recomputed_peak", "description": "scripts/validator.py 校验标题齐全；峰值与缺员在 run_summary.json 中可复算"},
+      {"id": "C2", "name": "假设显式标注", "type": "assumptions_present", "description": "服务能力、座位数等假设必须写入 run_summary.json 的 assumptions 并在预案中回显"},
+      {"id": "C3", "name": "输入错误显式失败", "type": "exit_code_2", "description": "缺文件或缺列时脚本以退出码 2 报错，不生成半成品预案"}
+    ]
+  }
+}

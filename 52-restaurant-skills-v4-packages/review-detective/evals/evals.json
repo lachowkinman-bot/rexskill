@@ -1,0 +1,77 @@
+{
+  "skill": "review-detective",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "运行review-detective，自动分析昨日差评关键词",
+      "expected": "loads review-detective; asks for or reads yesterday's bad-review data and starts keyword/theme analysis"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "帮我分析一下餐厅评价，昨天差评都集中在哪些问题上？",
+      "expected": "loads review-detective to analyze negative reviews by keyword/theme with evidence quotes (redacted)"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "评论侦探：做个评价分析报告，看看最近差评是出餐慢还是服务态度问题",
+      "expected": "loads review-detective; groups reviews into themes (等待/服务/口味/卫生等), counts and shares, then 5Why root-cause analysis under 服务补救体系"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "评价挖掘：把我上传的差评表整理成 .docx 报告和 .xlsx 数据表",
+      "expected": "loads review-detective and produces .docx/.xlsx deliverables from the uploaded review file"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是差评？差评分析的理论和定义是什么？",
+      "expected": "does not load review-detective (concept/definition question, no review data to analyze)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我订外卖，附近有什么好吃的，餐厅营业时间是几点？",
+      "expected": "does not load review-detective (ordering/recommendation question, unrelated)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我算一下人效和食材成本，做一份库存预警日报",
+      "expected": "does not load review-detective (other restaurant skills: labor efficiency / inventory, not review analysis)"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "把这家店的好评润色成营销文案，发朋友圈宣传",
+      "expected": "does not load review-detective (positive-review copywriting, not negative-review keyword diagnosis)"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "用 examples/sample_bad_reviews.csv 跑一次昨日差评分析，输出 .xlsx 和 .docx",
+      "expected": "runs scripts/validator.py (exit 0 on the fixture apart from a redaction warning), then scripts/executor.py; reports sample size N, theme counts and shares (等待/出餐慢 and 服务态度 tie highest at 5 of 15 in the fixture; themes overlap so shares can sum over 100%), keyword frequencies, redacted evidence quotes, platform breakdown, 5Why for the top theme, and short/medium/long actions; outputs a real .xlsx (概览/主题统计/关键词/证据摘录/原始数据 sheets) and .docx report matching evals/fixtures/assertions.json A1-A4/B1-B4"
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "我贴了10条1-2星差评（没有platform字段，日期只写了昨天），帮我归因并给改进清单",
+      "expected": "accepts pasted text plus the CSV/JSON fixture path examples/sample_bad_reviews.csv as the file equivalent; states the missing platform/date fields and the small-sample limits instead of inventing them, counts themes by reviews hit (not stars alone), cites redacted evidence per theme, and gives owner/timing actions verifiable against assertions C1-C3"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我看看评价怎么样，最近口碑不太好",
+      "expected": "asks clarifying questions before analyzing: which platform(s), which date range (yesterday vs last 7 days), negative-only or all reviews, and where the data file/text is; does not fabricate a report from no data"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "运行review-detective",
+      "expected": "asks the user to upload a .csv/.xlsx/.json review file or paste review text, listing required fields date/rating/review_text (platform optional), and shows the sample format in examples/sample_bad_reviews.csv; runs no analysis until input arrives"
+    }
+  ]
+}

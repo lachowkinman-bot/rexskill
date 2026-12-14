@@ -1,0 +1,38 @@
+{
+  "template_config": {
+    "skill": "recruitment-channel-compare",
+    "output_formats": {
+      "xlsx": {
+        "description": "Excel数据分析表（空白模板 template.xlsx，含以下工作表）",
+        "sheets": ["执行摘要", "原始数据", "分析结果", "改进方案", "跟踪表"],
+        "raw_data_columns": ["period", "store", "channel", "applicants", "interviews", "offers", "hires", "spend", "retained_90d"],
+        "result_columns": ["channel", "applicants", "interviews", "offers", "hires", "interview_rate", "offer_rate", "hire_rate_from_offer", "overall_yield", "cost_per_hire"]
+      },
+      "docx": {
+        "description": "Word分析报告（空白模板 template.docx）",
+        "sections": ["口径说明", "执行摘要", "各渠道漏斗对比", "成本与留存", "根因拆分", "改进清单", "跟踪与复查安排", "附录：数据来源与脚本输出"]
+      },
+      "pptx": {
+        "description": "PPT汇报演示（空白模板 template.pptx）",
+        "slides": ["招聘渠道效率对比", "口径说明", "各渠道漏斗对比", "成本与留存", "根因拆分", "改进清单", "跟踪与复查安排"]
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["channel", "applicants", "interviews", "offers", "hires"],
+      "optional_columns": ["period", "store", "spend", "retained_90d", "avg_days_to_hire"],
+      "funnel_rule": "汇总后 投递>=面试>=offer>=入职",
+      "low_sample_threshold_applicants": 30,
+      "retention_note": "未满90天的批次留空，不填0"
+    },
+    "script": {
+      "path": "scripts/compare_channels.py",
+      "required_args": ["--input", "--output"],
+      "optional_args": ["--detail-output"],
+      "exit_codes": {"success": 0, "input_error": 2, "output_error": 3}
+    },
+    "quality_checks": {
+      "pre_output": ["口径已写明", "必需列与非负整数校验", "汇总漏斗守恒校验", "小样本与费用口径完整性警告"],
+      "post_output": ["退出码为0", "输出JSON可回读且总计自洽", "明细CSV行数核对"]
+    }
+  }
+}

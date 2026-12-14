@@ -1,0 +1,26 @@
+{
+  "scenarios": [
+    {
+      "scenario": "合成示例-全面翻新含停业20天",
+      "renovation_capex": 600000,
+      "incremental_monthly_revenue": 80000,
+      "incremental_gross_margin_pct": 0.35,
+      "incremental_monthly_opex": 12000,
+      "closure_days": 20,
+      "baseline_daily_gross_profit": 1500,
+      "evaluation_horizon_months": 36,
+      "annual_discount_rate": 0.08
+    },
+    {
+      "scenario": "合成示例-仅厨房升级不停业",
+      "renovation_capex": 180000,
+      "incremental_monthly_revenue": 45000,
+      "incremental_gross_margin_pct": 0.33,
+      "incremental_monthly_opex": 5000,
+      "closure_days": 0,
+      "baseline_daily_gross_profit": 0,
+      "evaluation_horizon_months": 24,
+      "annual_discount_rate": 0.08
+    }
+  ]
+}

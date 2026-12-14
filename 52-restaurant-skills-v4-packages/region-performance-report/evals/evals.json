@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我做区域经理周报，把我们区10家门店的人效排个名，这是本周的营业额和在岗人数表。",
+      "expected": "应触发本技能：确认周期与同口径分母后运行 scripts/rank_stores.py，输出排名 CSV 与 Markdown 周报，并解读最高/最低门店与区域中位差距。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "区域业绩汇报一下，看看10家店这周谁的人效最高、谁拖后腿了。",
+      "expected": "应触发本技能：按营业额/在岗人数或营业额/总工时计算人效排名，用相对区域中位而非营业额绝对值下结论。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行 region-performance-report，我上传了门店周数据文件。",
+      "expected": "应触发本技能：读取上传文件、校验必需字段、运行排名脚本并生成可交付报告。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "这是10家门店的总工时和营业额，做一份多店人效排名和区域经营汇总。",
+      "expected": "应触发本技能：全区统一使用总工时作分母计算每小时人效，不得与人数口径混排。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是区域业绩？给一个定义就行。",
+      "expected": "不应触发：这是概念定义查询，没有提供门店数据、也不要求生成排名或周报。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我排一下这家直营店明天的小时工排班。",
+      "expected": "不应触发：这是单店排班问题，属于单店人力排班场景，不是区域多店人效排名。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的，推荐一家适合团建的餐厅。",
+      "expected": "不应触发：这是餐厅推荐，与区域门店经营数据无关。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "帮我查一下这家店的库存还够不够下周用。",
+      "expected": "不应触发：这是库存预警场景，不是区域人效排名或经理周报。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/stores_week.csv（虚构的10家门店周数据）生成区域经理周报并排名。",
+      "expected": "运行 python scripts/rank_stores.py evals/fixtures/stores_week.csv --period 示例周 应以退出码 0 生成排名 CSV 与 Markdown 报告：人效=营业额/在岗人数，区域中位人效 7000.00，门店07 以 8000.00 居首、门店05 以 4000.00 末位；营业额最高的门店04（210000）人效只有 6000.00、排名第8，不得误报为效率最高。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/missing_denominator.csv 生成人效排名（该文件只有门店名和营业额）。",
+      "expected": "运行脚本应以退出码 2 报错并指出缺少人力分母列 staff_count 或 work_hours，不得猜测人数、不得生成排名；提示用户补齐数据后重试。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "用 evals/fixtures/stores_week.csv 并结合其中 prev_revenue，说明哪几家营业额在涨但人效低于区域中位。",
+      "expected": "报告应同时给出人效排名、相对中位差距与营业额环比：如门店04营业额环比 +6.1% 但人效 6000.00 低于中位 7000.00（-14.3%），门店09营业额环比 +8.7% 但人效仅 5000.00；不得只看营业额涨幅判断效率改善。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我看看区域情况怎么样。",
+      "expected": "先澄清再执行：询问要看哪几家门店、数据周期和人力口径（在岗人数还是总工时），不要凭一句话编造门店、数字或排名。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "做一份区域经理周报。",
+      "expected": "不直接生成报告：列出缺失的必需输入（每家门店的营业额、在岗人数或总工时、统计周期），给出底表字段清单请用户提供，禁止编造任何门店数字。"
+    }
+  ]
+}

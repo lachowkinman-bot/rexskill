@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "我想开一家面馆，帮我比较三个候选铺面的人流和消费力，选哪个点位？",
+      "expected": "触发 location-analyzer；先收集每个点位的人流、目标客群占比、客单、租金、面积、竞品与转化率，非齐全不猜数。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "运行 location-analyzer，分析这三个门店选址，数据在表里。",
+      "expected": "触发 location-analyzer 并进入点位评分流程，输出排序、评级与红旗。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "这个铺面值不值得开？门口每天约9000人路过，但附近同类竞品有6家，租金占比会不会太高？",
+      "expected": "触发 location-analyzer；识别高总人流低有效人流与租金占比风险，要求目标客群、客单与转化率数据再评分。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "做个选址分析：A点位日均人流5200，B点位1800，帮我看看哪个消费力更匹配上班族正餐。",
+      "expected": "触发 location-analyzer；按有效人流与消费力而非总人流比较两点位。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？",
+      "expected": "不触发 location-analyzer，不做选址分析，按天气问题正常回答。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我订外卖，附近有什么好吃的？餐厅今天营业到几点？",
+      "expected": "不触发 location-analyzer；这是就餐/营业信息问题，不是候选铺面选址评估。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我算一下这个月的人效和食材成本，再看看库存预警。",
+      "expected": "不触发 location-analyzer；这是人效、成本、库存类问题，应走对应技能。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "给我看看今天的日报怎么样？",
+      "expected": "不触发 location-analyzer；日报问题没有候选点位与选址决策诉求。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/candidate_sites.csv 跑 scripts/location_score.py，输出 JSON 和 Markdown 并排序。",
+      "expected": "退出码 0；输出文件实际生成且非空；排序为 S01主街口 80分(优先验证) > S02社区底商 71分(可谈判) > S03车站枢纽点 38分(不建议)；S03须标注租金占比约46%与目标客群占比<0.35红旗。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/bad_missing_columns.csv 跑 scripts/location_score.py。",
+      "expected": "退出码 1；标准错误点名缺失的必填列(avg_spend、rent_monthly、area_sqm、competitors_500m、conversion_rate)；不生成误导性报告，不猜数补齐。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "脚本的输入文件不存在时跑 scripts/location_score.py --input 不存在的路径.csv --output-json out.json。",
+      "expected": "退出码 2；标准错误说明输入文件未找到；不生成 out.json。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "这个位置怎么样？",
+      "expected": "不直接评分；追问是哪个候选铺面、业态与统计口径，并索要必填点位字段(人流、目标客群、客单、租金、面积、竞品、转化率)。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我选址。",
+      "expected": "不猜点位数据、不凭空推荐铺面；列出需要用户提供的候选点位表字段与统计口径，拿到数据后再用 scripts/location_score.py 评分。"
+    }
+  ]
+}

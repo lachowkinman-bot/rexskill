@@ -1,0 +1,4 @@
+campaign,channel,days,spend,revenue,orders,baseline_daily_revenue,baseline_daily_orders,gross_margin_rate
+spring-lunch-set,short-video-coupon,7,3000,42000,1400,4000,133,0.60
+weekday-groupbuy,group-buying-platform,7,5000,30000,900,3800,127,0.55
+offpeak-dessert,in-store-poster,14,1200,21000,700,1350,45,0.65

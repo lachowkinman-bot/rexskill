@@ -1,0 +1,86 @@
+{
+  "skill": "strategic-consulting-analysis",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "用波特五力分析这个行业",
+      "expected": "loads strategic-consulting-analysis; confirms the target industry and analysis object first, then reads references/frameworks/porter_five_forces.md and rates the five forces with sourced drivers, not generic prose"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "给我一份 MBB 风格的商业计划书（电商行业，面向某示例企业）",
+      "expected": "loads strategic-consulting-analysis; confirms industry/target/decision question/output form, generates a report outline (e.g. via scripts/generate_outline.py), and follows references/delivery_standards.md for structure and tables"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "SWOT 分析：一家连锁餐饮品牌",
+      "expected": "loads strategic-consulting-analysis; reads references/frameworks/swot.md and references/industries/catering.md (key indicators such as turnover rate and spend per customer), and asks for the missing internal data instead of inventing facts"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "用平衡计分卡帮酒店集团做战略解码，设四个维度的 KPI",
+      "expected": "loads strategic-consulting-analysis; reads references/frameworks/balanced_scorecard.md and references/industries/hospitality.md, then designs financial/customer/internal-process/learning KPIs grounded in hospitality metrics"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我修复这段 Python 代码的报错",
+      "expected": "does not load strategic-consulting-analysis (pure coding task, no strategy-analysis object)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "把这段英文报告翻译成中文",
+      "expected": "does not load strategic-consulting-analysis (translation only; no new analysis requested)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我润色一下这篇散文的结尾",
+      "expected": "does not load strategic-consulting-analysis (writing polish, no industry/company analysis)"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "解释一下什么是国内生产总值 GDP",
+      "expected": "does not load strategic-consulting-analysis (general knowledge question, no target industry or company to analyse)"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "运行确定性大纲脚本生成一份电商报告大纲（不依赖 Node 或 Office），框架选 SWOT 与波特五力，输出到文件。",
+      "command": "python scripts/generate_outline.py --industry ecommerce --target 示例企业 --frameworks swot,porter --output outline.md",
+      "expected": "exit code 0; outline.md is created containing '# 示例企业战略分析报告大纲', sections for 执行摘要/行业分析/SWOT分析/波特五力分析/战略建议/风险与应对/附录, markdown tables with [待填] cells and no invented numbers or dates"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用中文行业名和 JSON 格式再跑一次大纲脚本，确认别名归一与结构化输出。",
+      "command": "python scripts/generate_outline.py --industry 餐饮 --target 示例餐饮品牌 --frameworks pestle --format json",
+      "expected": "exit code 0; stdout is valid JSON with industry.key='catering', industry.name='餐饮', one framework pestle with its six dimensions, and the fixed sections list"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "大纲脚本的参数校验失败路径：缺目标、空目标、未知行业、未知框架应被拒绝且不产生输出。",
+      "command": "python scripts/generate_outline.py --industry ecommerce; python scripts/generate_outline.py --industry ecommerce --target \"\"; python scripts/generate_outline.py --industry aviation --target 示例企业; python scripts/generate_outline.py --industry ecommerce --target 示例企业 --frameworks swot,bogus",
+      "expected": "every invocation exits with code 2 and an argparse error naming the offending argument; no outline is written in any of the four runs"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我做个战略分析",
+      "expected": "loads the skill but asks clarifying questions before analysing: which industry, which company/business, which decision this supports, what output form, and what data is already available; does not pick a framework or invent a target"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "用波特五力分析一下，写份报告",
+      "expected": "asks for the missing essentials instead of guessing: industry, analysis object (company/business), decision question, output form and output path; does not fabricate numbers and does not assume example data or a default industry"
+    }
+  ]
+}

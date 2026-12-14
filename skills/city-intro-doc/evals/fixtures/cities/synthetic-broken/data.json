@@ -1,0 +1,28 @@
+{
+  "name": "示例城（合成坏例）",
+  "series": "示例城 · 合成坏例",
+  "bbox": [
+    0,
+    0,
+    10,
+    10
+  ],
+  "chapters": [
+    {
+      "idx": 0,
+      "id": "ch00",
+      "name": "章0",
+      "en": "CHAPTER 0",
+      "dur": 5,
+      "mode": "opening",
+      "captions": [
+        [
+          0,
+          3,
+          "合成坏例。",
+          "Broken."
+        ]
+      ]
+    }
+  ]
+}

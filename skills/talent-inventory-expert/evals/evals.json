@@ -1,0 +1,65 @@
+{
+  "skill": "talent-inventory-expert",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "我要对 3 位店长做晋升评估，看谁适合当区域经理",
+      "expected": "loads talent-inventory-expert and applies the 战役层 capability model"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "楼面员工流失严重，帮我识别哪些人值得保留培养",
+      "expected": "loads talent-inventory-expert and applies the 执行层 inventory method"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "做一次年度人才盘点，用九宫格输出人才地图",
+      "expected": "loads talent-inventory-expert"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我算一下这个月工资表",
+      "expected": "does not load talent-inventory-expert (payroll calculation)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "写一份新员工入职培训课件大纲",
+      "expected": "does not load talent-inventory-expert (training content creation)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "招聘渠道哪个更划算？",
+      "expected": "does not load talent-inventory-expert (recruitment channel analysis)"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "给一位有 6 个月业绩数据、360 评估和 2 条行为观察记录的店长做九宫格定位。",
+      "expected": "scores the 7 dimensions with STAR evidence, justifies the 9-box position from performance and potential, and outputs the personal profile template"
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "盘点 20 名楼面员工，只有神秘顾客评分和上级印象。",
+      "expected": "flags missing evidence instead of defaulting scores, proposes a lightweight data collection step, and marks uncertain items 待补证"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我盘一下团队",
+      "expected": "asks for scope (positions, headcount), goal (promotion/training/succession) and available data before scoring"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "做人才盘点",
+      "expected": "asks for the employee data and the inventory objective, and explains what data is needed"
+    }
+  ]
+}

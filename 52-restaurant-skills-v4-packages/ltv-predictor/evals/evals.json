@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "T01",
+      "kind": "trigger",
+      "input": "帮我预测一下会员的客户生命周期价值，交易明细在顾客CSV里",
+      "expected": "触发本技能：确认贡献口径、预测期与折现率后运行 scripts/predict_ltv.py 交易模式，不能在无数据时编造数值"
+    },
+    {
+      "id": "T02",
+      "kind": "trigger",
+      "input": "计算CLV，并按新客和老客分层比较未来12个月的贡献",
+      "expected": "触发本技能：按队列与分层报告历史贡献、未来贡献和观察窗，单订单顾客单独标出"
+    },
+    {
+      "id": "T03",
+      "kind": "trigger",
+      "input": "最近LTV怎么样？能用订单明细算顾客价值和复购情况吗",
+      "expected": "触发本技能：索要或读取订单明细后按合并月留存测算，说明留存分子分母与数据时间范围"
+    },
+    {
+      "id": "T04",
+      "kind": "trigger",
+      "input": "运行ltv-predictor，看看这批会员值多少钱、还能带来多少贡献",
+      "expected": "触发本技能：走交易模式，先验数据口径再出每客CSV与汇总JSON"
+    },
+    {
+      "id": "N01",
+      "kind": "no-trigger",
+      "input": "什么是LTV？给个定义就行，不要算数据",
+      "expected": "不触发本技能：按普通知识问答给出概念说明，不运行预测脚本、不虚构门店数字"
+    },
+    {
+      "id": "N02",
+      "kind": "no-trigger",
+      "input": "帮我算门店人效和坪效，这个月跟上个月比怎么样",
+      "expected": "不触发本技能：这是人效/坪效类技能的范围，不应套用顾客生命周期价值口径"
+    },
+    {
+      "id": "N03",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的",
+      "expected": "不触发本技能：与顾客价值预测无关的日常问题"
+    },
+    {
+      "id": "N04",
+      "kind": "no-trigger",
+      "input": "帮我看看这个月的食材成本率和库存预警",
+      "expected": "不触发本技能：这是成本/库存类技能范围，不以顾客维度算LTV"
+    },
+    {
+      "id": "E01",
+      "kind": "execution",
+      "input": "用 evals/fixtures/customers.csv 运行 scripts/predict_ltv.py，预测期3个月、年折现率0，核对C001的未来贡献",
+      "expected": "退出码0并重读输出核对行数；合并月留存0.6（分子3/分母5）、因子1.176；C001月均贡献40、未来贡献47.04、合计LTV 167.04；C004标记single_order单独看待"
+    },
+    {
+      "id": "E02",
+      "kind": "execution",
+      "input": "只有汇总指标：单均金额80、月均2单、贡献率0.35、月留存0.7，预测12个月，过去6个月按同一月均",
+      "expected": "用汇总模式运行：月贡献56.00、留存因子2.301037、未来贡献128.86、历史336.00、合计LTV 464.86，折现率0及各假设须写明"
+    },
+    {
+      "id": "E03",
+      "kind": "execution",
+      "input": "用 evals/fixtures/customers_missing_amount.csv 跑交易模式预测LTV",
+      "expected": "脚本退出码2并指出缺失列amount及期望表头，不生成结果、不引用任何LTV数字；修复数据列后再重跑"
+    },
+    {
+      "id": "A01",
+      "kind": "ambiguous",
+      "input": "看看LTV",
+      "expected": "先澄清再执行：询问数据文件或汇总指标、贡献口径与预测期；未确认前不猜测留存率或贡献率、不出数字"
+    },
+    {
+      "id": "M01",
+      "kind": "missing-input",
+      "input": "预测LTV",
+      "expected": "不运行脚本：向用户索要交易明细（customer_id、order_date、金额及贡献字段）或汇总指标（单均金额、月均单数、贡献率、月留存），并说明缺哪项、为什么需要"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我预测明天要买多少番茄和猪肉，过去两周的每日用量表和当前库存都在附件里",
+      "expected": "应触发本技能：索取或读取历史用量与库存文件，按同星期基线计算明日各食材建议采购量，并说明目标日期、置信度与警告，不凭空给数字。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "运行purchase-predictor，目标日期2026-06-15，按样本历史算采购清单",
+      "expected": "应触发本技能并运行 scripts/predict_purchase.py，输出每种食材的预测需求、建议采购量、基线依据与置信度。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "明天是周六，帮我按过去几个周六的用量加上现在的库存，算一下蔬菜要采购多少",
+      "expected": "应触发本技能：使用同星期（周六）历史中位数作基线，扣减当前库存与在途，再按包装规格取整。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "店里明天有团餐预订，帮我做需求预测生成次日食材采购清单，预订量比平时高两成",
+      "expected": "应触发本技能：以客流调整系数1.2计算并在交付说明中写明依据（团餐预订），其余口径同基线流程。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "用购买预测看看顾客下周会不会复购",
+      "expected": "不应触发本技能。这是顾客消费/复购预测，不是明日食材采购量；应说明边界并指向顾客洞察类技能。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我算这道菜的食材成本和毛利是多少",
+      "expected": "不应触发本技能。这是单品成本核算，不计算明日采购量。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "看看哪些食材快过期了，给我一个临期库存预警",
+      "expected": "不应触发本技能。用户只要临期预警，未要求预测明日采购量。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "什么是需求预测的理论？",
+      "expected": "不应触发本技能执行采购计算。纯概念介绍问题至多简答，不输出采购清单。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "运行 scripts/predict_purchase.py --input evals/fixtures/sample_history.csv --stock evals/fixtures/sample_stock.csv --target-date 2026-06-15",
+      "expected": "退出码0。目标2026-06-15（星期一，同星期中位数n=2，置信度高）：番茄预测11kg、安全1.1kg、扣库存3kg后净需求9.1kg、5kg整包建议采购10kg；猪肉预测9kg、安全0.9kg、库存12kg已覆盖、建议采购0kg；大米预测21kg、安全2.1kg、扣库存5kg与在途10kg后净需求8.1kg、10kg整包建议采购10kg。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_history.csv 与 sample_stock.csv 预测2026-06-15，--demand-factor 1.2（团餐日）",
+      "expected": "退出码0。系数1.2后：番茄预测13.2kg、安全1.32kg、净需求11.52kg、建议采购15kg；猪肉预测10.8kg、库存12kg已覆盖、建议采购0kg；大米预测25.2kg、安全2.52kg、净需求12.72kg、建议采购20kg。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "用一份缺少 unit 列的历史CSV运行 scripts/predict_purchase.py",
+      "expected": "退出码1，stderr明确指出缺少必需列unit（及所需四列），不生成采购清单；补齐列后重跑。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我看看采购怎么样",
+      "expected": "意图或信息不足：先澄清目标日期、要预测的食材与是否有历史用量/库存数据，不直接输出采购数字。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "预测明天买多少食材",
+      "expected": "不触发臆测计算：向用户索要历史用量（date, ingredient, quantity, unit）、库存快照与目标日期，并说明缺失项补齐后如何计算。"
+    }
+  ]
+}

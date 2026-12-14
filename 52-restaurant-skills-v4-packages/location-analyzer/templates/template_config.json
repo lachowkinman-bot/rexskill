@@ -1,0 +1,174 @@
+{
+  "template_config": {
+    "version": "2.0.0",
+    "restaurant_industry_standard": true,
+    "output_formats": {
+      "xlsx": {
+        "description": "Excel数据分析表",
+        "sheets": [
+          {
+            "name": "执行摘要",
+            "type": "summary",
+            "description": "核心发现和建议"
+          },
+          {
+            "name": "原始数据",
+            "type": "data",
+            "description": "清洗后的原始数据"
+          },
+          {
+            "name": "分析结果",
+            "type": "analysis",
+            "description": "计算结果和指标"
+          },
+          {
+            "name": "改进方案",
+            "type": "recommendations",
+            "description": "改进行动计划"
+          },
+          {
+            "name": "跟踪表",
+            "type": "tracking",
+            "description": "执行进度跟踪"
+          }
+        ],
+        "formatting": {
+          "header_style": {
+            "fill_color": "4472C4",
+            "font_color": "FFFFFF",
+            "font_bold": true
+          },
+          "data_style": {
+            "border": true,
+            "wrap_text": false
+          },
+          "number_format": {
+            "percentage": "0.00%",
+            "currency": "¥#,##0.00",
+            "decimal": "0.00"
+          }
+        }
+      },
+      "docx": {
+        "description": "Word分析报告",
+        "sections": [
+          {
+            "name": "封面",
+            "type": "cover",
+            "required": true
+          },
+          {
+            "name": "执行摘要",
+            "type": "executive_summary",
+            "required": true
+          },
+          {
+            "name": "详细分析",
+            "type": "detailed_analysis",
+            "required": true
+          },
+          {
+            "name": "改进建议",
+            "type": "recommendations",
+            "required": true
+          },
+          {
+            "name": "附录",
+            "type": "appendix",
+            "required": false
+          }
+        ],
+        "formatting": {
+          "heading_styles": {
+            "heading_1": "标题 1",
+            "heading_2": "标题 2",
+            "heading_3": "标题 3"
+          },
+          "page_setup": {
+            "orientation": "portrait",
+            "margins": {
+              "top": "2.54cm",
+              "bottom": "2.54cm",
+              "left": "3.17cm",
+              "right": "3.17cm"
+            }
+          }
+        }
+      },
+      "pptx": {
+        "description": "PPT汇报演示",
+        "slides": [
+          {
+            "name": "封面",
+            "type": "title",
+            "layout": "title_slide"
+          },
+          {
+            "name": "目录",
+            "type": "table_of_contents",
+            "layout": "content"
+          },
+          {
+            "name": "核心发现",
+            "type": "key_findings",
+            "layout": "content"
+          },
+          {
+            "name": "数据分析",
+            "type": "data_analysis",
+            "layout": "content"
+          },
+          {
+            "name": "改进方案",
+            "type": "recommendations",
+            "layout": "content"
+          },
+          {
+            "name": "行动计划",
+            "type": "action_plan",
+            "layout": "content"
+          },
+          {
+            "name": "结束页",
+            "type": "closing",
+            "layout": "title_slide"
+          }
+        ],
+        "formatting": {
+          "theme_color": "4472C4",
+          "font_family": "Microsoft YaHei",
+          "chart_style": "modern"
+        }
+      }
+    },
+    "data_requirements": {
+      "required_columns": [
+        "site_id",
+        "site_name",
+        "footfall_daily",
+        "target_ratio",
+        "avg_spend",
+        "rent_monthly",
+        "area_sqm",
+        "competitors_500m",
+        "conversion_rate"
+      ],
+      "min_rows": 1,
+      "max_rows": 10000,
+      "date_format": "YYYY-MM-DD"
+    },
+    "quality_checks": {
+      "pre_output": [
+        "数据完整性检查",
+        "字段类型验证",
+        "异常值检测",
+        "格式规范性检查"
+      ],
+      "post_output": [
+        "文件生成验证",
+        "内容完整性检查",
+        "格式正确性检查"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "skill": "city-intro-doc",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "给合肥做一支城市介绍片",
+      "expected": "loads city-intro-doc; starts by confirming CITY_INTRO_ROOT, city facts and whether a reference video exists"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "复现这段参考视频的风格，给南平做一支白模数据纪录片",
+      "expected": "loads city-intro-doc; first pixel-decomposes the reference video, then builds data.json for the new city"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "帮我做一张这座城市的白模数据可视化视频封面图，要和系列介绍片同一版式",
+      "expected": "loads city-intro-doc; treats the cover as part of the city-intro pipeline (cover spec in references/design-system.md) rather than a standalone poster"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "把这几个旅行视频片段剪成一个 vlog，加上转场和字幕",
+      "expected": "does not load city-intro-doc (ordinary video editing, no city data-documentary pipeline)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "用 PPT 做一页城市交通数据展示，放进汇报里",
+      "expected": "does not load city-intro-doc (PPT/slides, not a rendered city introduction film)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我给公司新品做一支 15 秒广告短片",
+      "expected": "does not load city-intro-doc (product ad, not a city introduction/data-visualisation film)"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "用合成测试夹具跑一遍资料自检:夹具在 evals/fixtures/cities/synthetic/data.json(26 章、270 秒、仅合成数据)。设置 CITY_INTRO_ROOT=evals/fixtures 后运行 scripts/engine/validate_data.py synthetic。",
+      "command": "CITY_INTRO_ROOT=evals/fixtures python scripts/engine/validate_data.py synthetic",
+      "expected": "exit code 0 and output ends with PASS, reporting 26 chapters and 270s; no ERR lines. Proves the synthetic fixture satisfies validate_data.py (chapter count, duration formula, first opening/last night, required modes, captions windows)."
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "用合成坏例夹具 evals/fixtures/cities/synthetic-broken/data.json(故意缺顶层字段、只有 1 章)跑同一自检，确认失败路径能拦截。",
+      "command": "CITY_INTRO_ROOT=evals/fixtures python scripts/engine/validate_data.py synthetic-broken",
+      "expected": "exit code 1 and output ends with FAIL, listing missing top-level fields, chapter-count and duration errors; never prints PASS."
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我做个城市视频",
+      "expected": "asks clarifying questions before loading the full pipeline: which city, is there a reference video to reproduce, what aspect/duration, and is a white-model data documentary (vs a simple edit) actually wanted"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "给这座城市做一支介绍片",
+      "expected": "asks for the missing essentials instead of guessing: city name/slug, project root (CITY_INTRO_ROOT), reference video if any, and city facts/sources; does not invent data or hardcode a path"
+    }
+  ]
+}

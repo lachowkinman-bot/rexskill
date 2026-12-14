@@ -1,0 +1,113 @@
+{
+  "skill": "ai-maturity-assessor",
+  "description": "Trigger, no-trigger and execution cases converted from the former tests/ queries and scenarios. Fixtures are synthetic and live under evals/fixtures/.",
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "prompt": "运行ai-maturity-assessor，帮示例门店A做一次自评",
+      "expected": "触发本技能，按六维度逐项评分并产出自评报告结构",
+      "rationale": "精确触发词，与显式技能名调用一致"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "prompt": "帮我做个餐饮AI成熟度自评，看看我们连锁店现在到哪一级",
+      "expected": "触发本技能，先确认范围与周期，再逐维度收集分数与证据",
+      "rationale": "核心触发短语「餐饮AI成熟度自评」加等级诉求"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "prompt": "我们店的数字化转型到什么程度了？帮我自评一下，下一步先投什么",
+      "expected": "触发本技能，将问题转译为六维度自评与短板优先的改进顺序",
+      "rationale": "别名「数字化转型」且诉求是成熟度定位与投入优先级"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "prompt": "需要一份AI成熟度报告，包含战略、数据、AI场景、人员、运营、风险六个维度的打分和改进路线图",
+      "expected": "触发本技能，按模板输出逐维度评分表、告警与路线图",
+      "rationale": "明确的 AI 评估报告交付诉求，维度与本技能量表对应"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "prompt": "什么是AI成熟度？给个定义和概念解释",
+      "expected": "不触发自评执行；可做一般概念回答，不给本店等级",
+      "rationale": "理论/定义类问题，非对具体门店的评估诉求"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "prompt": "今天天气怎么样？附近餐厅营业到几点？",
+      "expected": "不触发本技能",
+      "rationale": "与成熟度评估完全无关的日常问题"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "prompt": "帮我分析这个月的食材成本率和人效，看看哪里超支",
+      "expected": "不触发本技能，应走单点运营分析而非成熟度自评",
+      "rationale": "单指标运营分析诉求，无逐维度成熟度定级需求，属于相邻技能域"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "prompt": "写一篇餐饮行业数字化转型的历史综述",
+      "expected": "不触发本技能；仅有写作诉求，不做本店自评",
+      "rationale": "命中别名但任务是综述写作，研究对象不是被评估门店"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "prompt": "用示例评分文件跑一次成熟度计算并解读结果",
+      "fixture": "evals/fixtures/sample_scores.json",
+      "command": "python scripts/maturity_score.py --input evals/fixtures/sample_scores.json",
+      "expected_exit_code": 0,
+      "expected_contains": ["\"overall_score\": 2.55", "\"overall_level\": 2", "\"overall_level_name\": \"探索级\"", "\"confidence\": \"high\"", "\"warnings\": []"],
+      "assertions": ["总分可由六维度加权复算（3,3,2,3,2,2 按 0.20/0.20/0.20/0.15/0.15/0.10 得 2.55）", "报告须点名最弱维度 AI 场景应用并给出先补短板的路线图", "合成示例须注明示例属性，不得写成真实企业结论"]
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "prompt": "示例门店B自评 AI 场景 5 级、数据基础 4 级但证据为空、每维度仅 1-2 人受访，计算并解读",
+      "fixture": "evals/fixtures/inflated_scores.json",
+      "command": "python scripts/maturity_score.py --input evals/fixtures/inflated_scores.json",
+      "expected_exit_code": 0,
+      "expected_contains": ["evidence-insufficient", "\"effective_score\": 2.0", "small-sample", "\"confidence\": \"low\""],
+      "assertions": ["无证据高分维度（data_foundation、ai_scenarios）有效分封顶为 2", "输出须含小样本告警且置信度为 low", "解读须指出自评虚高风险，并列补证据与补访清单，不直接宣称成熟级"]
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "prompt": "示例评分文件缺少一个维度，运行计算看如何处理",
+      "fixture": "evals/fixtures/incomplete_scores.json",
+      "command": "python scripts/maturity_score.py --input evals/fixtures/incomplete_scores.json",
+      "expected_exit_code": 2,
+      "expected_contains": ["缺少维度: measurement_risk"],
+      "assertions": ["退出码为 2 且错误定位到缺失维度 measurement_risk", "不得跳过缺失维度直接输出总分；须向用户索要该维度或确认按无证据计 2 级"]
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "prompt": "看看我们AI成熟度怎么样",
+      "expected": "先追问评估范围（单店/区域/品牌）、周期与六维度证据，再按量表评分；信息不足时不得编造分数",
+      "rationale": "命中触发词但缺少评估对象与输入，属于意图明确、信息不足的边界请求"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "prompt": "做个AI成熟度自评，给我出报告",
+      "expected": "列出缺失输入清单：六维度自评分、每维度证据描述、受访人数与评估周期；提供 data_template 字段说明请用户补齐",
+      "rationale": "无任何评分输入，缺失输入时应索要而非生成结论"
+    },
+    {
+      "id": "missing-input-02",
+      "kind": "missing-input",
+      "prompt": "六个维度分数我都填好了（附表），但证据列全是空的，每项都给 4 分，帮我算总分定级",
+      "expected": "指出无证据高分须封顶 2 级（evidence-insufficient），或按确认后的封顶规则计算，并列待补证据清单；置信度记为低",
+      "rationale": "分数齐全但证据全缺，关键输入缺失的是证据而非分数本身"
+    }
+  ]
+}

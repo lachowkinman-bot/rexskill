@@ -1,0 +1,32 @@
+{
+  "skill": "hourly-productivity-improver",
+  "input": {
+    "formats": ["csv", "xlsx", "json"],
+    "required_columns": ["日期", "营业额", "工时"],
+    "optional_columns": ["小时", "订单数", "在岗人数"],
+    "column_aliases_note": "English aliases date/hour/revenue/labor_hours/orders/staff_count are also accepted; see scripts/validator.py",
+    "date_format": "YYYY-MM-DD",
+    "min_days_recommended": 7,
+    "preferred_days": 28
+  },
+  "output_workbook_sheets": [
+    {"name": "summary", "description": "加权总体产出、总量、低产阈值与数据质量说明"},
+    {"name": "by_hour", "description": "各小时营业额、工时、加权 SPLH、同小时中位数基线偏离与低产标记"},
+    {"name": "by_date", "description": "各日期同口径汇总"},
+    {"name": "detail", "description": "逐行原始值与计算列"},
+    {"name": "data_quality", "description": "被排除行与逐行原因"},
+    {"name": "low_slots", "description": "待复核低产时段"}
+  ],
+  "metrics": {
+    "splh": "营业额 / 工时",
+    "overall_splh_weighted": "Σ营业额 / Σ工时",
+    "orders_per_labor_hour": "订单数 / 工时",
+    "avg_ticket": "营业额 / 订单数",
+    "low_threshold": "总体加权 SPLH * low_ratio（默认 0.8，仅标记待复核时段）"
+  },
+  "report_sections": ["封面与口径", "执行摘要", "分时段诊断", "数据质量与异常", "改进清单", "跟踪计划"],
+  "quality_checks": {
+    "pre_output": ["必需字段完整性", "工时>0 与营业额非负", "日期覆盖检查", "重复日期+小时检查"],
+    "post_output": ["输出文件存在且非空", "xlsx 可重新打开并含预期工作表"]
+  }
+}

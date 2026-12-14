@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "帮我做一份明年门店年度预算，历史12个月每月营业额、食材、人工、租金都有，收入增长率按5%算",
+      "expected": "触发 budget-planner；记录门店范围、年度和增长率来源，用逐项费用率与同月基数生成年度及月度预算表，月度合计与年度一致"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "运行budget-planner，帮我编制年度预算，需要一份预算报告",
+      "expected": "触发 budget-planner；先确认预算范围、历史周期和假设来源，缺失项逐项追问，不自行设定增长率"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "这个月预算和实际比，食材成本偏差为什么大，帮我做预算偏差分析",
+      "expected": "触发 budget-planner 的偏差复盘；同时计算偏差率和费用率偏差（百分点），区分收入因素与费用率漂移，再做 5Why 归因"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "新店开业第一年还没有历史数据，预算框架怎么列，缺的数据请问我",
+      "expected": "触发 budget-planner 的框架模式；列出待填字段与测算口径，明确指出需要用户提供的数据，不编造同类门店数字"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "什么是预算？预算的定义和理论是什么",
+      "expected": "不触发；这是概念解释类问题，不生成预算表，直接简要作答或转入普通问答"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "帮我订外卖，附近有什么好吃的",
+      "expected": "不触发；与预算编制无关的生活类请求，不进入预算流程"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "今天的日报发我看看，餐厅几点开门",
+      "expected": "不触发；日报与营业时间属于日常运营查询，不是年度预算、预算测算或预算偏差请求"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "人效怎么算？小时效率低了怎么办",
+      "expected": "不触发 budget-planner 主流程；属于人效类专题，不输出年度预算表，如需引用历史费用数据应先确认是否转为预算编制"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_budget_history.csv 按增长率 0.05 生成预算，输出 JSON 和 Markdown 到指定路径",
+      "expected": "运行 scripts/budget_planner.py 退出码 0 并通过回读校验；历史收入 2390000，年度预算收入 2509500，费用合计 1865325，12个月月度预算之和与年度一致"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "预算收入100，实际收入92；预算食材费用35，实际34，算偏差并说明主因",
+      "expected": "收入偏差率 -8%，食材偏差率 -2.86%，实际食材费用率 36.96% 高于预算 35% 共 +1.96 个百分点；结论为收入未达标为主因且费用率走高，不能只因费用额下降就说受控"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "运行 scripts/budget_planner.py 时输入 evals/fixtures/sample_budget_missing_column.csv，增长率为 0.05，期望如何处理？",
+      "expected": "脚本退出码 2，stderr 指出缺失列 other_expense 并列出全部必填列，不生成输出、不猜测补列"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "预算帮我看看",
+      "expected": "先澄清再执行：追问门店范围、预算年度或对比周期、是否有历史数据和增长率来源；在澄清前不生成任何数字"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "帮我做预算",
+      "expected": "不直接编制；列出缺失的必填输入（范围、年度、历史月度数据口径、增长率及来源、已知变动），逐项向用户追问，不猜测填充"
+    },
+    {
+      "id": "missing-input-02",
+      "kind": "missing-input",
+      "input": "运行 budget_planner 时忘记传 --growth-rate 会怎样？",
+      "expected": "argparse 报错指出 --growth-rate 必填并以退出码 2 结束；说明增长率必须由用户提供，脚本不会使用默认经验值"
+    }
+  ]
+}

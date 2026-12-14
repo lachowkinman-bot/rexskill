@@ -1,0 +1,67 @@
+{
+  "skill_name": "price-sensitivity-analyzer",
+  "skill_id": "price-sensitivity-analyzer",
+  "version": "2.0.0",
+  "triggers": [
+    "价格敏感",
+    "价格弹性",
+    "定价敏感"
+  ],
+  "aliases": [
+    "价格敏感",
+    "价格弹性"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行price-sensitivity-analyzer",
+      "价格敏感",
+      "价格弹性",
+      "定价敏感"
+    ],
+    "natural_language": [
+      "帮我分析一下价格敏感情况",
+      "我想看看价格敏感怎么样",
+      "价格敏感数据给我看看",
+      "做个价格敏感报告",
+      "价格敏感分析",
+      "帮我生成价格敏感",
+      "价格敏感一下最近的数据",
+      "需要一份价格敏感"
+    ],
+    "fuzzy_match": [
+      "最近价格敏感怎么样",
+      "看看价格敏感",
+      "价格敏感相关",
+      "顾客洞察的价格敏感"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "价格敏感的历史",
+      "价格敏感的理论",
+      "什么是价格敏感",
+      "价格敏感的定义",
+      "价格敏感的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单价格"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "顾客洞察"
+  }
+}

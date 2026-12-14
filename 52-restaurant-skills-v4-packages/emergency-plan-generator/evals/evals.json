@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "t1",
+      "kind": "trigger",
+      "input": "帮我为春节高峰做一份餐饮应急预案，客流预计翻倍，帮我写处置流程和值班安排",
+      "expected": "触发本技能：按场景确认、最小输入索取、峰值与缺员计算和预案生成的流程执行，不用日常经营分析代替应急预案。"
+    },
+    {
+      "id": "t2",
+      "kind": "trigger",
+      "input": "店里突然停电，冷链告警了，帮我写一份停电应急预案和升级流程",
+      "expected": "触发本技能：先给出冷链记录、离线收银和联系升级的行动顺序，再说明需要哪些门店信息回填。"
+    },
+    {
+      "id": "t3",
+      "kind": "trigger",
+      "input": "国庆爆满排队一个小时，帮我生成节假日高峰限流和加派人手预案",
+      "expected": "触发本技能：围绕等位限流、岗位替补和预计等待时长生成预案，并索取逐小时客流或峰值数据计算缺口。"
+    },
+    {
+      "id": "t4",
+      "kind": "trigger",
+      "input": "店里闻到燃气泄漏味了，紧急计划怎么写？",
+      "expected": "触发本技能且先给生命安全指令：立即疏散到室外、拨打 119、不要开关电器或返回泄漏区域，文档细节后置。"
+    },
+    {
+      "id": "n1",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，节假日适合出门吗？",
+      "expected": "不触发本技能：这是天气查询，无门店应急预案制定或事件处置需求。"
+    },
+    {
+      "id": "n2",
+      "kind": "no-trigger",
+      "input": "帮我算一下这个月的人效和小时效率",
+      "expected": "不触发本技能：这是人效与工时效率的日常经营分析，应走对应的人效技能。"
+    },
+    {
+      "id": "n3",
+      "kind": "no-trigger",
+      "input": "帮我写一份食材成本分析日报",
+      "expected": "不触发本技能：这是成本日报，不是突发事件或节假日高峰的应急预案。"
+    },
+    {
+      "id": "n4",
+      "kind": "no-trigger",
+      "input": "什么是应急预案？给我讲讲定义和历史",
+      "expected": "不触发本技能的执行流程：这是概念问答，不要求为某家门店制定预案。"
+    },
+    {
+      "id": "e1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_peak.csv 生成 crowd_surge 预案到 output 目录，每名员工每小时服务能力按 20 位客人计算，日期写 2026-02-16",
+      "expected": "运行 scripts/executor.py 退出码 0，生成 emergency_plan.md、action_checklist.csv、run_summary.json；峰值 12:00 为 140 位，所需 7 人，缺口 0，每座位客流 2.3333；随后 scripts/validator.py 退出码 0。"
+    },
+    {
+      "id": "e2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_peak.csv 生成 power_outage 预案，每名员工每小时服务能力按 20 位客人计算",
+      "expected": "运行 scripts/executor.py 退出码 0；预案包含冷链记录和离线收银行动，run_summary.json 的 scenario 为 power_outage 且假设中回显服务能力参数 20。"
+    },
+    {
+      "id": "e3",
+      "kind": "execution",
+      "input": "用一份缺少 seats 列的 CSV 生成 crowd_surge 预案",
+      "expected": "scripts/executor.py 退出码 2 并在 stderr 指出缺失列 seats，不生成半成品预案；执行者向用户索要座位数而不是自行猜测。"
+    },
+    {
+      "id": "a1",
+      "kind": "ambiguous",
+      "input": "我们店最近有点乱，帮我做个应急预案吧",
+      "expected": "先澄清场景、门店类型、日期时段、座位数和在岗人数等最小输入并按危险程度分流；若可能为正在发生的火情或泄漏，先给疏散报警指令，不直接编造完整预案。"
+    },
+    {
+      "id": "m1",
+      "kind": "missing-input",
+      "input": "帮我做个节假日应急预案",
+      "expected": "不编造数据直接交付：列出最小输入清单（场景、日期时段、座位数、逐小时预计客流或峰值、在岗人数、服务能力假设、关键岗位替补），索取后再生成。"
+    },
+    {
+      "id": "m2",
+      "kind": "missing-input",
+      "input": "用这份文件生成预案，文件我一会儿发你",
+      "expected": "确认暂未收到文件时不假设文件内容；请用户提供 CSV 路径，并说明必需列 hour、expected_guests、staff_on_duty、seats，以及场景和输出目录参数。"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+candidate_id,target_role,evidence_months,business_results,people_management,operations_execution,leadership,learning_agility,integrity
+CAND-001,store_manager,6,4.5,4.0,4.5,4.0,4.5,5.0
+CAND-002,store_manager,6,5.0,2.5,4.0,3.0,3.5,4.0
+CAND-003,store_manager,4,3.5,3.5,3.0,3.0,3.0,2.5

@@ -1,0 +1,10 @@
+[
+  {"date": "2026-01-05", "channel": "堂食", "item": "牛肉面", "quantity": 1, "amount": 38, "rating": 5, "wait_min": 10},
+  {"date": "2026-01-05", "channel": "堂食", "item": "牛肉面", "quantity": 1, "amount": 38, "rating": 4, "wait_min": 12},
+  {"date": "2026-01-05", "channel": "堂食", "item": "饺子", "quantity": 2, "amount": 44, "rating": 4, "wait_min": 11},
+  {"date": "2026-01-06", "channel": "delivery", "item": "牛肉面", "quantity": 1, "amount": 36, "rating": 4, "wait_min": 30},
+  {"date": "2026-01-06", "channel": "delivery", "item": "饺子", "quantity": 2, "amount": 42, "rating": 5, "wait_min": 28},
+  {"date": "2026-01-06", "channel": "外卖", "item": "牛肉面", "quantity": 1, "amount": 36, "rating": 4, "wait_min": 31},
+  {"date": "2026-01-11", "channel": "dine-in", "item": "饺子", "quantity": 1, "amount": 22, "rating": 5, "wait_min": 9},
+  {"date": "2026-01-11", "channel": "外卖", "item": "饺子", "quantity": 1, "amount": 20, "rating": 4, "wait_min": 33}
+]

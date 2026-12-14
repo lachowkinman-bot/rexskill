@@ -1,0 +1,15 @@
+{
+  "entity": "示例贸易有限公司（虚构）",
+  "fictional": true,
+  "seed": 20260214,
+  "period": "2026-01 to 2026-03",
+  "balanced_expected": true,
+  "files": [
+    "opening_trial_balance.xlsx",
+    "journal_entries.xlsx",
+    "bank_statement.csv",
+    "tax_receipts.csv"
+  ],
+  "journal_rows": 116,
+  "bank_rows": 34
+}

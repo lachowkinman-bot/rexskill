@@ -1,0 +1,11 @@
+{
+  "store_scope": "示例门店C（合成数据，仅用于测试）",
+  "period": "2026-11",
+  "scores": [
+    {"dimension": "strategy_governance", "score": 3, "evidence": "有年度数字化规划文档，含预算与负责人页", "respondents": 6},
+    {"dimension": "data_foundation", "score": 3, "evidence": "POS 与会员数据每周对账，有对账记录", "respondents": 6},
+    {"dimension": "ai_scenarios", "score": 2, "evidence": "点单推荐单店试点记录", "respondents": 5},
+    {"dimension": "people_skills", "score": 2, "evidence": "一次培训签到表", "respondents": 5},
+    {"dimension": "operations_integration", "score": 2, "evidence": "人工表格交接库存与排班的现状说明", "respondents": 5}
+  ]
+}

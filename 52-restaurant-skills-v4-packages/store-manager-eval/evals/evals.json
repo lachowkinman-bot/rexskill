@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "运行 store-manager-eval，帮我评估 evals/fixtures/sample_scores.csv 里这几位店长的能力，并给出每人的辅导重点。",
+      "expected": "触发本技能：先运行 scripts/validate_assessment.py 校验，再运行 scripts/evaluate_store_managers.py 评分，报告总分、等级和低于维度下限的差距清单。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "店长考核表给你了，哪位经理需要重点辅导？帮我按维度看看短板在哪里。",
+      "expected": "触发本技能：按运营执行、人员管理、顾客体验、成本控制、沟通复盘五维分析，单维低于下限者单独列为差距，不被总分掩盖。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "多店管理里要给店长做经理评估，能不能帮我打分对比一下，并排一个 30 天改进计划？",
+      "expected": "触发本技能：使用显式权重计算总分，给出等级、差距、30 天辅导动作、责任角色、期限与验收证据。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是店长评估？它的定义和理论来源是什么？",
+      "expected": "不触发评估流程：这只是概念解释问题，直接回答定义即可，不运行评分脚本、不给任何经理打分。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我排一下这周店员的班表，周六两个人请假。",
+      "expected": "不触发本技能：这是排班事务，与店长能力评估无关，按排班需求处理即可。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的，这家店今天几点开门？",
+      "expected": "不触发本技能：与店长能力评估无关的日常问询，不启动评估流程。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 scripts/evaluate_store_managers.py 评估 evals/fixtures/sample_scores.csv，输出 JSON 到指定路径，并另写 CSV 记分卡。",
+      "expected": "退出码 0；manager_a 总分约 84.7 为 competent 且无 gaps，manager_b 总分约 69.05 且 people=58 进入 gaps，manager_c 总分约 58.0 且多个维度进入 gaps；输出文件可回读且行数与输入一致。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "先用 scripts/validate_assessment.py 校验 evals/fixtures/sample_scores.csv，再用不合规权重 operations=0.5,people=0.5,customer=0.2,cost_control=0.15,communication=0.1 运行评分。",
+      "expected": "校验退出码 0（完整性 100%）；评分因权重合计不为 1.0 以退出码 2 失败并指出权重错误，不写出分数文件，修正权重后才能重跑。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "用 scripts/validate_assessment.py 校验 evals/fixtures/incomplete_scores.csv（people 为空）。",
+      "expected": "退出码 2；报告指出第 2 行 people 为空、完整性低于 95% 门槛，并建议补齐数据，不把空值当作 0 分。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "店长的能力怎么样，帮我看看。",
+      "expected": "先追问评估对象、评估周期、数据来源和维度口径；在信息齐备前不打分、不下等级结论，可先说明需要哪些输入。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我给几位店长打个分，表现都在附件里了。",
+      "expected": "未实际收到数据时不触发评分：提示用户提供包含 manager_id 与五维分数的 CSV，或逐项给出分数与证据来源；缺失维度不得填 0 或填平均分。"
+    }
+  ]
+}

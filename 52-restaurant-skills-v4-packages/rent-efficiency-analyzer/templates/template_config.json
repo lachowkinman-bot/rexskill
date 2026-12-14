@@ -1,0 +1,24 @@
+{
+  "input_columns": {
+    "store_id": {"required": true, "aliases": ["store_id", "store", "门店编号", "门店id", "门店"]},
+    "period": {"required": false, "aliases": ["period", "month", "期间", "月份", "日期", "date"]},
+    "revenue": {"required": true, "aliases": ["revenue", "sales", "营业额", "营收", "销售额", "收入"]},
+    "area_sqm": {"required": true, "aliases": ["area_sqm", "area", "营业面积", "经营面积", "面积"]},
+    "rent": {"required": true, "aliases": ["rent", "monthly_rent", "租金", "月租金"]}
+  },
+  "output_formats": {
+    "xlsx": {
+      "sheets": ["执行摘要", "门店汇总", "旗标与警告"],
+      "note": "由脚本生成的汇总 CSV/JSON 在需要电子表格时按此结构装配；每平方米租金等指标由 scripts/analyze_rent_efficiency.py 计算，不手工填数。"
+    },
+    "docx": {
+      "sections": ["封面", "执行摘要", "门店汇总表", "象限判读", "旗标、相关性与警告", "待补信息与下一步"]
+    }
+  },
+  "rules": {
+    "revenue_and_rent_same_period": true,
+    "area_definition": "营业面积，全表统一",
+    "relative_flags_min_stores": 4,
+    "target_rent_ratio_only_when_user_supplied": true
+  }
+}

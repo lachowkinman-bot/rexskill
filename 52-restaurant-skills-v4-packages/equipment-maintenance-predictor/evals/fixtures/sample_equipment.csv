@@ -1,0 +1,7 @@
+equipment_id,store_id,equipment_type,install_date,last_maintenance_date,maintenance_interval_days,failure_count_90d,downtime_hours_90d,run_hours_90d
+EQ-REF-001,STORE-A,refrigeration,2021-01-15,2026-01-10,90,5,18,720
+EQ-COOK-001,STORE-A,cooking,2023-05-01,2026-04-20,90,0,0,540
+EQ-HOOD-001,STORE-A,exhaust_hood,2020-06-01,2025-12-01,90,2,4,600
+EQ-DISH-001,STORE-B,dishwashing,2022-09-10,2026-03-15,90,4,8,480
+EQ-HVAC-001,STORE-B,hvac,2022-01-20,2025-11-20,180,1,2,900
+EQ-REF-002,STORE-B,refrigeration,2019-03-01,2026-05-10,90,1,1,720

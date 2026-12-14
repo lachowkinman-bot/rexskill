@@ -1,0 +1,10 @@
+{
+  "bank_rows": 34,
+  "journal_bank_legs": 33,
+  "matched": 33,
+  "unmatched": 1,
+  "balance_inconsistencies": 0,
+  "bank_inflow_total": "234642.42",
+  "bank_outflow_total": "160365.52",
+  "final_bank_balance": "154276.90"
+}

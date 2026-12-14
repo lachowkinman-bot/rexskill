@@ -1,0 +1,66 @@
+{
+  "skill_name": "hourly-productivity-improver",
+  "skill_id": "hourly-productivity-improver",
+  "version": "2.0.0",
+  "triggers": [
+    "小时效率",
+    "时段效率",
+    "高峰效率"
+  ],
+  "aliases": [
+    "小时效率",
+    "时段效率"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行hourly-productivity-improver",
+      "小时效率",
+      "时段效率",
+      "高峰效率"
+    ],
+    "natural_language": [
+      "帮我分析一下小时效率情况",
+      "我想看看小时效率怎么样",
+      "小时效率数据给我看看",
+      "做个小时效率报告",
+      "小时效率分析",
+      "帮我生成小时效率",
+      "小时效率一下最近的数据",
+      "需要一份小时效率"
+    ],
+    "fuzzy_match": [
+      "最近小时效率怎么样",
+      "看看小时效率",
+      "小时效率相关",
+      "单店运营的小时效率"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "小时效率的历史",
+      "小时效率的理论",
+      "什么是小时效率",
+      "小时效率的定义",
+      "小时效率的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单价格"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 15,
+    "priority": "high",
+    "category": "单店运营"
+  }
+}

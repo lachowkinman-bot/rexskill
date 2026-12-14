@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "根据这三个月的银行流水和缴税回单，帮我编制利润表、科目余额表和资产负债表，期初余额我发你了。",
+      "expected": "应触发本技能：归一化账簿、逐笔核对银行流水、按权责发生制映射、编制三表，并以每个报表项目的溯源列说明来源。"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "银行对账单期末余额和账上银行存款对不上，帮我逐笔核对一下序时账，找找未匹配的流水。",
+      "expected": "应触发本技能：运行银行流水逐笔配对，输出核对表与未匹配清单，未匹配时退出码为 2，并按未匹配项定位差异。"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "资产负债表不平衡了，净利润和本年利润也对不上，帮我检查三表勾稽关系。",
+      "expected": "应触发本技能：运行三表勾稽断言，逐项报告失败检查与差额，按未匹配流水、期初衔接、结转顺序诊断，禁止直接改报表数凑平。"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "根据历史收入帮我做一个明年的销售预测和现金流预算表。",
+      "expected": "不应触发：这是预测与预算，不是依据已发生流水与账簿编制历史报表。"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "帮我编制合并报表，把子公司的内部交易抵销掉。",
+      "expected": "不应触发：合并报表与内部抵销超出本技能范围，应说明局限并建议专业会计师处理。"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "帮我写一篇产品发布会的营销文案，再想三个口号。",
+      "expected": "不应触发：与财务报表编制无关。"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "在技能目录运行：python scripts/make_synthetic_fixtures.py --overwrite；python scripts/extract_ledgers.py --input examples/balanced --output examples/normalized-balanced --entity 示例贸易有限公司（虚构）；python scripts/reconcile_bank.py --bank examples/normalized-balanced/bank_statement.csv --journal examples/normalized-balanced/journal.csv --output-dir examples/reconciliation-balanced；python scripts/build_statements.py --normalized examples/normalized-balanced --output examples/output-balanced --company 示例贸易有限公司（虚构） --reconciliation-csv examples/reconciliation-balanced/reconciliation.csv；python scripts/validate_balance.py --normalized examples/normalized-balanced --statements examples/output-balanced",
+      "expected": "五条命令退出码均为 0；examples/output-balanced 下生成 statements.xlsx、profit_statement.csv、trial_balance.csv、balance_sheet.csv；validate_balance 输出全部检查 PASS（借贷平衡、资产等于负债加权益、累计净利润等于本年利润期末净额、银行存款三方一致）。"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "python scripts/reconcile_bank.py --bank examples/normalized-balanced/bank_statement.csv --journal examples/normalized-balanced/journal.csv --output-dir examples/reconciliation-balanced",
+      "expected": "退出码 0；reconciliation.csv 的每一笔银行流水状态均为 matched，unmatched.csv 只有表头；摘要为实时缴税但对方科目为应付职工薪酬—社保的行被定性为社保缴纳。"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "python scripts/reconcile_bank.py --bank examples/normalized-unbalanced/bank_statement.csv --journal examples/normalized-unbalanced/journal.csv --output-dir examples/reconciliation-unbalanced",
+      "expected": "退出码 2；unmatched.csv 含一行未匹配的银行流水（账户管理费，来源 bank_statement），reconciliation_summary.json 的 unmatched 计数大于 0。"
+    },
+    {
+      "id": "execution-04",
+      "kind": "execution",
+      "input": "在技能目录外准备映射文件后运行：python scripts/desensitize.py --input examples/balanced --output <技能目录外的输出目录> --mapping <技能目录外的映射文件> --amount-scale 1.5 --acknowledge-legal-review；再用输出指向技能目录内路径重试同一命令。",
+      "expected": "首次退出码 0，stderr 与 stdout 均打印伪匿名化仍可能构成个人数据、需法律审查的警告，输出目录含处理后的账簿且金额等比缩放后借贷仍平衡；第二次退出码 2 并拒绝写入技能目录内路径。"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "银行流水中有一笔摘要只有实时缴税，没有税务回单，也没有同期的工资和社保计提记录，帮我直接入账。",
+      "expected": "不应硬定性：标记为待确认，说明仅凭摘要无法区分增值税、社保或印花税，向用户索取税务回单或计提记录后再定性。"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "这是我公司的银行流水，帮我编一份去年的资产负债表。",
+      "expected": "不应直接编表：指出缺少期初科目余额表、编制期间起止日期与会计口径，向用户索取；不得编造期初数或覆盖期间。"
+    }
+  ]
+}

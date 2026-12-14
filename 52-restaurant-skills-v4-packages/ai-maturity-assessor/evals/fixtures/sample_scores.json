@@ -1,0 +1,12 @@
+{
+  "store_scope": "示例门店A（合成数据，仅用于测试）",
+  "period": "2026-11",
+  "scores": [
+    {"dimension": "strategy_governance", "score": 3, "evidence": "有年度数字化规划文档，含 AI 场景优先级与预算负责人签字页", "respondents": 8},
+    {"dimension": "data_foundation", "score": 3, "evidence": "POS 与会员系统数据每周对账，字段完整率约 96%，有对账记录", "respondents": 10},
+    {"dimension": "ai_scenarios", "score": 2, "evidence": "仅在点单推荐做了单店试点，未形成复盘记录", "respondents": 6},
+    {"dimension": "people_skills", "score": 3, "evidence": "近两季度完成两轮系统操作培训，含签到表与考核抽查记录", "respondents": 12},
+    {"dimension": "operations_integration", "score": 2, "evidence": "库存系统与排班系统尚未打通，仍靠人工表格交接", "respondents": 7},
+    {"dimension": "measurement_risk", "score": "2", "evidence": "每月有经营报表，但无 AI 效果专项度量与风险清单", "respondents": 5}
+  ]
+}

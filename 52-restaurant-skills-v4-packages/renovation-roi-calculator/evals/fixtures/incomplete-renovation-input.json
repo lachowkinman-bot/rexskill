@@ -1,0 +1,9 @@
+{
+  "scenarios": [
+    {
+      "scenario": "合成示例-缺字段",
+      "renovation_capex": 300000,
+      "incremental_monthly_revenue": 50000
+    }
+  ]
+}

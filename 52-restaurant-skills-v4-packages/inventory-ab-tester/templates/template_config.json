@@ -1,0 +1,38 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "库存AB测试数据表（空白模板，填写明细后勿手改结论）",
+        "sheets": [
+          { "name": "原始数据", "type": "data", "description": "date/store/item/group/期初/购入/使用/报损/结存/售出份数" },
+          { "name": "分析结果", "type": "analysis", "description": "脚本输出的汇总损耗率、百分点差、日层置信区间" },
+          { "name": "行动跟踪", "type": "tracking", "description": "行动项、负责人、截止日、验收标准、状态" }
+        ],
+        "formatting": {
+          "header_style": { "fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true },
+          "number_format": { "percentage": "0.00%", "decimal": "0.00" }
+        }
+      },
+      "docx": {
+        "description": "库存AB测试报告（空白模板）",
+        "sections": [
+          { "name": "实验设计", "required": true },
+          { "name": "数据质量", "required": true },
+          { "name": "主结果", "required": true },
+          { "name": "构成与护栏", "required": true },
+          { "name": "结论与下一步", "required": true }
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["date", "store", "item", "group", "beginning_qty", "purchased_qty", "used_qty", "waste_qty", "ending_qty", "units_sold"],
+      "min_days_per_group_target": 7,
+      "date_format": "YYYY-MM-DD"
+    },
+    "quality_checks": [
+      "库存恒等式差值检查",
+      "两组星期与品项构成对比",
+      "脚本输出复读校验"
+    ]
+  }
+}

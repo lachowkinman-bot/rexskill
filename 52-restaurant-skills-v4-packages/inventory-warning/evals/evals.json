@@ -1,0 +1,116 @@
+{
+  "skill": "inventory-warning",
+  "description": "Trigger, no-trigger and execution cases converted from the former tests/ queries.json and test_scenarios.md. Fixtures are synthetic and live under evals/fixtures/.",
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "运行inventory-warning，帮我看本周的库存预警情况，表在附件里",
+      "expected": "触发本技能，读取周库存表，先校验后分级，输出预警汇总表",
+      "rationale": "显式技能名调用，与 tests/queries.json 的 exact_match 一致"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "帮我看看库存预警，哪些食材快缺货了？",
+      "expected": "触发本技能，按可用天数与订货提前期识别缺货风险",
+      "rationale": "核心触发词「库存预警/缺货预警」加具体食材缺货诉求"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "每周库存周转异常预警怎么做？看看这周的周转异常和呆滞库存",
+      "expected": "触发本技能，计算周转率并单列呆滞库存，不把零消耗当正常",
+      "rationale": "SKILL.md 原 aliases「每周库存周转异常预警」命中"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "需要一份库存告警报告，按严重程度排序，写清每项的补货或调拨建议",
+      "expected": "触发本技能，按严重/预警/提示分级并给出责任角色与复查时间",
+      "rationale": "别名「库存告警」且为可交付的预警报告诉求"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "什么是库存预警？给个定义和概念解释",
+      "expected": "不触发执行；可做一般概念回答，不对具体门店下预警结论",
+      "rationale": "理论/定义类问题，非对具体库存表的分析诉求（tests/queries.json negative）"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "帮我分析这个月的人效和食材成本率，看看哪里超支",
+      "expected": "不触发本技能，应走人效/成本单点分析，而非库存周转预警",
+      "rationale": "相邻技能域，无逐 SKU 周转与缺货分级需求"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的？帮我订个外卖",
+      "expected": "不触发本技能",
+      "rationale": "与库存预警完全无关的日常问题"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "写一篇库存预警的历史综述，讲理论演变",
+      "expected": "不触发执行；仅有写作诉求，不做本店库存表分析",
+      "rationale": "命中关键词但研究对象不是具体门店的库存数据"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "用示例库存表跑一次周转预警计算并解读结果",
+      "expected": "脚本退出 0；严重 2 项（SKU-001 可用天数 1.75 天小于提前期 2 天、SKU-004 可用 0.5 天且低于安全库存）、预警 2 项（SKU-003 呆滞零消耗、SKU-005 账实差 -2）、提示 1 项（SKU-002 超储可用 33 天）；解读须先处理账实不符再谈补货",
+      "fixture": "evals/fixtures/sample_inventory.json",
+      "command": "python scripts/inventory_warning.py --input evals/fixtures/sample_inventory.json",
+      "expected_exit_code": 0,
+      "expected_contains": ["\"severe\": 2", "\"warning\": 2", "\"notice\": 1", "\"turnover_rate\": 3.1111", "\"available_days\": 33.0", "stockout-risk", "stagnant", "inventory-imbalance", "\"imbalance_qty\": -2.0"],
+      "assertions": ["周转率与可用天数可由示例行复算（SKU-004: 140/45=3.1111；SKU-002: 165*7/35=33.0）", "SKU-005 期末 48 与期初+入库-消耗=50 差 -2，须标 inventory-imbalance 并先核对漏记/盘损，不得直接建议补货", "合成示例须注明示例属性，不得写成真实门店结论"]
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "示例库存表缺了 closing_qty 字段，运行计算看如何处理",
+      "expected": "脚本退出 2 并定位到缺少必填字段 closing_qty；不得跳过缺字段直接输出周转结论，须向用户索要该字段",
+      "fixture": "evals/fixtures/incomplete_inventory.json",
+      "command": "python scripts/inventory_warning.py --input evals/fixtures/incomplete_inventory.json",
+      "expected_exit_code": 2,
+      "expected_contains": ["缺少必填字段: closing_qty"],
+      "assertions": ["退出码为 2 且错误指出 closing_qty", "不输出任何预警分级"]
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "示例库存表有负数消耗和重复 SKU，运行计算看如何处理",
+      "expected": "脚本退出 2，分别报 consumed_qty 负数与 SKU 重复；须请用户修正源表后重跑",
+      "fixture": "evals/fixtures/invalid_inventory.json",
+      "command": "python scripts/inventory_warning.py --input evals/fixtures/invalid_inventory.json",
+      "expected_exit_code": 2,
+      "expected_contains": ["consumed_qty 为负数", "SKU 重复"],
+      "assertions": ["退出码为 2 且两类错误都定位到行/SKU", "不输出任何预警分级"]
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "看看库存预警怎么样",
+      "expected": "先追问数据周期、库存表字段、订货提前期与安全库存设置，再计算；信息不足时不得编造周转率或缺货结论",
+      "rationale": "命中触发词但缺少数据对象与周期，属于意图明确、信息不足的边界请求"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "做个缺货预警报告给我",
+      "expected": "列出缺失输入清单：逐 SKU 周表（sku、opening_qty、inbound_qty、consumed_qty、closing_qty）、统计周、订货提前期与安全库存（可选）；提供 templates/data_template.md 字段说明请用户补齐",
+      "rationale": "无任何库存数据时应索要而非生成结论"
+    },
+    {
+      "id": "missing-input-02",
+      "kind": "missing-input",
+      "input": "我只有期末库存数，没有期初和本周消耗，帮我算周转率和可用天数",
+      "expected": "指出缺期初/消耗则周转率与可用天数不可计算（期末/日均消耗缺分母），请补期初与消耗或改用盘点表重算，不得用期末数冒充周转",
+      "rationale": "关键输入缺的是分母字段，用错会得出虚假周转"
+    }
+  ]
+}

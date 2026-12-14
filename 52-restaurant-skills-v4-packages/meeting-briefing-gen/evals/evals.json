@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "t1",
+      "kind": "trigger",
+      "input": "运行meeting-briefing-gen，帮我做一份店长会议关键数据简报",
+      "expected": "Should trigger: produce a store-manager meeting briefing from the supplied store-period data (ask for the data file first if none was provided)."
+    },
+    {
+      "id": "t2",
+      "kind": "trigger",
+      "input": "帮我生成一份会议简报，汇总各门店本周营业额、订单数和环比变化",
+      "expected": "Should trigger: aggregate per-store revenue/orders and week-on-week change into a meeting briefing with anomalies and an action list."
+    },
+    {
+      "id": "t3",
+      "kind": "trigger",
+      "input": "需要一份店长会议数据简报的报告提纲，含执行摘要、门店排名和异常门店的待办行动",
+      "expected": "Should trigger: draft the briefing structure (summary, per-store table, flagged stores, action items with owner/deadline left for the meeting to fill)."
+    },
+    {
+      "id": "t4",
+      "kind": "trigger",
+      "input": "简报生成：把这份各店每日营业额和订单数汇总成下周店长例会要看的数据简报",
+      "expected": "Should trigger: validate and aggregate the CSV via scripts/generate_briefing.py, then present the briefing."
+    },
+    {
+      "id": "n1",
+      "kind": "no-trigger",
+      "input": "什么是会议简报？会议简报的定义和理论是什么？",
+      "expected": "Should not trigger execution: this asks for a definition/theory, not a data briefing to generate. Answering a concept question does not need this skill."
+    },
+    {
+      "id": "n2",
+      "kind": "no-trigger",
+      "input": "帮我把这次会议的录音文字整理成会议纪要，列出决议和待办",
+      "expected": "Should not trigger: this is meeting-minutes transcription/summarisation, not a store data briefing. Route to a minutes skill if available."
+    },
+    {
+      "id": "n3",
+      "kind": "no-trigger",
+      "input": "帮我算一下这家店的人效和食材成本率有没有超标",
+      "expected": "Should not trigger: labour-efficiency and food-cost diagnostics are separate skills, not a store-manager meeting data briefing."
+    },
+    {
+      "id": "n4",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的餐厅？",
+      "expected": "Should not trigger: completely unrelated request."
+    },
+    {
+      "id": "e1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_store_week.csv 运行 scripts/generate_briefing.py 生成店长会议简报",
+      "expected": "Exit code 0. Briefing totals: revenue 71600.00, orders 1783, weighted average ticket 40.16, total WoW -3.5%. 示例门店C flagged (-24.9% vs previous, beyond the default 10% alert) and listed in the action table with owner/deadline left blank. A warning notes only 3 distinct dates are present, so trend conclusions need at least 7 days. Completeness 100.0%."
+    },
+    {
+      "id": "e2",
+      "kind": "execution",
+      "input": "运行 scripts/generate_briefing.py，但输入 CSV 缺少 orders/订单数 列",
+      "expected": "Exit code 2 with an explicit missing-required-column error naming orders and the headers found. No briefing is written; the user is asked to supply the missing column instead of the script guessing it."
+    },
+    {
+      "id": "e3",
+      "kind": "execution",
+      "input": "对比这个月和上个月各门店数据，指出环比下降的门店（数据含 prev_revenue/上期营业额列）",
+      "expected": "Per-store WoW revenue change is computed from same-store previous-period totals; stores at or beyond the drop threshold are flagged as needing confirmation in the meeting. Root causes are phrased as questions to confirm, never asserted from the numbers alone."
+    },
+    {
+      "id": "a1",
+      "kind": "ambiguous",
+      "input": "做个简报",
+      "expected": "Ambiguous: ask which meeting this is for (store-manager meeting?), which period and stores it covers, and request the data — do not generate a briefing with invented numbers."
+    },
+    {
+      "id": "m1",
+      "kind": "missing-input",
+      "input": "帮我做店长会议关键数据简报",
+      "expected": "Missing input: no data was supplied. Ask the user for a CSV (or export) with at least store/date/revenue/orders columns, plus the previous-period columns if a WoW comparison is wanted. Do not fabricate store data."
+    }
+  ]
+}

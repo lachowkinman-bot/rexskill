@@ -1,0 +1,116 @@
+{
+  "skill": "equipment-maintenance-predictor",
+  "description": "Trigger, no-trigger, ambiguous, missing-input and execution cases converted from the former tests/ queries, assertions and scenarios. Fixtures are synthetic and live under evals/fixtures/.",
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "运行equipment-maintenance-predictor，帮我看看哪台设备快坏了",
+      "expected": "触发本技能，先核对设备台账与维保记录，再按公式给出风险排序与维护计划",
+      "rationale": "精确触发词，与显式技能名调用一致（源自 tests/queries.json positive exact_match）"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "帮我做一份设备维护预测，冷藏柜最近停机有点多",
+      "expected": "触发本技能，索取或读取设备清单、安装与上次保养日期、近90天故障与停机记录后评分",
+      "rationale": "核心触发短语「设备维护预测」加具体设备停机诉求（源自 queries.json natural_language）"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "哪台设备快到期保养了？帮我排一份下个月的预防性维护计划",
+      "expected": "触发本技能，按到期日与风险分排出本月/下月保养计划，每项含责任角色、期限、备件预检、验收标准",
+      "rationale": "别名「维护预警/预测性维护」语义，诉求是到期提醒与排期（源自 queries.json triggers）"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "我们几家门店设备故障越来越多，帮我预测维护预警，哪些该提前检修",
+      "expected": "触发本技能，分门店核对台账后评分，重复故障设备先做5Why再定检修方案",
+      "rationale": "自然语言触发，命中「维护预警」且诉求为故障预测与提前检修（源自 queries.json fuzzy_match）"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "什么是预测性维护？给个定义和概念解释",
+      "expected": "不触发执行；可做一般概念回答，不给任何门店的设备评分或到期日",
+      "rationale": "理论/定义类问题，非对具体门店设备的预测诉求（源自 queries.json negative similar_but_unrelated）"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的，帮我订外卖",
+      "expected": "不触发本技能",
+      "rationale": "与设备维护完全无关的日常问题（源自 queries.json completely_irrelevant）"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "帮我分析这个月的食材成本率和人效，再看看库存预警",
+      "expected": "不触发本技能，应走食材成本/人效/库存等单点运营分析，而非设备维护预测",
+      "rationale": "相邻技能域，含近似词「预警」但对象是库存与成本（源自 queries.json other_skills）"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "烤箱昨晚突然坏了，帮我报个这周上门维修的维修费用",
+      "expected": "不触发本技能；已发生故障的当场维修与费用咨询不是维护预测，预测技能只在事后复盘时更新台账",
+      "rationale": "对象是已坏设备的维修报价，非到期/故障风险预测"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "用示例台账跑一次维护预测并解读结果，基准日用2026-06-01",
+      "expected": "退出码0，输出汇总JSON含total=6/high=1/medium=2/low=3/overdue=3，EQ-REF-001为88.4分high；生成风险清单CSV与汇总JSON",
+      "fixture": "evals/fixtures/sample_equipment.csv",
+      "command": "python scripts/predict_maintenance.py --input evals/fixtures/sample_equipment.csv --as-of 2026-06-01",
+      "expected_exit_code": 0,
+      "expected_contains": ["\"total_equipment\": 6", "\"high_risk_count\": 1", "\"medium_risk_count\": 2", "\"low_risk_count\": 3", "\"overdue_count\": 3", "\"equipment_id\": \"EQ-REF-001\"", "\"risk_score\": 88.4", "\"risk_level\": \"high\""],
+      "assertions": ["EQ-REF-001 总分88.4可按公式复算（逾期40.0+故障25.0+停机18.0+机龄5.4）", "报告须点名EQ-REF-001为高风险且故障5次需5Why，EQ-HVAC-001逾期13天但34.3低风险只按期保养，逾期数(3)与高风险数(1)分开汇报", "输出须含 maintenance_risk_register.csv 与 maintenance_summary.json 且行数与输入一致"]
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "示例台账把 downtime_hours_90d 列删了，运行看如何处理",
+      "expected": "退出码2，报错定位缺少必需列 downtime_hours_90d，不输出风险分，提示用户补齐该列",
+      "fixture": "evals/fixtures/incomplete_equipment.csv",
+      "command": "python scripts/predict_maintenance.py --input evals/fixtures/incomplete_equipment.csv --as-of 2026-06-01",
+      "expected_exit_code": 2,
+      "expected_contains": ["缺少必需列: downtime_hours_90d"],
+      "assertions": ["退出码为2且错误定位到缺失列 downtime_hours_90d", "不得跳过缺失列直接输出风险分；须向用户索要该列或补齐近90天停机记录"]
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "示例台账含无效日期、负数故障次数和重复设备编号，运行看如何处理",
+      "expected": "退出码2，三类错误逐项报错（无效日期、负数、重复编号），不评分，提示用户修正台账后重跑",
+      "fixture": "evals/fixtures/invalid_equipment.csv",
+      "command": "python scripts/predict_maintenance.py --input evals/fixtures/invalid_equipment.csv --as-of 2026-06-01",
+      "expected_exit_code": 2,
+      "expected_contains": ["last_maintenance_date 日期无效", "failure_count_90d 不能为负数", "重复 equipment_id: EQ-BAD-001"],
+      "assertions": ["退出码为2且三类错误逐项定位（行号、字段）", "不得对无效行评分或猜测日期；须请用户修正台账后重跑"]
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "看看设备维护情况怎么样",
+      "expected": "先追问范围：哪家/哪些门店、哪些设备、台账数据到哪天，再按公式评分；信息不足时不得编造到期日或分数",
+      "rationale": "命中触发词但缺少门店、设备与数据范围，属于意图明确、信息不足的边界请求（源自 queries.json fuzzy_match）"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "做个设备维护预测报告给我",
+      "expected": "列出缺失输入清单：设备编号与类型、安装日期、上次保养日期、保养周期、近90天故障次数与停机小时；提供 templates/data_template.md 字段说明请用户补齐，不直接生成结论（源自 test_scenarios 场景4）",
+      "rationale": "无任何台账输入，缺失输入时应索要而非生成报告"
+    },
+    {
+      "id": "missing-input-02",
+      "kind": "missing-input",
+      "input": "我只有设备清单（名称和大概买了几年），没有保养日期也没有故障记录，帮我算哪台快坏了",
+      "expected": "指出缺失关键字段（last_maintenance_date、failure_count_90d、downtime_hours_90d 及确切 install_date），说明无这些字段算不出可信到期日与风险分，列补采清单，不用大概年份编造分数",
+      "rationale": "只有粗略清单，关键评分输入缺失（源自 test_scenarios 场景2 部分数据缺失的边界）"
+    }
+  ]
+}

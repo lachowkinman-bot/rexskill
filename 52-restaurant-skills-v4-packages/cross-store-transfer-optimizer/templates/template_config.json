@@ -1,0 +1,14 @@
+{
+  "skill": "cross-store-transfer-optimizer",
+  "source_of_truth": "scripts/optimize_transfers.py 的建议 CSV 与汇总 JSON；模板只定结构不算数",
+  "xlsx_sheets": [
+    {"name": "调拨建议", "source": "proposals.csv", "columns": ["from_store", "to_store", "sku", "expiry_date", "arrival_date", "transfer_qty", "unit_cost", "transfer_cost_per_unit", "net_saving_total"]},
+    {"name": "供需汇总", "columns": ["store_id", "sku", "on_hand_qty", "usable_in_horizon", "need_qty", "surplus_qty", "classification"]},
+    {"name": "未满足与风险", "source": "summary.unmet_needs / pre_arrival_gaps / expired_qty"},
+    {"name": "执行跟踪", "columns": ["from_store", "to_store", "sku", "expiry_date", "transfer_qty", "dispatch_date", "arrival_date", "received_qty", "variance", "status"]}
+  ],
+  "docx_sections": ["封面", "执行摘要", "调拨建议表", "不调什么及原因", "未满足缺口", "执行与跟踪", "附注"],
+  "required_parameters": ["as_of", "lead_days", "cover_days"],
+  "optional_parameters": ["min_transfer_qty", "min_days_after_arrival", "transfer_cost_per_unit"],
+  "status_values": ["待确认", "已发起", "在途", "已收货", "有差异", "已取消"]
+}

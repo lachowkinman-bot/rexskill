@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下菜单价格敏感度，这是最近8周每个菜品的价格和销量数据，文件我上传了。",
+      "expected": "触发本技能：先确认字段（item、price、quantity，可选 date 与 unit_cost），再运行 scripts/analyze_price_sensitivity.py 输出每项的弧弹性与各价格点观测数，不编造数据。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "我们把招牌面提价后销量掉了，帮我算价格弹性，看看顾客对涨价敏不敏感。",
+      "expected": "触发本技能：要求提供涨价前后的可比周期数据（或指出数据文件路径由用户给出），按菜品分别计算弧弹性和收入/贡献变化，并提示促销、星期等混杂因素。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行 price-sensitivity-analyzer，我有 CSV，想比较每个菜品在不同价格点的销量，看看该用哪种定价策略。",
+      "expected": "触发本技能：运行 scripts/analyze_price_sensitivity.py，报告每个价格点的平均销量、弧弹性和弹性为空时的原因（如只有一个价格点），不给出无数据支撑的定价结论。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "最近降价促销后饮品销量涨了不少，帮我做一个价格敏感分析，判断降价划不划算。",
+      "expected": "触发本技能：需要提供价格与销量（最好含单位成本）数据；若只有促销期数据，明确指出无法把促销效应与价格效应分开，不硬算弹性。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是价格弹性？给我讲讲这个概念的定义。",
+      "expected": "不触发执行型分析：这是纯概念问答，没有自有数据与测算任务，可简短解释定义或建议改走数据分析请求，不要虚构门店数据跑脚本。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我订今晚的外卖，看看附近有什么好吃的。",
+      "expected": "不触发：点餐/找店与价格敏感度分析无关，不调用本技能的脚本。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "这家店的菜单价格是多少？今天营业到几点？",
+      "expected": "不触发：只是查询菜单信息与营业时间，没有价格与销量数据测算需求，不运行弹性分析。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "帮我做一份员工排班的人效分析，看谁每小时效率最高。",
+      "expected": "不触发本技能：这是人效/排班分析，属于其他技能领域，不套用价格弹性口径。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_sales.csv 运行 scripts/analyze_price_sensitivity.py，输出 JSON 和汇总 CSV，告诉我每道菜的弹性；凉菜拼盘只有一个价格点怎么办？",
+      "expected": "退出码 0；JSON 中招牌面弧弹性约 -1.5882（elastic），饮品约 -0.4359（inelastic），凉菜拼盘弹性为 null 且原因为 insufficient-price-variation；汇总 CSV 被生成并验证非空，不得声称生成了未经验证的文档。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/invalid_missing_quantity.csv 运行 scripts/analyze_price_sensitivity.py。",
+      "expected": "退出码 2；错误信息明确指出缺少 quantity 列（可选 quantity/qty/units_sold），不生成成功结果，不猜测或补造销量数据。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "价格敏感度怎么样？",
+      "expected": "信息不足时先澄清：询问是哪家店/哪些菜品、哪个时间段、数据在哪里（字段至少含 item、price、quantity），在拿到数据前不给出任何数值结论。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我算一下价格弹性。",
+      "expected": "缺少输入时向用户索要数据文件或表格，列明必需字段 item、price、quantity（可选 date、unit_cost），不要猜测文件路径或编造销量。"
+    }
+  ]
+}

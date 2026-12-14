@@ -1,0 +1,52 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "Excel数据分析表（空白模板，无数据行）",
+        "sheets": [
+          {"name": "执行摘要", "type": "summary", "description": "核心发现和建议"},
+          {"name": "原始数据", "type": "data", "description": "清洗后的原始数据，口径见 data_template.md"},
+          {"name": "分析结果", "type": "analysis", "description": "计算结果和指标"},
+          {"name": "改进方案", "type": "recommendations", "description": "改进行动计划"},
+          {"name": "跟踪表", "type": "tracking", "description": "执行进度跟踪"}
+        ],
+        "formatting": {
+          "header_style": {"fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true},
+          "data_style": {"border": true, "wrap_text": false},
+          "number_format": {"percentage": "0.00%", "decimal": "0.00"}
+        }
+      },
+      "docx": {
+        "description": "Word分析报告（空白模板）",
+        "sections": [
+          {"name": "封面", "type": "cover", "required": true},
+          {"name": "执行摘要", "type": "executive_summary", "required": true},
+          {"name": "详细分析", "type": "detailed_analysis", "required": true},
+          {"name": "改进建议", "type": "recommendations", "required": true},
+          {"name": "附录", "type": "appendix", "required": false}
+        ]
+      },
+      "pptx": {
+        "description": "PPT汇报演示（空白模板）",
+        "slides": [
+          {"name": "封面", "type": "title"},
+          {"name": "核心发现", "type": "key_findings"},
+          {"name": "数据分析", "type": "data_analysis"},
+          {"name": "改进建议", "type": "recommendations"},
+          {"name": "行动计划", "type": "action_plan"}
+        ]
+      }
+    },
+    "data_requirements": {
+      "completeness_threshold": 95,
+      "min_rows": 7,
+      "date_format": "YYYY-MM-DD",
+      "required_columns": ["date", "store", "product", "units_sold"],
+      "optional_columns": ["orders", "complaints", "rating", "revenue"]
+    },
+    "quality_checks": {
+      "pre_output": ["数据完整性检查", "字段类型验证", "异常值检测", "格式规范性检查"],
+      "post_output": ["文件生成验证", "内容完整性检查", "格式正确性检查"]
+    }
+  }
+}

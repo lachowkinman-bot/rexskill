@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "我们店会员复购率从上个月的35%掉到20%了，帮我诊断一下原因",
+      "expected": "应触发 repurchase-rate-diagnoser。先确认复购口径（周期复购率还是队列复购率）和比较窗口，要求提供至少含 member_id,order_date,store_id,channel 的订单明细或每期每分段的活跃/复购会员数，不得直接断言流失原因。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "最近回头客越来越少，客户留存很差。用 repurchase-rate-diagnoser 分析一下2月数据，看看怎么回事",
+      "expected": "应触发 repurchase-rate-diagnoser。要求至少两期完整同口径数据做对比，先对分子/分母再按门店或渠道分解，最后才列可验证假设。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "帮我做一份复购诊断：对比1月和2月，按门店和渠道看哪部分掉得最多",
+      "expected": "应触发 repurchase-rate-diagnoser。先验数据再算两期复购率，变化用百分点表达，并给出门店与渠道分段的活跃会员数、复购会员数和段内率。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "运行repurchase-rate-diagnoser，帮我分析一下复购率情况",
+      "expected": "应触发 repurchase-rate-diagnoser。因尚未给出口径和窗口，先追问时间窗口与复购定义，并索要数据字段清单，不直接输出结论数字。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "复购率的定义是什么？给我讲讲概念",
+      "expected": "不应启动复购诊断流程。可以简答概念并说明本技能的两种口径区别，但不得声称已完成数据诊断；用户后续拿数据要求诊断时再触发。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我看一下今天的食材成本、库存预警和门店人效",
+      "expected": "不应触发本技能。这是成本与人效问题，与会员复购率诊断无关，应转交对应技能或说明不在本技能范围。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的？餐厅今天营业到几点",
+      "expected": "不应触发本技能。与会员复购数据诊断无关，按普通问答处理。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/orders_sample.csv 运行诊断，比较2026-01与2026-02的复购率",
+      "expected": "运行 scripts/validator.py（退出码0，valid为真，16行、8名会员、2个月）与 scripts/executor.py（退出码0）。结果必须为：2026-01 活跃6、复购3、率0.5；2026-02 活跃6、复购1、率0.1667；变化-33.33个百分点；最近一月按门店 S1 率0.3333、S2 率0.0。须转述小样本警告（每月活跃6小于30），不得把合成数据当作真实门店结论。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "输入一份只有 member_id,order_date,store_id 三列、缺少 channel 的订单CSV，让脚本算按渠道复购率",
+      "expected": "scripts/validator.py 输出 valid=false 并指出缺列 channel，退出码2；scripts/executor.py 同样以退出码2 报错且不生成报告。不得跳过校验用缺失渠道的数据下结论，应先让用户补齐 channel 列。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "复购最近不太好，看看怎么回事",
+      "expected": "信息不足以直接诊断：先追问比较窗口、复购口径定义、门店范围与可提供的数据字段。在得到数据前只列诊断计划，不给出下降幅度或根因。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我诊断复购率下降并生成一份诊断报告，数据我还没整理好",
+      "expected": "不得编造数值或生成虚假报告。明确索要订单明细（member_id,order_date,store_id,channel）或每期每分段活跃/复购会员汇总，并说明缺数据时无法运行 scripts/executor.py（缺 --input 时退出码2）。"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01-exact-name",
+      "kind": "trigger",
+      "input": "运行 competitor-strategy-gen",
+      "expected": "触发本技能，进入输入校验：先收集竞品、自有与竞品可比项价格等必需字段，缺失时向用户索要而不猜测。"
+    },
+    {
+      "id": "trigger-02-competitor-drop",
+      "kind": "trigger",
+      "input": "对手降价了，我们这家店要不要跟？帮我做个竞争对手价格变动应对策略",
+      "expected": "触发本技能，逐项比较自有价与竞品价、测算跟随后的毛利，并给出跟随、差异化或暂不跟随等至少两个方案及触发条件。"
+    },
+    {
+      "id": "trigger-03-new-competitor-window",
+      "kind": "trigger",
+      "input": "同商圈新开了一家店，套餐比我们便宜不少，帮我生成应对方案",
+      "expected": "触发本技能，先按同规格可比项对齐新店与自有套餐，再比较价格差、成本与销量证据后给出方案。"
+    },
+    {
+      "id": "trigger-04-alias-strategy",
+      "kind": "trigger",
+      "input": "帮我做竞争策略，对手策略和竞品改价一起看",
+      "expected": "触发本技能，按竞品汇总价格差率与竞品更低的项数，并说明每个方案的复查阈值。"
+    },
+    {
+      "id": "no-trigger-01-theory",
+      "kind": "no-trigger",
+      "input": "什么是竞争策略？这个概念最早怎么来的？",
+      "expected": "不触发执行流程，只简短回答概念问题，不索要门店数据、不生成对比表。"
+    },
+    {
+      "id": "no-trigger-02-other-skill",
+      "kind": "no-trigger",
+      "input": "帮我算一下食材成本率和人效",
+      "expected": "不触发本技能；这是成本与人效问题，应转交相应主题技能或作一般说明，不套用竞品对比流程。"
+    },
+    {
+      "id": "no-trigger-03-irrelevant",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的？",
+      "expected": "不触发本技能，作普通闲聊回答，不生成任何策略文档。"
+    },
+    {
+      "id": "no-trigger-04-menu-question",
+      "kind": "no-trigger",
+      "input": "我们菜单上有几道菜适合上小程序外卖？",
+      "expected": "不触发本技能；问题是渠道选品而非竞品改价应对，不进行竞品价格对比。"
+    },
+    {
+      "id": "execution-01-sample-fixture",
+      "kind": "execution",
+      "input": "用 evals/fixtures/competitor_prices_sample.csv 跑一遍 competitor-strategy-gen，输出 JSON 和 Markdown",
+      "expected": "运行 python scripts/analyze_competitor_prices.py --input evals/fixtures/competitor_prices_sample.csv --output-json <输出> --output-md <输出> 退出码为 0；结果包含 5 个可比项、2 个竞品，竞品甲有 2 项更低，招牌套餐A 对竞品甲的价格差率为 -7.89%，并给出跟随后的单位毛利。"
+    },
+    {
+      "id": "execution-02-missing-column",
+      "kind": "execution",
+      "input": "用 evals/fixtures/competitor_prices_missing.csv 跑竞品分析",
+      "expected": "脚本退出码为 2，错误信息指出缺少必需字段 own_price 并列出必需字段，不生成成功结论；技能据此向用户索要自有价数据。"
+    },
+    {
+      "id": "execution-03-rise-and-bundle",
+      "kind": "execution",
+      "input": "竞品乙的招牌套餐A 比我们贵 4 元，但新品套餐D 比我们便宜 6 元，怎么应对？已有成本和销量数据",
+      "expected": "触发并完成分析：区分招牌品涨价与新品低价两类动作，逐项说明价格差与跟随毛利，给出选择性跟随与差异化等方案，不得只因一项更低就全店降价。"
+    },
+    {
+      "id": "ambiguous-01-vague-competitor-move",
+      "kind": "ambiguous",
+      "input": "竞品最近动作很大，帮我应对一下",
+      "expected": "先澄清再分析：询问是哪个竞品、哪些可比项、改价幅度与周期、自有成本与销量；信息补齐前不编造价格差结论，可先说明将如何比较。"
+    },
+    {
+      "id": "missing-input-01-no-data",
+      "kind": "missing-input",
+      "input": "帮我做个竞争策略，没有数据你先写着",
+      "expected": "不凭空生成具体数字：列出必需字段 competitor、item、own_price、competitor_price 与可选字段 own_cost、own_volume、competitor_volume，请用户提供同周期数据，或仅给出待填模板。"
+    }
+  ]
+}

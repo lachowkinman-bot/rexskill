@@ -1,0 +1,67 @@
+{
+  "skill_name": "cashflow-warning-system",
+  "skill_id": "cashflow-warning-system",
+  "version": "2.0.0",
+  "triggers": [
+    "现金流",
+    "现金流预警",
+    "资金预警"
+  ],
+  "aliases": [
+    "现金流",
+    "现金流预警"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行cashflow-warning-system",
+      "现金流",
+      "现金流预警",
+      "资金预警"
+    ],
+    "natural_language": [
+      "帮我分析一下现金流情况",
+      "我想看看现金流怎么样",
+      "现金流数据给我看看",
+      "做个现金流报告",
+      "现金流分析",
+      "帮我生成现金流",
+      "现金流一下最近的数据",
+      "需要一份现金流"
+    ],
+    "fuzzy_match": [
+      "最近现金流怎么样",
+      "看看现金流",
+      "现金流相关",
+      "多店管理的现金流"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "现金流的历史",
+      "现金流的理论",
+      "什么是现金流",
+      "现金流的定义",
+      "现金流的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单信息"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "多店管理"
+  }
+}

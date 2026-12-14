@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下这家店满减活动的促销ROI，基线期和活动期数据都在表里",
+      "expected": "触发本技能：按基线收入、活动收入、促销成本与毛利率计算增量收入、收入ROI与利润ROI"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "这场买赠活动回报怎么样？增量收入和增量毛利分别是多少？",
+      "expected": "触发本技能：要求给出收入口径与利润口径两个结论，不只报营业额涨幅"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "做个促销效果评估，看看这个月打折活动值不值得继续",
+      "expected": "触发本技能：以增量利润是否为正判断继续、调整或停止"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "促销活动效果评估：帮我算下ROI分析，活动成本和基线都齐了",
+      "expected": "触发本技能：数据齐全时直接进入字段口径确认与脚本计算"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是促销ROI的定义？",
+      "expected": "不触发计算：这是概念解释问题，只需说明定义，不运行ROI计算"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我看看今天的食材成本率和库存预警",
+      "expected": "不触发本技能：属于食材成本/库存类问题，应走对应技能，不做促销ROI计算"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的，帮我订外卖",
+      "expected": "不触发本技能：与促销活动效果评估无关的日常请求"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "餐厅营业时间是多少，有没有包间可订？",
+      "expected": "不触发本技能：查询门店营业信息与菜品信息，不计算活动回报"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_promotions.csv 计算每场活动的收入ROI和利润ROI并汇总",
+      "expected": "运行 scripts/promotion_roi.py 退出码0：synthetic-a 利润ROI为0.125结论继续，synthetic-b 利润ROI为-1.5结论调整或停止，合计加权利润ROI为-0.85；输出JSON存在且合计成本5000可勾稽"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "根据样例数据判断哪场活动应该停，并说明盈亏平衡增量收入",
+      "expected": "指出 synthetic-b 应停：盈亏平衡增量收入6000而实际增量仅1000，增量利润扣成本后为-4500；synthetic-a 盈亏平衡约3636.36、实际增量5000"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "用 evals/fixtures/invalid_missing_promo_cost.csv 计算促销ROI",
+      "expected": "脚本退出码2并指出缺少必填列 promo_cost，不输出结论；修复数据后方可重算，不得绕过校验手算"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "看看最近促销效果怎么样",
+      "expected": "先澄清：确认是哪场活动、基线期来源与收入口径、促销成本包含项后再计算，不猜测基线"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我算促销ROI",
+      "expected": "不猜测默认值：列出必填字段 campaign_id、baseline_revenue、promo_revenue、promo_cost，并向用户索要补充数据（利润ROI还需两期毛利率小数）"
+    },
+    {
+      "id": "missing-input-2",
+      "kind": "missing-input",
+      "input": "活动期收入15000，餐馆毛利率约六成，帮我算这场活动赚没赚",
+      "expected": "指出缺基线收入与促销成本，不能判定增量与盈利；要求补基线（可比期口径）与成本清单，拒绝编造毛利率替代基线"
+    }
+  ]
+}

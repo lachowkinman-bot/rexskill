@@ -1,0 +1,5 @@
+store_id,check_date,dimension,item_name,max_score,score,critical,evidence
+STORE-X,2026-06-01,Q,食材新鲜度,10,12,1,记录示例-X01
+STORE-X,2026-06-01,X,未知维度项,10,8,0,记录示例-X02
+,2026-06-01,S,门店编号缺失项,10,8,0,记录示例-X03
+STORE-X,2026-06-01,S,点单响应速度,abc,8,0,记录示例-X04

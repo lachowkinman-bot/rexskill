@@ -1,0 +1,7 @@
+﻿date,summary,amount_paid,tax_type,receipt_no,source_file,source_row
+2026-01-18,缴纳上月增值税,5000.00,增值税,TX0001,tax_receipts.csv,2
+2026-01-20,缴纳印花税,8.37,印花税,TX0002,tax_receipts.csv,3
+2026-02-18,缴纳上月增值税,3721.08,增值税,TX0003,tax_receipts.csv,4
+2026-02-20,缴纳印花税,5.82,印花税,TX0004,tax_receipts.csv,5
+2026-03-18,缴纳上月增值税,4809.92,增值税,TX0005,tax_receipts.csv,6
+2026-03-20,缴纳印花税,13.13,印花税,TX0006,tax_receipts.csv,7

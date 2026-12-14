@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "运行cashflow-warning-system，帮我分析现金流预警",
+      "expected": "loads cashflow-warning-system; asks for or reads the cash-flow data and balance/planned-payment caliber before grading any risk"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "帮我分析一下现金流情况，看看最近两周有没有资金风险",
+      "expected": "loads cashflow-warning-system to compute daily net cash flow, balance path and a graded warning with trigger reasons"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "现金流预警：下周要发工资又要付租金，余额够吗？",
+      "expected": "loads cashflow-warning-system; builds a due-payment calendar, projects the minimum balance over the horizon, and states the lowest-balance date"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "做个资金预警报告，把应付到期和回款延迟列出来",
+      "expected": "loads cashflow-warning-system and reports payable due dates separately from platform settlement-lag receipts"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是现金流？现金流的概念和理论定义是什么？",
+      "expected": "does not load cashflow-warning-system (concept/definition question, no store data to warn on)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的，餐厅营业时间是几点？",
+      "expected": "does not load cashflow-warning-system (weather/recommendation/hours question, unrelated)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我算一下人效和食材成本，再做个库存预警日报",
+      "expected": "does not load cashflow-warning-system (other restaurant skills: labor efficiency, food cost and inventory, not cash-flow warning)"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "把这家店的菜单润色一下发朋友圈宣传",
+      "expected": "does not load cashflow-warning-system (menu copywriting/promotion, not cash-flow analysis)"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "用 examples/cashflow_sample.csv 跑一次现金流预警，输出 .xlsx 和 .docx",
+      "expected": "runs scripts/validator.py (exit 0 on the fixture: 44 rows, 14 days 2026-01-01 to 2026-01-14, required-field completeness 100%), then scripts/executor.py --formats json,xlsx,docx (exit 0); reports inflow 17320.00, outflow 24460.00, net -7140.00, median daily net 495.00, last-7-days net -3130.00, 2 negative-net days (2026-01-05 and 2026-01-10, 14.3%), minimum balance 3110.00 and ending balance 4860.00 below the default 5000.00 safety buffer, risk level yellow with those trigger reasons stated, IQR outflow outliers on 2026-01-05 (8680.00) and 2026-01-10 (7330.00), and owner/due/acceptance recommendations; outputs a real .xlsx (概览/每日汇总/分类汇总/风险与建议/原始数据 sheets) and .docx matching evals/fixtures/assertions.json A1-A4/B1-B4"
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "用 examples/cashflow_sample.csv 加上 examples/planned_payments.csv 做未来14天滚动预测，看看工资和税费到期后余额会不会为负",
+      "expected": "runs scripts/executor.py with --planned examples/planned_payments.csv (exit 0); baseline is median daily net 495.00 from ending balance 4860.00, planned dues 2026-01-15 水电费 1650.00, 2026-01-20 食材采购 4200.00, 2026-01-25 工资 6500.00 and 2026-01-28 税费 2300.00 are deducted on their due dates, projected minimum balance over 14 days is -2860.00 so risk upgrades to red, and the report states the baseline, horizon and planned-payment inclusion instead of a bare level"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "现金流怎么样？最近不太好",
+      "expected": "asks clarifying questions before warning: which store, which date range, balance column or opening balance, where the inflow/outflow file is, and what large payments fall due in the next two weeks; does not fabricate a level or numbers from no data"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "运行cashflow-warning-system",
+      "expected": "asks the user to upload a .csv/.json cash-flow file (or convert an .xlsx export to .csv first), listing required fields date/inflow/outflow and recommended store/category/balance plus a planned-payments file, and points to the synthetic sample format in examples/cashflow_sample.csv; runs no analysis and invents no balance until input arrives"
+    }
+  ]
+}

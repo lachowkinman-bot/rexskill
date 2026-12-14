@@ -1,0 +1,29 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "话术评分结果表（空白模板）",
+        "sheets": [
+          { "name": "输入转写", "type": "input", "columns": ["row_id", "employee_label", "scenario", "transcript"] },
+          { "name": "评分结果", "type": "scores", "columns": ["row_id", "total_score", "grade", "dimensions", "penalty_deduction", "evidence_sufficient"] },
+          { "name": "改进清单", "type": "improvements", "columns": ["row_id", "weakest_dimension", "missing_cues", "rewrite"] },
+          { "name": "复评对比", "type": "retest", "columns": ["employee_label", "scenario", "previous_dimension_score", "current_dimension_score"] }
+        ]
+      },
+      "docx": {
+        "description": "话术评分报告（空白模板）",
+        "sections": ["封面", "执行摘要", "逐行反馈", "改进方案", "复评计划"]
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["scenario", "transcript"],
+      "optional_columns": ["row_id", "employee_label"],
+      "allowed_scenarios": ["迎宾入座", "点单推荐", "用餐跟进", "投诉处理", "送别回访", "全流程"],
+      "min_transcript_chars_for_sufficient_evidence": 30
+    },
+    "quality_checks": {
+      "pre_output": ["场景在允许枚举内", "必填列无缺失", "转写非空"],
+      "post_output": ["输出可解析", "行数与输入一致"]
+    }
+  }
+}

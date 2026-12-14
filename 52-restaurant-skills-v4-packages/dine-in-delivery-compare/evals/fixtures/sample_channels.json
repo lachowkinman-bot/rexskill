@@ -1,0 +1,19 @@
+{
+  "note": "Synthetic aggregated daily fixture for script testing (invented store, 2026-01-05 to 2026-01-11). Not real business data.",
+  "rows": [
+    {"date": "2026-01-05", "channel": "堂食", "orders": 80, "revenue": 5280, "rating": 4.6, "rating_n": 80, "wait_min": 12},
+    {"date": "2026-01-05", "channel": "外卖", "orders": 100, "revenue": 4000, "rating": 4.5, "rating_n": 100, "wait_min": 32},
+    {"date": "2026-01-06", "channel": "堂食", "orders": 85, "revenue": 5695, "rating": 4.7, "rating_n": 85, "wait_min": 13},
+    {"date": "2026-01-06", "channel": "外卖", "orders": 105, "revenue": 4305, "rating": 4.6, "rating_n": 105, "wait_min": 33},
+    {"date": "2026-01-07", "channel": "堂食", "orders": 90, "revenue": 6120, "rating": 4.5, "rating_n": 90, "wait_min": 14},
+    {"date": "2026-01-07", "channel": "外卖", "orders": 110, "revenue": 4620, "rating": 4.4, "rating_n": 110, "wait_min": 34},
+    {"date": "2026-01-08", "channel": "堂食", "orders": 95, "revenue": 6460, "rating": 4.6, "rating_n": 95, "wait_min": 15},
+    {"date": "2026-01-08", "channel": "外卖", "orders": 115, "revenue": 4830, "rating": 4.5, "rating_n": 115, "wait_min": 35},
+    {"date": "2026-01-09", "channel": "堂食", "orders": 110, "revenue": 7700, "rating": 4.4, "rating_n": 110, "wait_min": 18},
+    {"date": "2026-01-09", "channel": "外卖", "orders": 130, "revenue": 5720, "rating": 4.3, "rating_n": 130, "wait_min": 38},
+    {"date": "2026-01-10", "channel": "堂食", "orders": 140, "revenue": 10080, "rating": 4.5, "rating_n": 140, "wait_min": 20},
+    {"date": "2026-01-10", "channel": "外卖", "orders": 150, "revenue": 6750, "rating": 4.4, "rating_n": 150, "wait_min": 42},
+    {"date": "2026-01-11", "channel": "堂食", "orders": 120, "revenue": 8280, "rating": 4.6, "rating_n": 120, "wait_min": 17},
+    {"date": "2026-01-11", "channel": "外卖", "orders": 135, "revenue": 5805, "rating": 4.5, "rating_n": 135, "wait_min": 39}
+  ]
+}

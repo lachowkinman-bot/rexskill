@@ -1,0 +1,39 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "逐 SKU 周库存数据输入与预警汇总工作簿",
+        "sheets": [
+          {"name": "数据输入", "type": "data", "description": "sku, opening_qty, inbound_qty, consumed_qty, closing_qty 及可选 prev_consumed_qty, lead_time_days, safety_stock_qty"},
+          {"name": "预警汇总", "type": "summary", "description": "按严重、预警、提示排序的预警行及建议动作"},
+          {"name": "待核查", "type": "tracking", "description": "账实不符行与核查结论"}
+        ]
+      },
+      "docx": {
+        "description": "每周库存周转异常预警报告",
+        "sections": [
+          {"name": "封面", "type": "cover", "required": true},
+          {"name": "执行摘要", "type": "executive_summary", "required": true},
+          {"name": "预警汇总表", "type": "warning_table", "required": true},
+          {"name": "呆滞与超储处置", "type": "disposal", "required": true},
+          {"name": "复盘记录", "type": "review", "required": false}
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_fields": ["sku", "opening_qty", "inbound_qty", "consumed_qty", "closing_qty"],
+      "optional_fields": ["item_name", "prev_consumed_qty", "lead_time_days", "safety_stock_qty"],
+      "constraints": ["数量非负数值", "SKU 不重复", "全表单位统一", "期末等于期初加入库减消耗（差值单列核查）"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "warning_params": {
+      "critical_days_default": 3,
+      "overstock_days_default": 30,
+      "note": "默认值仅为脚本可覆盖参数，正式判级应优先使用门店确认的订货提前期与安全库存，并在报告中注明阈值来源"
+    },
+    "quality_checks": {
+      "pre_output": ["必填字段齐全", "数量非负且单位统一", "账实差值已单列", "阈值来源已注明"],
+      "post_output": ["每条预警可复算", "严重项含到货日与预计耗尽日", "复查时间与责任角色齐全"]
+    }
+  }
+}

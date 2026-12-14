@@ -1,0 +1,67 @@
+{
+  "skill_name": "delivery-sentiment",
+  "skill_id": "delivery-sentiment",
+  "version": "2.0.0",
+  "triggers": [
+    "外卖评价",
+    "配送评价",
+    "外卖情绪"
+  ],
+  "aliases": [
+    "外卖评价",
+    "配送情绪"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行delivery-sentiment",
+      "外卖评价",
+      "配送评价",
+      "外卖情绪"
+    ],
+    "natural_language": [
+      "帮我分析一下外卖评价情况",
+      "我想看看外卖评价怎么样",
+      "外卖评价数据给我看看",
+      "做个外卖评价报告",
+      "外卖评价分析",
+      "帮我生成外卖评价",
+      "外卖评价一下最近的数据",
+      "需要一份外卖评价"
+    ],
+    "fuzzy_match": [
+      "最近外卖评价怎么样",
+      "看看外卖评价",
+      "外卖评价相关",
+      "顾客洞察的外卖评价"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "外卖评价的历史",
+      "外卖评价的理论",
+      "什么是外卖评价",
+      "外卖评价的定义",
+      "外卖评价的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单信息"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "顾客洞察"
+  }
+}

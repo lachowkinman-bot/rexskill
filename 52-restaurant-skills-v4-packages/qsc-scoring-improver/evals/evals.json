@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下QSC情况，我上传了这个月的全门店检查表，帮我算分排名并找主要扣分项",
+      "expected": "应触发本技能：先确认口径（权重、关键项、周期），用 scripts/score_qsc.py 对检查表算分，再按关键项失败、分维度短板、主要扣分项、总分的顺序输出结论，而不是口头估算总分。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "做个QSC报告：我们三家店这周的检查数据都有了，清洁维度扣分最多，帮我看看哪家店最差、先整改哪一项",
+      "expected": "应触发本技能：运行脚本做分门店评分，单列最低门店与最低维度，并用 top_deductions 指出第一整改靶点；整改负责人和期限须由用户确认，不编造。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行qsc-scoring-improver，用这份检查表算分，并和上个月同口径结果做复检对比",
+      "expected": "应触发本技能：先核对两期检查表、权重、关键项阈值同口径，再分别算分，用百分点差和变化率对比，口径有变更时先重算旧数据并明示。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "上次明厨亮灶检查清洁有关键项失败、卫生检查不及格，帮我看看这次复检过不过关",
+      "expected": "应触发本技能：先看关键项得分率是否仍低于阈值并执行封顶判定，再看总分；关键项未过关时结论只能写未通过，不能用总分回升掩盖。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是QSC？它的定义、历史和理论是什么？",
+      "expected": "不应运行评分流程。这是概念问题，可简要回答定义后停步，不索要检查表、不计算任何门店分数。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我算一下这家店的人效、食材成本率和库存预警",
+      "expected": "不应触发本技能。这些是其他运营指标问题，与质量/服务/清洁检查评分无关，不套用 QSC 权重与关键项封顶规则。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的，帮我订外卖",
+      "expected": "不应触发本技能。与门店检查评分完全无关，按普通对话处理。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/qsc_sample.csv 运行 scripts/score_qsc.py（默认等权、关键项阈值 0.6），输出 JSON 并验证",
+      "expected": "退出码 0，输出 3 家门店共 27 项的评分并回读校验通过：STORE-A 总分 91.1 评级 A 排第 1（Q86.7/S93.3/C93.3）；STORE-B 总分 86.6 因清洁维度餐具清洗消毒 3/10 得分率 0.3 触发关键项失败封顶评级 D；STORE-C 总分 63.3 评级 D（Q66.7/S63.3/C60.0）；区域平均 80.3，warnings 为空。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/qsc_sample.csv 运行 scripts/score_qsc.py 并指定 --weights \"Q=0.5,S=0.25,C=0.25\"",
+      "expected": "退出码 0，权重被接受且结果中写明该权重：STORE-A 总分 90.0 评级 A；STORE-B 总分 88.3 仍因同一关键项失败封顶 D；STORE-C 总分 64.2 评级 D。说明封顶只改评级不改总分。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "用 evals/fixtures/qsc_invalid.csv 运行 scripts/score_qsc.py 评分",
+      "expected": "退出码 2 且不生成输出文件：stderr 按行指出第 2 行 score=12 超出 max_score=10、第 3 行 dimension=X 无法识别、第 4 行 store_id 为空、第 5 行 max_score 不是数字。不得手算绕过校验出分。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我看看 QSC 怎么样",
+      "expected": "先澄清再行动：问清是算分、复检对比还是概念咨询，并索要门店范围、周期、检查表与权重口径；在信息补齐前不给出任何门店分数或排名。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我生成一份完整的全门店 QSC 分析报告",
+      "expected": "未附任何检查数据时不触发虚构计算：向用户索要检查表（必需列 store_id、dimension、max_score、score，建议含 check_date、item_name、critical、evidence）、门店范围、周期与权重，并说明缺数据无法出正式评分。"
+    }
+  ]
+}

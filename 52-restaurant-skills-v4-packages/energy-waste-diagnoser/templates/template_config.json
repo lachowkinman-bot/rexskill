@@ -1,0 +1,37 @@
+{
+  "template_config": {
+    "skill": "energy-waste-diagnoser",
+    "output_formats": {
+      "xlsx": {
+        "description": "诊断数据表（空白结构，无真实数据）",
+        "sheets": [
+          {"name": "原始数据", "type": "data", "description": "按日聚合的日期、用电量(kWh)、燃气量(m3)、用水量(吨)、营业额、就餐人数、非营业时段用电(kWh)"},
+          {"name": "分析结果", "type": "analysis", "description": "日均、单位营收与单位客流归一化量、异常日、非营业时段用电占比"},
+          {"name": "改进清单", "type": "recommendations", "description": "发现、证据等级、核查动作、责任环节、复测指标与窗口"},
+          {"name": "跟踪表", "type": "tracking", "description": "同口径复测结果与判定"}
+        ]
+      },
+      "docx": {
+        "description": "诊断文字报告（空白结构，无真实数据）",
+        "sections": [
+          {"name": "标题与口径", "type": "cover"},
+          {"name": "执行摘要", "type": "executive_summary"},
+          {"name": "详细分析", "type": "detailed_analysis"},
+          {"name": "改进方案", "type": "recommendations"},
+          {"name": "跟踪与复测", "type": "tracking"}
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_fields": ["日期", "至少一种能源用量：用电量(kWh)/燃气量(m3)/用水量(吨)"],
+      "optional_fields": ["营业额", "就餐人数或订单数", "非营业时段用电(kWh)"],
+      "min_distinct_days": 7,
+      "preferred_days": 28,
+      "input_formats_for_script": ["csv", "json"]
+    },
+    "quality_checks": {
+      "pre_output": ["字段单位核对", "天数满足下限", "归一化分母本身无异常缺口"],
+      "post_output": ["脚本退出码为 0", "报告文件已生成并回读验证"]
+    }
+  }
+}

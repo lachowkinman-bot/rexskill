@@ -1,0 +1,15 @@
+store,period,revenue,food_cost,food_cost_rate_percent,cost_source,theoretical_food_cost,is_anomaly
+示例门店A,2026-01-01,10000.0,3200.0,32.0,direct,,False
+示例门店A,2026-01-02,10200.0,3264.0,32.0,direct,,False
+示例门店A,2026-01-03,9800.0,3136.0,32.0,direct,,False
+示例门店A,2026-01-04,10500.0,3360.0,32.0,direct,,False
+示例门店A,2026-01-05,10100.0,3232.0,32.0,direct,,False
+示例门店A,2026-01-06,9900.0,3267.0,33.0,direct,,False
+示例门店A,2026-01-07,10300.0,3296.0,32.0,direct,,False
+示例门店A,2026-01-08,10000.0,3300.0,33.0,direct,,False
+示例门店A,2026-01-09,10400.0,3328.0,32.0,direct,,False
+示例门店A,2026-01-10,10000.0,4600.0,46.0,direct,,True
+示例门店A,2026-01-11,10200.0,3366.0,33.0,direct,,False
+示例门店A,2026-01-12,9800.0,3234.0,33.0,direct,,False
+示例门店A,2026-01-13,10600.0,3392.0,32.0,direct,,False
+示例门店A,2026-01-14,10100.0,3333.0,33.0,direct,,False

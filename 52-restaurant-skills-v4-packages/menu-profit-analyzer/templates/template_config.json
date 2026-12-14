@@ -1,0 +1,38 @@
+{
+  "template_config": {
+    "output_formats": {
+      "csv": {
+        "description": "脚本确定性输出：逐品项象限结果表",
+        "produced_by": "scripts/analyze_menu_profit.py --output <result.csv>",
+        "fields": [
+          "dish", "category", "price", "food_cost", "units_sold",
+          "menu_mix_pct", "contribution_margin", "food_cost_pct",
+          "gross_margin_pct", "total_contribution", "revenue",
+          "contribution_share_pct", "revenue_share_pct",
+          "popularity", "margin_level", "quadrant"
+        ]
+      },
+      "report_sections": [
+        {"name": "执行摘要", "required": true},
+        {"name": "口径与阈值", "required": true},
+        {"name": "品项明细与象限", "required": true},
+        {"name": "角色复核与改进方案", "required": true},
+        {"name": "复测与跟踪", "required": true}
+      ]
+    },
+    "thresholds": {
+      "popularity_factor_default": 0.7,
+      "cm_threshold_default": "weighted average contribution margin"
+    },
+    "data_requirements": {
+      "required_fields": ["dish", "price", "food_cost", "units_sold"],
+      "min_period_days": 7
+    },
+    "quality_checks": [
+      "退出码为 0",
+      "四象限计数之和等于品项数",
+      "输出 CSV 存在、非空且回读行数与输入一致",
+      "至少抽查一个品项手工复算边际贡献与销量占比"
+    ]
+  }
+}

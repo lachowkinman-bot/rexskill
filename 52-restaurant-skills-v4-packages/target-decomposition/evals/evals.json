@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "运行target-decomposition",
+      "expected": "触发本技能；先确认年度目标数值与口径、周期和分解维度，缺失则追问，不猜测。"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "帮我把2027年营业额目标按门店和月份分解",
+      "expected": "触发本技能，输出门店乘月份目标表并校验合计等于年度目标。"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "KPI分解：年度利润目标拆到每个月和每家店",
+      "expected": "触发本技能，先核对利润口径与权重列，再分解并对账。"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "做个指标分解报告，多店管理的月度目标怎么拆",
+      "expected": "触发本技能，给出权重来源、尾差处理和月度复盘检查点。"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "什么是目标分解？",
+      "expected": "不触发执行类技能；这是概念问答，仅作简短解释即可。"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的",
+      "expected": "不触发本技能，与餐饮年度目标分解无关。"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "库存预警：明天哪些食材要补货？",
+      "expected": "不触发本技能，应由库存类任务处理。"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "使用 evals/fixtures/sample_stores.csv 和 evals/fixtures/month_weights.json，把年度营业额目标 1200000 按门店基线份额和月份季节权重分解，输出目标表到 out/target_table.csv 并生成分解说明，同时校验合计。",
+      "expected": "运行 scripts/decompose_targets.py 退出码 0；输出 3 家门店乘 12 个月共 36 行，分门店合计与门店乘月份总合计均等于 1200000，说明文件注明权重来源。"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "年度目标 1200000，门店权重甲 0.5、乙 0.25、丙 0.25，月份先等权，帮我拆成门店乘月份表并做对账。",
+      "expected": "产出 36 行目标表等于 1200000，并指出等权是未提供季节权重时的假设；每行需补责任角色和月度检查点后才算可跟踪交付。"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "帮我做个目标",
+      "expected": "先澄清对象：是年度经营目标分解到门店月份，还是单店单项目标设定；确认口径与周期后再执行。"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "帮我分解一下目标",
+      "expected": "追问缺失输入：年度目标数值与指标口径、起止周期、分解维度（门店/月份/两者）、权重或基线数据；不编造数值。"
+    }
+  ]
+}

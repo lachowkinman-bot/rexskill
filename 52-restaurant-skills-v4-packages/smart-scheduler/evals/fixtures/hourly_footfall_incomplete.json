@@ -1,0 +1,65 @@
+{
+  "store": "示例门店A（合成数据，故意缺少 orders 字段）",
+  "rows": [
+    {
+      "date": "2026-05-04",
+      "hour": 10,
+      "footfall": 17
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 11,
+      "footfall": 49
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 12,
+      "footfall": 81
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 13,
+      "footfall": 62
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 14,
+      "footfall": 25
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 16,
+      "footfall": 20
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 17,
+      "footfall": 39
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 18,
+      "footfall": 101
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 19,
+      "footfall": 90
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 20,
+      "footfall": 53
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 21,
+      "footfall": 22
+    }
+  ]
+}

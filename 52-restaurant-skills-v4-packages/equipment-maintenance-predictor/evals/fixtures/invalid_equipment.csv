@@ -1,0 +1,4 @@
+equipment_id,store_id,equipment_type,install_date,last_maintenance_date,maintenance_interval_days,failure_count_90d,downtime_hours_90d,run_hours_90d
+EQ-BAD-001,STORE-A,refrigeration,2021-01-15,2026-13-40,90,1,2,720
+EQ-BAD-002,STORE-A,cooking,2023-05-01,2026-04-20,90,-1,0,540
+EQ-BAD-001,STORE-B,dishwashing,2022-09-10,2026-03-15,90,4,8,480

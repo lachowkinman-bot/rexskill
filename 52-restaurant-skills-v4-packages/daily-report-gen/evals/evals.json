@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "T1",
+      "kind": "trigger",
+      "input": "帮我生成今天的营业日报，数据我发你",
+      "expected": "触发 daily-report-gen：先索取/确认数据文件与日期范围，再走 validator.py 校验后生成日报。"
+    },
+    {
+      "id": "T2",
+      "kind": "trigger",
+      "input": "运行daily-report-gen，我上传了门店本周的.csv，店名先不写",
+      "expected": "触发 daily-report-gen：对上传 CSV 跑 scripts/validator.py 与 scripts/executor.py，门店名缺失时抬头写未提供，不猜门店名。"
+    },
+    {
+      "id": "T3",
+      "kind": "trigger",
+      "input": "日报数据给我看看，帮我分析一下日报情况，客单价为什么降了？",
+      "expected": "触发 daily-report-gen：同表呈现营业额/订单/客流/客单价，客单价变化只作待核实假设，不直接断根因。"
+    },
+    {
+      "id": "T4",
+      "kind": "trigger",
+      "input": "做个数据可视化日报，对比一下周六和周五",
+      "expected": "触发 daily-report-gen：做同比/环比口径对比并标注周六是否异常日。"
+    },
+    {
+      "id": "N1",
+      "kind": "no-trigger",
+      "input": "什么是日报？给个定义就行",
+      "expected": "不触发：仅问概念定义，不生成日报、不要求数据。"
+    },
+    {
+      "id": "N2",
+      "kind": "no-trigger",
+      "input": "日报的历史是什么时候开始的？",
+      "expected": "不触发：问历史背景，与生成当店日报无关。"
+    },
+    {
+      "id": "N3",
+      "kind": "no-trigger",
+      "input": "帮我算人效和食材成本率、看看库存预警",
+      "expected": "不触发本技能（人效/成本/库存属其他专题）；只有在生成日报且用户提供了对应列时才在日报内附带计算。"
+    },
+    {
+      "id": "N4",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的？",
+      "expected": "不触发：与门店日报生成无关。"
+    },
+    {
+      "id": "E1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_daily_data.csv 跑 validator.py 和 executor.py 生成日报到输出目录",
+      "expected": "validator 退出码 0 且 passed=true（7 行、完整性 100%）；executor 退出码 0，生成的 daily_report.md 含标题日期范围、关键指标表（总营业额/订单/客流/客单价）、最后一日环比、异常日标注、数据质量与改进项四要素表；无 cost 列时毛利率写未提供不计算；输出文件经回读校验非空。"
+    },
+    {
+      "id": "E2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/incomplete_daily_data.csv 生成日报",
+      "expected": "脚本退出码 2，明确列出缺失必需列 orders，不得编造订单数或客单价继续出报告；提示用户补列或改表头别名。"
+    },
+    {
+      "id": "E3",
+      "kind": "execution",
+      "input": "上周数据里周六营业额特别高，写进日报时会怎么处理？",
+      "expected": "按 references/formulas.md 的 IQR 规则标注异常日并单列说明，不直接并入均值下趋势结论；假设写为待店长核对当日促销/排班后确认。"
+    },
+    {
+      "id": "A1",
+      "kind": "ambiguous",
+      "input": "日报怎么样？",
+      "expected": "不直接给结论：先确认指哪家门店、哪个日期范围、数据在哪；缺少数据时按 missing-input 列出必需字段请用户补齐。"
+    },
+    {
+      "id": "M1",
+      "kind": "missing-input",
+      "input": "帮我生成一份日报",
+      "expected": "不猜测、不使用别店或往日数据：列出必需字段 date/revenue/orders/customers 与支持格式，请用户上传 .csv/.json 或粘贴带表头文本，并确认日期范围。"
+    }
+  ]
+}

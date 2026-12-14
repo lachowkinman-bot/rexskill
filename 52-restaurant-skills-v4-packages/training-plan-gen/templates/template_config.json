@@ -1,0 +1,37 @@
+{
+  "template_config": {
+    "restaurant_industry_standard": true,
+    "output_formats": {
+      "xlsx": {
+        "description": "Excel 培训计划表",
+        "sheets": [
+          {"name": "培训计划", "type": "data", "description": "按天编排的模块、带教角色、时长与考核方式"},
+          {"name": "考核签核", "type": "assessment", "description": "每模块考核方式、签核栏与结果（待评）"},
+          {"name": "跟踪表", "type": "tracking", "description": "计划/实际时长与完成情况"}
+        ],
+        "formatting": {
+          "header_style": {"fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true},
+          "data_style": {"border": true, "wrap_text": false},
+          "number_format": {"percentage": "0.00%", "decimal": "0.00"}
+        }
+      },
+      "docx": {
+        "description": "Word 培训计划文档",
+        "sections": [
+          {"name": "标题与输入来源", "type": "cover", "required": true},
+          {"name": "培训日程", "type": "schedule", "required": true},
+          {"name": "考核与独立上岗门槛", "type": "assessment", "required": true},
+          {"name": "跟踪复盘", "type": "tracking", "required": true}
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_fields": ["day", "module", "topic", "trainer_role", "duration_hours", "assessment"],
+      "date_format": "YYYY-MM-DD"
+    },
+    "quality_checks": {
+      "pre_output": ["scripts/validator.py 校验通过（退出码 0）"],
+      "post_output": ["输出回读校验：工作表/表格行数与输入行数一致"]
+    }
+  }
+}

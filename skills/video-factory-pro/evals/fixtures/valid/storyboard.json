@@ -1,0 +1,117 @@
+{
+  "slug": "demo-pro",
+  "preset": "techBlue",
+  "bpm": 96,
+  "fps": 30,
+  "bgmPrompt": "minimal electronic, 96 bpm, steady pulse bed",
+  "sections": [
+    {
+      "sectionId": "sec01",
+      "purpose": "hook",
+      "cuts": [
+        {
+          "cutId": "c0101",
+          "beats": [1, 1],
+          "durationSec": 3.0,
+          "shotType": "特写",
+          "angle": "平视",
+          "movement": "Push In",
+          "atmosphere": "科技感冷调",
+          "composition": {
+            "lens": "35mm 深景深",
+            "cameraPosition": "正面居中",
+            "composition": "中心构图",
+            "eyeline": "直视观众",
+            "focus": "标题文字",
+            "stability": "stable"
+          },
+          "visualSource": "code",
+          "visual": "NoiseGradient and ParticleField backdrop, main title springs in on the beat",
+          "anchorWords": ["注意"],
+          "narration": "看这里",
+          "transition": "wipe",
+          "captionKeywords": ["注意"],
+          "soundEffect": "soft riser"
+        },
+        {
+          "cutId": "c0102",
+          "beats": [2, 2],
+          "durationSec": 3.0,
+          "shotType": "中景",
+          "angle": "平视",
+          "movement": "Static Shot",
+          "atmosphere": "科技感冷调",
+          "composition": {
+            "lens": "50mm 标准",
+            "cameraPosition": "正面居中",
+            "composition": "三分法构图",
+            "eyeline": "直视观众",
+            "focus": "条形图主体",
+            "stability": "stable"
+          },
+          "visualSource": "code",
+          "visual": "Bar chart grows beside the keyword as the line is spoken",
+          "anchorWords": ["增长"],
+          "narration": "数据增长",
+          "transition": "wipe",
+          "captionKeywords": ["增长"],
+          "soundEffect": "tick growth"
+        }
+      ]
+    },
+    {
+      "sectionId": "sec02",
+      "purpose": "payoff",
+      "cuts": [
+        {
+          "cutId": "c0201",
+          "beats": [3, 3],
+          "durationSec": 4.0,
+          "shotType": "近景",
+          "angle": "微仰",
+          "movement": "Push In",
+          "atmosphere": "科技感冷调",
+          "composition": {
+            "lens": "50mm 标准",
+            "cameraPosition": "正面居中",
+            "composition": "中心构图",
+            "eyeline": "直视观众",
+            "focus": "用户素材画面",
+            "stability": "stable"
+          },
+          "visualSource": "asset",
+          "visual": "User supplied B-roll under a slow Ken Burns push-in",
+          "anchorWords": ["红利"],
+          "narration": "红利来了",
+          "transition": "wipe",
+          "captionKeywords": ["红利"],
+          "soundEffect": "warm swell"
+        },
+        {
+          "cutId": "c0202",
+          "beats": [4, 4],
+          "durationSec": 3.0,
+          "shotType": "全景",
+          "angle": "平视",
+          "movement": "Pull Out",
+          "atmosphere": "科技感冷调",
+          "composition": {
+            "lens": "24mm 广角",
+            "cameraPosition": "正面居中",
+            "composition": "对称构图",
+            "eyeline": "直视观众",
+            "focus": "收尾标题",
+            "stability": "stable"
+          },
+          "visualSource": "code",
+          "visual": "Particle field settles behind the closing title card",
+          "anchorWords": ["收尾"],
+          "narration": "请点关注",
+          "transition": "wipe",
+          "captionKeywords": ["关注"],
+          "soundEffect": "soft close"
+        }
+      ]
+    }
+  ]
+}

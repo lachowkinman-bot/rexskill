@@ -1,0 +1,32 @@
+{
+  "input": {
+    "format": "csv",
+    "required_columns": ["date", "store", "rating", "review_text"],
+    "optional_columns": ["platform"],
+    "header_aliases_zh": {
+      "date": ["日期", "评价日期"],
+      "store": ["门店", "门店名称"],
+      "rating": ["评分", "星级", "评价星级"],
+      "review_text": ["评价内容", "评论内容", "评价原文", "原文"]
+    },
+    "negative_definition_default": "rating <= 2 (confirm threshold if the platform uses a different scale)"
+  },
+  "script_output_columns": [
+    "store", "primary_theme", "matched_themes", "negative_count",
+    "store_total_reviews", "store_negative_rate_pct",
+    "share_of_all_negatives_pct", "severity", "first_seen", "last_seen",
+    "sample_review_redacted", "root_cause_to_fill", "action_to_fill",
+    "owner_role_to_fill", "deadline_to_fill", "verification_to_fill"
+  ],
+  "workbook_sheets": [
+    {"name": "使用说明", "purpose": "口径、字段与填写说明（见 SKILL.md）"},
+    {"name": "差评明细", "purpose": "用户填入的评价原文（date/store/platform/rating/review_text），交付时脱敏"},
+    {"name": "行动计划", "purpose": "脚本证据表列 + 根因/动作/责任岗位/期限/验证五要素待填列"}
+  ],
+  "rules": [
+    "每条评价只计一个主主题，主题占比之和为100%",
+    "食品安全与健康类为P0，先处置后归类",
+    "根因与动作由执行者填写，脚本不自动生成",
+    "样本原文先脱敏（电话/姓名/订单号/邮箱）"
+  ]
+}

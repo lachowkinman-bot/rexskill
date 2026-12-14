@@ -1,0 +1,32 @@
+{
+  "template_config": {
+    "purpose": "员工创意筛选交付模板（空白底稿，无真实数据）",
+    "output_formats": {
+      "xlsx": {
+        "description": "筛选清单工作簿",
+        "sheets": [
+          {"name": "筛选清单", "columns": ["idea_id", "title", "submitter", "category", "description", "impact", "feasibility", "effort", "risk", "score", "grade", "decision", "duplicate_of", "safety_review"]},
+          {"name": "试点跟踪", "columns": ["idea_id", "pilot_owner", "pilot_period", "success_metric", "result", "next_step"]},
+          {"name": "反馈记录", "columns": ["idea_id", "submitter", "conclusion", "feedback_date"]}
+        ]
+      },
+      "docx": {
+        "description": "筛选报告文档",
+        "sections": ["批次概览", "执行摘要", "分级清单", "合并与安全复核", "反馈与跟踪"]
+      },
+      "pptx": {
+        "description": "筛选结果汇报演示",
+        "slides": ["标题", "批次概览", "优先试点", "储备与暂不采纳", "合并与安全复核", "试点计划"]
+      }
+    },
+    "scoring": {
+      "weights": {"impact": 0.35, "feasibility": 0.30, "effort_reverse": 0.20, "risk_reverse": 0.15},
+      "grades": {"A": ">=80", "B": ">=65", "C": ">=50", "D": "<50"},
+      "safety_review_when": "risk >= 5"
+    },
+    "data_requirements": {
+      "required_columns": ["idea_id", "title", "submitter", "category", "description", "impact", "feasibility", "effort", "risk"],
+      "score_range": [1, 5]
+    }
+  }
+}

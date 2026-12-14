@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下各门店这个月的SOP执行度，看看哪家店最不达标",
+      "expected": "触发本技能：索取或读取检查记录（门店、日期、检查项、检查数、达标数），按门店和检查项汇总达标率，并列出低于阈值的门店/检查项。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "运行 sop-compliance-tracker，我上传了标准化检查表，想做SOP合规追踪并生成整改跟踪表",
+      "expected": "触发本技能：先校验记录再计算达标率，输出按门店/按检查项汇总、反复低项和整改跟踪结构，不编造责任人或截止日。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "SOP合规追踪：哪几个检查项反复低于85%？重点看食材温度检查",
+      "expected": "触发本技能：按检查项与门店×检查项计算达标率，单独报告在多个检查日反复低于阈值的组合，以及关键检查项的低达标组合。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "做个各门店SOP执行度分析报告，对比门店A和门店B各自的达标率",
+      "expected": "触发本技能：用同一口径（达标数/检查数）计算两家门店达标率并对比，说明统计周期与样本量差异。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是SOP？它和标准操作程序有什么区别？",
+      "expected": "不触发本技能：这是概念定义问题，直接回答定义与区别，不运行达标率计算，不索取门店检查数据。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "SOP这个概念的历史是怎么来的？",
+      "expected": "不触发本技能：这是背景知识问题，直接介绍来源背景，不做门店合规分析。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我看看最近的人效和食材成本怎么样",
+      "expected": "不触发本技能：这是人效/成本问题，属于其他技能范围，不套用SOP达标率口径。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的餐厅？今天天气怎么样？",
+      "expected": "不触发本技能：与门店检查记录无关，直接回答或说明无法提供实时信息。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 scripts/executor.py 处理 evals/fixtures/sop_checks.csv，阈值85%，并把食材温度检查列为关键项",
+      "expected": "退出码0：共18行，总体检查280次、达标254次、达标率90.71%；门店S002达标率79.0%被标记；检查项食材温度检查达标率82.73%被标记；S002×食材温度检查达标率62.5%且在2026-05-04与2026-05-11两个检查日均低于阈值，列入反复低项和关键项低达标名单。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 scripts/validator.py 校验 evals/fixtures/sop_checks_invalid.csv",
+      "expected": "退出码1：报告2行达标数超过检查数、第3行检查项为空、总体完整性90.0%低于95%阈值；校验未通过时不生成达标率结论。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "用 scripts/executor.py 处理 evals/fixtures/sop_checks.csv 并以CSV格式输出每家门店每个检查项的汇总行",
+      "expected": "退出码0：输出含表头store_id,sop_item,checked,compliant,rate_pct,flagged的CSV，S002×食材温度检查一行为62.5且flagged=yes，可直接导入表格软件复核。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "看看SOP情况怎么样",
+      "expected": "不直接给结论：先追问需要哪段周期、哪些门店、是否已有检查记录；说明缺数据时无法计算达标率，不编造数值。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我算各门店SOP达标率",
+      "expected": "向用户索要检查记录，并列出必需字段store_id、check_date、sop_item、checked、compliant（模板见templates/data_template.md）；不猜测文件路径，不编造达标率。"
+    }
+  ]
+}

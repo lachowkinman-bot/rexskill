@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "帮我把华东几家门店下个月的促销活动统一排一下，检查有没有撞期",
+      "expected": "触发本技能：收集促销清单后按同店、区域并发、黑窗与提前量规则排期，并输出统一排期总表。"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "区域促销活动统一排期表怎么做？我想看活动排期表",
+      "expected": "触发本技能：说明所需清单字段，并生成或指导生成统一排期总表。"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "我有一份促销清单CSV，包含门店、起止日期和优先级，帮我做促销排期、多店活动错峰，不要撞期",
+      "expected": "触发本技能：运行 scripts/build_schedule.py 校验并错峰调期，输出 schedule.csv、schedule.md 与冲突记录。"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "门店活动撞期了，S002同一周有两个促销，帮我重新排期错峰一下",
+      "expected": "触发本技能：按日期交集与同店间隔规则检测撞期，低优先级活动平移并说明原因。"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "帮我写一篇单店新品上市的促销宣传文案",
+      "expected": "不触发本技能：这是文案创作，不是多店促销档期排定。"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "帮我算一下这家店的人效和小时效率",
+      "expected": "不触发本技能：这是人效核算问题，与区域促销排期无关。"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "今天的销售日报帮我总结一下，看看营业额怎么样",
+      "expected": "不触发本技能：这是销售日报分析，不是活动档期排定。"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "什么是区域促销活动？给我讲讲相关理论概念",
+      "expected": "不触发本技能：这是概念问答，没有排期清单或定档请求。"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "运行 scripts/build_schedule.py，输入 evals/fixtures/promotions.csv，黑窗 evals/fixtures/blackouts.csv，基准日 2026-08-31，输出到指定目录",
+      "expected": "退出码 0，共6场：C001、C003按原期排定；C002因同店重叠与区域并发调至2026-09-15至2026-09-21；C004因区域并发调至2026-09-14至2026-09-20；C005因提前量不足调至2026-09-10起；C006因命中黑窗调至2026-10-04至2026-10-10；输出 schedule.csv、conflicts.csv、schedule.md、summary.json，复检冲突0项。"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "运行 scripts/build_schedule.py，输入 evals/fixtures/promotions_unresolved.csv，基准日 2026-10-26，输出到指定目录",
+      "expected": "退出码 3：U001按原期排定，U002为不可移动档期且与U001同店重叠，状态 unresolved_conflict，未被自动平移；输出文件照常生成且未解决冲突单独列示。"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "运行 scripts/build_schedule.py，输入一份缺少 stores 列的促销清单CSV",
+      "expected": "退出码 2，stderr指出缺少必需列 stores 及行号，不生成排期结论，不猜测门店。"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "帮我把活动排一下",
+      "expected": "先澄清：所属区域、门店范围、活动清单、原定起止日期、优先级与基准日均未给出，应索要清单并给出字段模板，不自行编造档期。"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "做个区域促销排期表",
+      "expected": "不直接生成表格：向用户索要活动编号、名称、区域、门店、起止日期、优先级等必需字段，并提供 templates/data_template.md 空白模板。"
+    }
+  ]
+}

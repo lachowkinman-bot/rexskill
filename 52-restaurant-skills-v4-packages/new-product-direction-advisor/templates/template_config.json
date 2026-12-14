@@ -1,0 +1,46 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "新品方向分析表（空白模板）",
+        "sheets": [
+          {"name": "执行摘要", "type": "summary", "description": "决策问题、主推候选、置信度"},
+          {"name": "候选评分", "type": "scoring", "description": "脚本六维度评分与结论，含否决列"},
+          {"name": "试卖跟踪", "type": "tracking", "description": "窗口、渗透率、废弃率、出餐时长与结论"},
+          {"name": "否决项核查", "type": "veto_check", "description": "供应、过敏原、设备、高峰产能、可测性逐项核查"}
+        ]
+      },
+      "docx": {
+        "description": "新品方向建议报告（空白模板）",
+        "sections": [
+          {"name": "封面", "type": "cover", "required": true},
+          {"name": "执行摘要", "type": "executive_summary", "required": true},
+          {"name": "证据表", "type": "evidence", "required": true},
+          {"name": "详细分析", "type": "detailed_analysis", "required": true},
+          {"name": "试卖方案", "type": "trial_plan", "required": true},
+          {"name": "附录", "type": "appendix", "required": false}
+        ]
+      },
+      "pptx": {
+        "description": "新品方向汇报（空白模板）",
+        "slides": [
+          {"name": "封面", "type": "title", "layout": "title_slide"},
+          {"name": "核心发现", "type": "key_findings", "layout": "content"},
+          {"name": "候选评分", "type": "scoring", "layout": "content"},
+          {"name": "试卖方案", "type": "trial_plan", "layout": "content"},
+          {"name": "行动计划", "type": "action_plan", "layout": "content"}
+        ]
+      }
+    },
+    "data_requirements": {
+      "scoring_columns": ["candidate", "demand", "margin", "ops_fit", "supply_stability", "testability", "low_cannibalization"],
+      "optional_columns": ["veto"],
+      "score_range": "1-5",
+      "min_observation_days": 7
+    },
+    "quality_checks": {
+      "pre_output": ["脚本退出码 0 且输出回读", "否决项已核查", "试卖达标线与淘汰线已冻结"],
+      "post_output": ["文件存在且大小大于 1KB", "无预填真实数据"]
+    }
+  }
+}

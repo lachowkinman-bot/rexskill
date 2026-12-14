@@ -1,0 +1,4 @@
+site_id,site_name,footfall_daily,target_ratio,avg_spend,rent_monthly,area_sqm,competitors_500m,conversion_rate
+S01,主街口,5200,0.68,55,48000,130,3,0.10
+S02,社区底商,1800,0.78,42,12000,90,1,0.14
+S03,车站枢纽点,9000,0.25,28,35000,80,6,0.04

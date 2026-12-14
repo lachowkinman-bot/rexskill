@@ -1,0 +1,13 @@
+# Ignored working files
+__pycache__/
+*.pyc
+*.skill
+dist/
+.pytest_cache/
+.DS_Store
+._*
+
+# local working material - not part of the published skills repository
+_reports/
+docs/
+tools/

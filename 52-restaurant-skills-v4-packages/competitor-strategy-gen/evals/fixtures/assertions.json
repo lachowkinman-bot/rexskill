@@ -1,0 +1,107 @@
+{
+  "skill_name": "competitor-strategy-gen",
+  "skill_id": "competitor-strategy-gen",
+  "output_format": ".xlsx/.docx",
+  "assertions": {
+    "format_assertions": [
+      {
+        "id": "A1",
+        "name": "文件存在",
+        "type": "file_exists",
+        "expected": true,
+        "weight": 1.0,
+        "description": "输出文件必须存在"
+      },
+      {
+        "id": "A2",
+        "name": "Excel格式正确",
+        "type": "file_format",
+        "expected_format": ".xlsx",
+        "weight": 1.0,
+        "description": "必须包含.xlsx格式文件"
+      },
+      {
+        "id": "A3",
+        "name": "Word格式正确",
+        "type": "file_format",
+        "expected_format": ".docx",
+        "weight": 0.8,
+        "description": "应该包含.docx格式文件"
+      },
+      {
+        "id": "A4",
+        "name": "文件大小合理",
+        "type": "file_size",
+        "min_size_bytes": 1024,
+        "weight": 0.9,
+        "description": "文件大小应大于1KB"
+      }
+    ],
+    "content_assertions": [
+      {
+        "id": "B1",
+        "name": "包含标题",
+        "type": "has_title",
+        "expected": true,
+        "weight": 0.8,
+        "description": "报告应包含明确的标题"
+      },
+      {
+        "id": "B2",
+        "name": "包含数据表格",
+        "type": "has_table",
+        "expected": true,
+        "weight": 0.9,
+        "description": "报告应包含数据表格"
+      },
+      {
+        "id": "B3",
+        "name": "包含分析结论",
+        "type": "has_conclusion",
+        "expected": true,
+        "weight": 0.9,
+        "description": "报告应包含分析结论"
+      },
+      {
+        "id": "B4",
+        "name": "包含改进建议",
+        "type": "has_recommendations",
+        "expected": true,
+        "weight": 0.8,
+        "description": "报告应包含改进建议"
+      }
+    ],
+    "quality_assertions": [
+      {
+        "id": "C1",
+        "name": "数据完整性",
+        "type": "data_completeness",
+        "threshold": 0.95,
+        "weight": 1.0,
+        "description": "数据完整性应达到95%以上"
+      },
+      {
+        "id": "C2",
+        "name": "数据合理性",
+        "type": "data_reasonableness",
+        "weight": 0.9,
+        "description": "数据应在合理范围内"
+      },
+      {
+        "id": "C3",
+        "name": "格式规范性",
+        "type": "format_compliance",
+        "weight": 0.8,
+        "description": "格式应符合模板要求"
+      }
+    ]
+  },
+  "scoring": {
+    "pass_threshold": 0.8,
+    "excellent_threshold": 0.9,
+    "format_weight": 0.3,
+    "content_weight": 0.4,
+    "quality_weight": 0.3
+  },
+  "category": "战略创新"
+}

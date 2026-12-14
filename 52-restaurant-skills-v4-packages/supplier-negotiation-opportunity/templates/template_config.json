@@ -1,0 +1,52 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "供应商议价机会清单与跟进数据表",
+        "sheets": [
+          { "name": "机会清单", "type": "opportunities", "description": "供应商-品类-规格差距、证据等级与优先级" },
+          { "name": "供应商汇总", "type": "supplier_summary", "description": "支出、占比、集中度" },
+          { "name": "品类规格基准", "type": "benchmarks", "description": "组内中位数基准与口径说明" },
+          { "name": "谈判跟进", "type": "tracking", "description": "议题、交换条件、红线、状态与最终条款" },
+          { "name": "口径说明", "type": "definitions", "description": "字段定义与未验证估算警示" }
+        ],
+        "formatting": {
+          "header_style": { "fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true },
+          "data_style": { "border": true, "wrap_text": false },
+          "number_format": { "percentage": "0.00%", "decimal": "0.00" }
+        }
+      },
+      "docx": {
+        "description": "供应商议价机会点分析报告",
+        "sections": [
+          { "name": "封面", "type": "cover", "required": true },
+          { "name": "执行摘要", "type": "executive_summary", "required": true },
+          { "name": "机会清单与证据", "type": "opportunities", "required": true },
+          { "name": "谈判计划", "type": "negotiation_plan", "required": true },
+          { "name": "跟进与复盘", "type": "follow_up", "required": true },
+          { "name": "附录", "type": "appendix", "required": false }
+        ]
+      },
+      "pptx": {
+        "description": "供应商议价机会汇报",
+        "slides": [
+          { "name": "封面", "type": "title", "layout": "title_slide" },
+          { "name": "执行摘要", "type": "key_findings", "layout": "content" },
+          { "name": "机会清单", "type": "data_analysis", "layout": "content" },
+          { "name": "谈判计划", "type": "negotiation_plan", "layout": "content" },
+          { "name": "跟进复盘", "type": "action_plan", "layout": "content" }
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["供应商", "品类", "期间", "数量", "单价"],
+      "recommended_columns": ["规格"],
+      "completeness_threshold": 95,
+      "date_format": "YYYY-MM-DD"
+    },
+    "quality_checks": {
+      "pre_output": ["口径对齐（规格/单位/税）", "必需列与数值校验", "总支出对账", "warnings 逐条回应"],
+      "post_output": ["输出文件可回读", "估算与实现降本未混淆", "红线品类已过风险门"]
+    }
+  }
+}

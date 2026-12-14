@@ -1,0 +1,12 @@
+﻿account_code,account_name,debit,credit,source_file,source_row
+1001,库存现金,5000.00,0.00,opening_trial_balance.xlsx!期初科目余额表,2
+1002,银行存款,80000.00,0.00,opening_trial_balance.xlsx!期初科目余额表,3
+1122,应收账款,15000.00,0.00,opening_trial_balance.xlsx!期初科目余额表,4
+1405,库存商品,30000.00,0.00,opening_trial_balance.xlsx!期初科目余额表,5
+1601,固定资产,40000.00,0.00,opening_trial_balance.xlsx!期初科目余额表,6
+2202,应付账款,0.00,25000.00,opening_trial_balance.xlsx!期初科目余额表,7
+222101,应交税费—增值税,0.00,5000.00,opening_trial_balance.xlsx!期初科目余额表,8
+2241,其他应付款,0.00,10000.00,opening_trial_balance.xlsx!期初科目余额表,9
+300101,实收资本—示例股东甲,0.00,80000.00,opening_trial_balance.xlsx!期初科目余额表,10
+3103,本年利润,0.00,0.00,opening_trial_balance.xlsx!期初科目余额表,11
+3104,利润分配—未分配利润,0.00,50000.00,opening_trial_balance.xlsx!期初科目余额表,12

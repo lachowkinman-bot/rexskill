@@ -1,0 +1,666 @@
+{
+  "name": "示例城（合成）",
+  "series": "示例城 · 合成 · 白模复现",
+  "credit": "合成测试数据，不得用于正式成片。",
+  "bbox": [
+    0,
+    0,
+    10,
+    10
+  ],
+  "core": [
+    5,
+    5
+  ],
+  "dem_bb": [
+    0,
+    0,
+    10,
+    10
+  ],
+  "adcode": "000000",
+  "prov": "000000",
+  "out_name": "synthetic.mp4",
+  "chapters": [
+    {
+      "idx": 0,
+      "id": "ch00",
+      "name": "章0",
+      "en": "CHAPTER 0",
+      "dur": 10,
+      "mode": "opening",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 1,
+      "id": "ch01",
+      "name": "章1",
+      "en": "CHAPTER 1",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 2,
+      "id": "ch02",
+      "name": "章2",
+      "en": "CHAPTER 2",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 3,
+      "id": "ch03",
+      "name": "章3",
+      "en": "CHAPTER 3",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 4,
+      "id": "ch04",
+      "name": "章4",
+      "en": "CHAPTER 4",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 5,
+      "id": "ch05",
+      "name": "章5",
+      "en": "CHAPTER 5",
+      "dur": 10,
+      "mode": "contours",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ]
+    },
+    {
+      "idx": 6,
+      "id": "ch06",
+      "name": "章6",
+      "en": "CHAPTER 6",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 7,
+      "id": "ch07",
+      "name": "章7",
+      "en": "CHAPTER 7",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 8,
+      "id": "ch08",
+      "name": "章8",
+      "en": "CHAPTER 8",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 9,
+      "id": "ch09",
+      "name": "章9",
+      "en": "CHAPTER 9",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 10,
+      "id": "ch10",
+      "name": "章10",
+      "en": "CHAPTER 10",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 11,
+      "id": "ch11",
+      "name": "章11",
+      "en": "CHAPTER 11",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 12,
+      "id": "ch12",
+      "name": "章12",
+      "en": "CHAPTER 12",
+      "dur": 10,
+      "mode": "model3d",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ]
+    },
+    {
+      "idx": 13,
+      "id": "ch13",
+      "name": "章13",
+      "en": "CHAPTER 13",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 14,
+      "id": "ch14",
+      "name": "章14",
+      "en": "CHAPTER 14",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 15,
+      "id": "ch15",
+      "name": "章15",
+      "en": "CHAPTER 15",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 16,
+      "id": "ch16",
+      "name": "章16",
+      "en": "CHAPTER 16",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 17,
+      "id": "ch17",
+      "name": "章17",
+      "en": "CHAPTER 17",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 18,
+      "id": "ch18",
+      "name": "章18",
+      "en": "CHAPTER 18",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 19,
+      "id": "ch19",
+      "name": "章19",
+      "en": "CHAPTER 19",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 20,
+      "id": "ch20",
+      "name": "章20",
+      "en": "CHAPTER 20",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 21,
+      "id": "ch21",
+      "name": "章21",
+      "en": "CHAPTER 21",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 22,
+      "id": "ch22",
+      "name": "章22",
+      "en": "CHAPTER 22",
+      "dur": 10,
+      "mode": "map",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "cam": [
+        [
+          5,
+          5,
+          20000
+        ],
+        [
+          5,
+          5,
+          18000
+        ]
+      ]
+    },
+    {
+      "idx": 23,
+      "id": "ch23",
+      "name": "章23",
+      "en": "CHAPTER 23",
+      "dur": 10,
+      "mode": "photo",
+      "num": "1",
+      "sub": "示例",
+      "suben": "EXAMPLE",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ],
+      "photo": "@synthetic",
+      "move": "in"
+    },
+    {
+      "idx": 24,
+      "id": "shoushu",
+      "name": "章24",
+      "en": "CHAPTER 24",
+      "dur": 12,
+      "mode": "model3d",
+      "captions": [
+        [
+          0.5,
+          4.5,
+          "示例城合成字幕句。",
+          "Synthetic caption."
+        ]
+      ]
+    },
+    {
+      "idx": 25,
+      "id": "ending",
+      "name": "章25",
+      "en": "CHAPTER 25",
+      "dur": 18,
+      "mode": "night",
+      "end": {
+        "title": "示例",
+        "sub": "合成示例",
+        "en": "EXAMPLE",
+        "sources": []
+      }
+    }
+  ]
+}

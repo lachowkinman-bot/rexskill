@@ -1,0 +1,39 @@
+{
+  "skill": "turnover-risk-predictor",
+  "script": "scripts/predict_turnover_risk.py",
+  "input": {
+    "formats": ["csv", "json", "xlsx"],
+    "mandatory_fields": [
+      "employee_id",
+      "store",
+      "tenure_months",
+      "absence_days_30d",
+      "overtime_hours_30d",
+      "satisfaction_1_5"
+    ],
+    "optional_fields": [
+      "night_shifts_30d",
+      "schedule_changes_30d",
+      "performance_score",
+      "pay_ratio_to_market",
+      "training_completed",
+      "promotion_wait_months",
+      "left_90d (calibration label only, never scored)"
+    ]
+  },
+  "scoring": {
+    "band_thresholds": {"high_risk_min": 65, "watch_min": 40},
+    "min_signal_coverage": 0.5,
+    "note": "Score is scaled by available-signal maximum; always report signal_coverage with the score."
+  },
+  "outputs": {
+    "json": "script output with employees, store_summary and optional calibration",
+    "csv": "flattened employee risk list",
+    "xlsx_sheets": ["员工风险清单", "门店汇总", "口径说明"]
+  },
+  "exit_codes": {
+    "0": "success",
+    "2": "input/validation error - stop and ask the user to fix fields or units",
+    "1": "output write failure"
+  }
+}

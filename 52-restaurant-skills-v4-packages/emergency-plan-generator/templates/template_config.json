@@ -1,0 +1,53 @@
+{
+  "template_config": {
+    "output_formats": {
+      "markdown": {
+        "description": "应急预案正文（默认交付)",
+        "required_sections": [
+          "场景与严重程度",
+          "禁止事项",
+          "岗位与替补",
+          "升级阈值",
+          "通讯与离线联系",
+          "假设与待确认",
+          "复盘"
+        ]
+      },
+      "csv": {
+        "description": "行动清单",
+        "columns": ["触发条件", "行动", "负责人角色", "替补角色", "时限", "状态"]
+      },
+      "json": {
+        "description": "运行摘要（输入回显、峰值计算和假设)",
+        "file": "run_summary.json"
+      }
+    },
+    "scenarios": [
+      "crowd_surge",
+      "power_outage",
+      "gas_leak",
+      "fire",
+      "food_safety",
+      "staff_shortage",
+      "pos_outage",
+      "water_supply",
+      "medical",
+      "severe_weather",
+      "supplier_delay",
+      "complaint_surge"
+    ],
+    "data_requirements": {
+      "required_columns": ["hour", "expected_guests", "staff_on_duty", "seats"],
+      "seats_must_be_constant": true,
+      "capacity_per_staff_hour": "explicit argument; echoed as an assumption, never silently assumed as a store standard"
+    },
+    "quality_checks": {
+      "pre_output": ["输入列完整性", "数值可解析", "座位数一致"],
+      "post_output": ["scripts/validator.py 必填章节校验", "占位符扫描", "输出文件非空复读"]
+    },
+    "notes": [
+      "template.docx and template.pptx in this folder are plain-text placeholders, not valid Office binaries; do not deliver them as finished documents.",
+      "Thresholds such as guests-per-staff-hour are store-calibrated assumptions and must be labelled as such in every plan."
+    ]
+  }
+}

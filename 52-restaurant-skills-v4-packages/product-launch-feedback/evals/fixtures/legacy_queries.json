@@ -1,0 +1,67 @@
+{
+  "skill_name": "product-launch-feedback",
+  "skill_id": "product-launch-feedback",
+  "version": "2.0.0",
+  "triggers": [
+    "新品反馈",
+    "上市反馈",
+    "新品评估"
+  ],
+  "aliases": [
+    "新品反馈",
+    "上市反馈"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行product-launch-feedback",
+      "新品反馈",
+      "上市反馈",
+      "新品评估"
+    ],
+    "natural_language": [
+      "帮我分析一下新品反馈情况",
+      "我想看看新品反馈怎么样",
+      "新品反馈数据给我看看",
+      "做个新品反馈报告",
+      "新品反馈分析",
+      "帮我生成新品反馈",
+      "新品反馈一下最近的数据",
+      "需要一份新品反馈"
+    ],
+    "fuzzy_match": [
+      "最近新品反馈怎么样",
+      "看看新品反馈",
+      "新品反馈相关",
+      "产品创新的新品反馈"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "新品反馈的历史",
+      "新品反馈的理论",
+      "什么是新品反馈",
+      "新品反馈的定义",
+      "新品反馈的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "门店营业时间查询"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "产品创新"
+  }
+}

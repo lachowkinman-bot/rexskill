@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下各门店的租金效率，看看哪家店租金不划算，数据在上传的 CSV 里",
+      "expected": "触发本技能：读取含门店、营业额、营业面积、租金的数据，计算坪效、每平方米租金、租金收入比与单位租金营业额并按象限判读"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "做个坪效分析：这 4 家店 5 月、6 月的营业额、面积和月租金都在表里，目标租金收入比按 15% 算达标还差多少",
+      "expected": "触发本技能：运行 scripts/analyze_rent_efficiency.py，给出门店汇总、达标单期需营收与需坪效"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "续租谈判要用了，帮我看租金与坪效关系，排一下每家店的租金收入比",
+      "expected": "触发本技能：按样本内相对位置组织结论，不把分位说成行业标准，并注明还缺租约条款等待补信息"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "各门店人效（每人营业额）怎么排？帮我算人效排名",
+      "expected": "不触发本技能：这是人效问题，应由人效相关技能处理，不用坪效四象限代替"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "这个月食材成本率太高，帮我排查是哪道菜的损耗问题",
+      "expected": "不触发本技能：这是食材成本问题，不做租金与坪效分析"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "什么是坪效？给个定义就行，不用算数据",
+      "expected": "不触发执行流程：纯概念问答可简短解释定义，但不进入数据分析与报告生成"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的餐厅推荐",
+      "expected": "不触发本技能：与门店租金和坪效无关"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_stores.csv 算租金坪效，目标租金收入比 0.15，输出 JSON 和汇总 CSV",
+      "expected": "退出码 0；门店 B 的租金收入比为 26.09%、平均坪效为 1150，被旗标为 high_rent_low_efficiency，达标单期需营收为 300000、需坪效为 2000；门店 C 被旗标为 low_sales_per_sqm 但租金收入比仅 8.65%"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "上传了门店数据（门店编号/期间/营业额/营业面积/租金共 8 行），帮我生成租金坪效分析并标出有问题的门店",
+      "expected": "退出码 0；输出含 4 家店汇总与 flags 的 JSON，B 先核查面积口径与期间对齐，C 指出问题在产出端；不直接下闭店结论"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "我这家店租金有点贵，帮我分析一下划不划算",
+      "expected": "不猜数字：向用户索取同期间的营业额、营业面积与租金（及期间），说明三项齐全后才能算坪效与租金收入比"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "用 evals/fixtures/incomplete_stores.csv 算每家店坪效并输出结果",
+      "expected": "脚本以退出码 2 报错「缺少必需列 area_sqm」；不得编造面积，应提示用户补齐营业面积列并确认口径后重跑"
+    }
+  ]
+}

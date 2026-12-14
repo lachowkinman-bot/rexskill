@@ -1,0 +1,2 @@
+date,store,item,beginning_qty,purchased_qty,used_qty,ending_qty,units_sold
+2026-06-01,store-01,chicken,20.0,100.0,80.0,20.0,160.0

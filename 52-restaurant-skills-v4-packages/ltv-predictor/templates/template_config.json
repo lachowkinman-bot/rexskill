@@ -1,0 +1,41 @@
+{
+  "input_columns": {
+    "required": ["customer_id", "order_date", "amount"],
+    "optional": ["contribution_amount", "segment", "transaction_id"],
+    "date_format": "YYYY-MM-DD"
+  },
+  "value_basis": {
+    "preferred": "contribution_amount column",
+    "fallback": "amount * margin-rate supplied by user",
+    "last_resort": "revenue proxy, must be labelled in output"
+  },
+  "model": {
+    "retention": "pooled month-to-month activity retention, or user-supplied --monthly-retention",
+    "future_formula": "monthly_contribution_rate * sum(r^t / (1+monthly_discount)^t), t=1..horizon",
+    "defaults_when_user_confirms": {
+      "horizon_months": 12,
+      "annual_discount_rate": 0
+    }
+  },
+  "output_columns": [
+    "customer_id",
+    "segment",
+    "cohort_month",
+    "observation_months",
+    "active_months",
+    "order_count",
+    "single_order",
+    "historical_revenue",
+    "historical_contribution",
+    "monthly_contribution_rate",
+    "predicted_future_contribution",
+    "predicted_total_ltv",
+    "value_basis"
+  ],
+  "quality_checks": [
+    "required columns present and every row parseable",
+    "duplicate transaction_id dropped and counted",
+    "retention numerator and denominator reported",
+    "observation window per cohort reported before cross-cohort comparison"
+  ]
+}

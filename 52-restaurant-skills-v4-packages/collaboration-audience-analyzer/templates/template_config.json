@@ -1,0 +1,58 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "客群重叠数据表（空白模板，不含真实数据）",
+        "sheets": [
+          { "name": "原始数据_A", "type": "data", "description": "品牌A清洗后名单，含原始行数对账" },
+          { "name": "原始数据_B", "type": "data", "description": "品牌B清洗后名单，与A同标识口径" },
+          { "name": "重叠结果", "type": "analysis", "description": "交集/独占/并集人数、Jaccard、重叠系数、增量触达" },
+          { "name": "口径与质量", "type": "summary", "description": "标识规则、时间窗、空ID与重复行统计" },
+          { "name": "行动清单", "type": "tracking", "description": "试点与后续行动跟踪" }
+        ],
+        "formatting": {
+          "header_style": { "fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true },
+          "number_format": { "percentage": "0.00%", "ratio": "0.0000", "integer": "0" }
+        }
+      },
+      "docx": {
+        "description": "客群重叠分析报告（空白模板）",
+        "sections": [
+          { "name": "决策问题与口径", "type": "scope", "required": true },
+          { "name": "总体指标表", "type": "metrics", "required": true },
+          { "name": "分层画像", "type": "segments", "required": false },
+          { "name": "判断与试点建议", "type": "recommendations", "required": true },
+          { "name": "局限", "type": "limitations", "required": true }
+        ]
+      },
+      "pptx": {
+        "description": "汇报演示大纲（空白模板）",
+        "slides": [
+          { "name": "封面", "type": "title", "layout": "title_slide" },
+          { "name": "口径与样本", "type": "content", "layout": "content" },
+          { "name": "重叠结构", "type": "content", "layout": "content" },
+          { "name": "判断与试点", "type": "content", "layout": "content" }
+        ]
+      }
+    },
+    "data_requirements": {
+      "id_column": "same identifier column in both lists (e.g. customer_id, de-identified)",
+      "same_time_window": true,
+      "deduplicate_by_person": true,
+      "min_unique_per_side_for_rates": 30,
+      "date_format": "YYYY-MM-DD"
+    },
+    "quality_checks": {
+      "pre_output": [
+        "标识列与口径一致",
+        "时间窗一致",
+        "空ID与重复行已统计",
+        "加减关系对账：交集+两独占=并集"
+      ],
+      "post_output": [
+        "交付文件存在且可打开",
+        "比例可由人数复算（分母已注明）"
+      ]
+    }
+  }
+}

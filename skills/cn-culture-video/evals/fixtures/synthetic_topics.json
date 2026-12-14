@@ -1,0 +1,11 @@
+{
+  "note": "SYNTHETIC fixture for evals only: invented topic ids/names/scores, never real project data.",
+  "topics": [
+    {"id": "synth-alpha", "name": "合成主题甲", "volume": 1200,
+     "scores": {"D1": 5, "D2": 4, "D3": 4, "D4": 4, "D5": 3}},
+    {"id": "synth-beta", "name": "合成主题乙（低量示例）", "volume": 25,
+     "scores": {"D1": 5, "D2": 5, "D3": 5, "D4": 5, "D5": 5}},
+    {"id": "synth-gamma", "name": "合成主题丙", "volume": 640,
+     "scores": {"D1": 4, "D2": 4, "D3": 3, "D4": 5, "D5": 4}}
+  ]
+}

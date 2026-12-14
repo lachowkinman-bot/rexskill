@@ -1,0 +1,67 @@
+{
+  "skill_name": "industry-trend-reporter",
+  "skill_id": "industry-trend-reporter",
+  "version": "2.0.0",
+  "triggers": [
+    "行业趋势",
+    "趋势报告",
+    "餐饮趋势"
+  ],
+  "aliases": [
+    "行业趋势",
+    "餐饮趋势"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行industry-trend-reporter",
+      "行业趋势",
+      "趋势报告",
+      "餐饮趋势"
+    ],
+    "natural_language": [
+      "帮我分析一下行业趋势情况",
+      "我想看看行业趋势怎么样",
+      "行业趋势数据给我看看",
+      "做个行业趋势报告",
+      "行业趋势分析",
+      "帮我生成行业趋势",
+      "行业趋势一下最近的数据",
+      "需要一份行业趋势"
+    ],
+    "fuzzy_match": [
+      "最近行业趋势怎么样",
+      "看看行业趋势",
+      "行业趋势相关",
+      "产品创新的行业趋势"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "行业趋势的历史",
+      "行业趋势的理论",
+      "什么是行业趋势",
+      "行业趋势的定义",
+      "行业趋势的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "附近餐厅菜单"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "产品创新"
+  }
+}

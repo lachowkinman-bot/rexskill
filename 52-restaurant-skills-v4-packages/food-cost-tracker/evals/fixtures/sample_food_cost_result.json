@@ -1,0 +1,210 @@
+{
+  "input_periods": 14,
+  "rated_periods": 14,
+  "total_revenue": 141900.0,
+  "total_food_cost": 47308.0,
+  "weighted_food_cost_rate_percent": 33.339,
+  "mean_period_rate_percent": 33.3571,
+  "median_period_rate_percent": 32.0,
+  "q1_rate_percent": 32.0,
+  "q3_rate_percent": 33.0,
+  "iqr_upper_percent": 34.5,
+  "iqr_reliable": true,
+  "expected_rate_percent": null,
+  "min_period": {
+    "store": "示例门店A",
+    "period": "2026-01-01",
+    "revenue": 10000.0,
+    "food_cost": 3200.0,
+    "food_cost_rate_percent": 32.0,
+    "cost_source": "direct",
+    "theoretical_food_cost": null,
+    "is_anomaly": false,
+    "anomaly_reasons": []
+  },
+  "max_period": {
+    "store": "示例门店A",
+    "period": "2026-01-10",
+    "revenue": 10000.0,
+    "food_cost": 4600.0,
+    "food_cost_rate_percent": 46.0,
+    "cost_source": "direct",
+    "theoretical_food_cost": null,
+    "is_anomaly": true,
+    "anomaly_reasons": [
+      "高于 IQR 上界 34.50%"
+    ]
+  },
+  "theoretical_food_cost_total": null,
+  "actual_minus_theoretical": null,
+  "zero_revenue_periods": [],
+  "warnings": [],
+  "anomalies": [
+    {
+      "store": "示例门店A",
+      "period": "2026-01-10",
+      "food_cost_rate_percent": 46.0,
+      "reasons": [
+        "高于 IQR 上界 34.50%"
+      ]
+    }
+  ],
+  "periods_detail": [
+    {
+      "store": "示例门店A",
+      "period": "2026-01-01",
+      "revenue": 10000.0,
+      "food_cost": 3200.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-02",
+      "revenue": 10200.0,
+      "food_cost": 3264.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-03",
+      "revenue": 9800.0,
+      "food_cost": 3136.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-04",
+      "revenue": 10500.0,
+      "food_cost": 3360.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-05",
+      "revenue": 10100.0,
+      "food_cost": 3232.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-06",
+      "revenue": 9900.0,
+      "food_cost": 3267.0,
+      "food_cost_rate_percent": 33.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-07",
+      "revenue": 10300.0,
+      "food_cost": 3296.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-08",
+      "revenue": 10000.0,
+      "food_cost": 3300.0,
+      "food_cost_rate_percent": 33.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-09",
+      "revenue": 10400.0,
+      "food_cost": 3328.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-10",
+      "revenue": 10000.0,
+      "food_cost": 4600.0,
+      "food_cost_rate_percent": 46.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": true,
+      "anomaly_reasons": [
+        "高于 IQR 上界 34.50%"
+      ]
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-11",
+      "revenue": 10200.0,
+      "food_cost": 3366.0,
+      "food_cost_rate_percent": 33.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-12",
+      "revenue": 9800.0,
+      "food_cost": 3234.0,
+      "food_cost_rate_percent": 33.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-13",
+      "revenue": 10600.0,
+      "food_cost": 3392.0,
+      "food_cost_rate_percent": 32.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    },
+    {
+      "store": "示例门店A",
+      "period": "2026-01-14",
+      "revenue": 10100.0,
+      "food_cost": 3333.0,
+      "food_cost_rate_percent": 33.0,
+      "cost_source": "direct",
+      "theoretical_food_cost": null,
+      "is_anomaly": false,
+      "anomaly_reasons": []
+    }
+  ]
+}

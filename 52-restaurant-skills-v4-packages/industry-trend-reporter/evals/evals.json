@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "T1",
+      "kind": "trigger",
+      "input": "帮我做一份餐饮行业趋势报告，看看最近三个月本地餐饮趋势怎么样，输出成简报",
+      "expected": "触发本技能：界定区域/品类/时间范围与数据来源，基于可溯源数据生成趋势简报，不编造无来源的市场数字"
+    },
+    {
+      "id": "T2",
+      "kind": "trigger",
+      "input": "运行industry-trend-reporter，帮我分析这半年的行业趋势并生成报告",
+      "expected": "触发本技能：先校验输入数据完整性，再计算趋势指标并按模板成文"
+    },
+    {
+      "id": "T3",
+      "kind": "trigger",
+      "input": "对比一下今年上半年和去年同期的餐饮趋势变化，做成对比分析",
+      "expected": "触发本技能：执行同比/环比对比（须有去年同期可比点），分清事实、推断与不确定性"
+    },
+    {
+      "id": "T4",
+      "kind": "trigger",
+      "input": "需要一份餐饮趋势简报的PPT，包含核心发现、数据分析和行动建议",
+      "expected": "触发本技能：按 templates/presentation_template.md 结构组织幻灯片，数据部分引用趋势脚本结果"
+    },
+    {
+      "id": "N1",
+      "kind": "no-trigger",
+      "input": "什么是行业趋势？给我一个定义",
+      "expected": "不触发：这是概念/定义问题，不是生成趋势报告或分析具体数据的请求"
+    },
+    {
+      "id": "N2",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，帮我订个外卖",
+      "expected": "不触发：与餐饮行业趋势简报无关的日常请求"
+    },
+    {
+      "id": "N3",
+      "kind": "no-trigger",
+      "input": "帮我算一下这家店的人效和下周排班",
+      "expected": "不触发：属于人效/排班类运营计算，不是行业趋势报告请求"
+    },
+    {
+      "id": "N4",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的餐厅推荐",
+      "expected": "不触发：餐饮消费推荐，不是行业趋势分析"
+    },
+    {
+      "id": "E1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_trend.csv（合成示例数据）运行 scripts/trend_report.py，指标取 revenue,orders，生成趋势摘要",
+      "expected": "退出码0；生成非空的 trend_summary.json 与 trend_report.md；完整性100%；revenue 首末变化约+65%、orders 约+50%，方向判定为 up（≥3点且变化≥5%），并注明该判定为启发式而非显著性检验"
+    },
+    {
+      "id": "E2",
+      "kind": "execution",
+      "input": "根据手头6个月的营收和订单月度数据，帮我写一份餐饮行业趋势简报：执行摘要、趋势表、驱动因素和短中长期建议",
+      "expected": "输出简报含执行摘要、口径说明、趋势指标表、异常标注、5Why根因假设（标注为假设）和分期行动建议；没有去年同期数据时不声称同比"
+    },
+    {
+      "id": "A1",
+      "kind": "ambiguous",
+      "input": "最近趋势怎么样？",
+      "expected": "先澄清再分析：询问分析对象（单店/区域/品类）、时间范围、对比基准和数据来源，不直接编造行业结论"
+    },
+    {
+      "id": "M1",
+      "kind": "missing-input",
+      "input": "帮我做个趋势报告",
+      "expected": "不猜测：列出缺失的必需信息（数据文件或数据表、时间范围、周期粒度、至少一个数值指标列、期望输出格式），请用户补充后再运行脚本"
+    }
+  ]
+}

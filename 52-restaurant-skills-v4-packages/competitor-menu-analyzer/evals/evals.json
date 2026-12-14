@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "帮我分析一下竞品菜单，对比我们和隔壁那家的分类和标价",
+      "expected": "触发本技能：需要本店与对手两份菜单，按分类覆盖和同名标价差做对比"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "竞争对手菜单结构对比，这两个菜单逐项比一下，看看谁多了哪些品类",
+      "expected": "触发本技能：两份菜单的结构对比，输出分类对比与独有菜品清单"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "运行 competitor-menu-analyzer，我上传了本店和对手的菜单表",
+      "expected": "触发本技能：读取两份上传菜单并运行 scripts/compare_menus.py"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "对手菜单分析：哪些菜和我们重合，哪些是他们独有的？",
+      "expected": "触发本技能：按精确同名规则列出重合与独有菜品，近似名单列待确认"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "什么是竞品菜单分析？给个定义",
+      "expected": "不触发执行对比：只是概念提问，回答定义即可，不索取菜单、不跑脚本"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "帮我算一下这家店的人效和翻台率",
+      "expected": "不触发本技能：属于人效/翻台类分析，与菜单结构对比无关"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，帮我订外卖",
+      "expected": "不触发本技能：与菜单对比无关的日常请求"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "这家餐厅几点营业？菜单上有道菜多少钱",
+      "expected": "不触发本技能：单店信息查询，不是两个菜单的结构对比"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "用 evals/fixtures/own_menu.csv 和 evals/fixtures/competitor_menu.csv 对比本店与对手菜单，输出分类对比和同名标价差",
+      "expected": "运行 scripts/compare_menus.py 退出码 0，生成 category_comparison.csv、price_overlap.csv、comparison.json、summary.md；结果为本店 6 个菜品、对手 7 个，同名重合 3 个（手工拉面、煎饺、酸梅汤），对手独有烧烤分类"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "对比两个菜单的价位分布，跑完脚本按中位价和同名差额解读，并标注规格差异",
+      "expected": "运行脚本后先报中位价（示例数据为本店 15、对手 22），同名差额带规格列；煎饺 8 个对 10 个只报原始差额 +2 元，不下贵贱结论"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "两份菜单里菜名有简称和全称混用，按精确同名规则跑对比，并把疑似同一菜的近似项列出来等我确认",
+      "expected": "脚本只合并精确同名；近似项单独列为待确认，未经确认不计入重合率，结论中标注待确认"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "竞品菜单怎么样？",
+      "expected": "意图不明确：先澄清要对比哪两份菜单、看分类还是看标价，不要默认编造数据直接下结论"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "帮我做个竞品菜单分析",
+      "expected": "缺少两份菜单：向用户索取本店与对手菜单文件并说明必需列（菜品名称、分类、标价），不编造菜品"
+    },
+    {
+      "id": "missing-input-02",
+      "kind": "missing-input",
+      "input": "对手菜单：主食拉面 28 元，饮品酸梅汤 8 元。我们店的还没整理，先分析一下差距",
+      "expected": "缺本店菜单，无法做对比：说明只能作单店描述并索取本店菜单，不输出差距结论"
+    }
+  ]
+}

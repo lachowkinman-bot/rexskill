@@ -1,0 +1,67 @@
+{
+  "skill_name": "recruitment-channel-compare",
+  "skill_id": "recruitment-channel-compare",
+  "version": "2.0.0",
+  "triggers": [
+    "招聘渠道",
+    "渠道对比",
+    "招聘分析"
+  ],
+  "aliases": [
+    "招聘渠道",
+    "渠道对比"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行recruitment-channel-compare",
+      "招聘渠道",
+      "渠道对比",
+      "招聘分析"
+    ],
+    "natural_language": [
+      "帮我分析一下招聘渠道情况",
+      "我想看看招聘渠道怎么样",
+      "招聘渠道数据给我看看",
+      "做个招聘渠道报告",
+      "招聘渠道分析",
+      "帮我生成招聘渠道",
+      "招聘渠道一下最近的数据",
+      "需要一份招聘渠道"
+    ],
+    "fuzzy_match": [
+      "最近招聘渠道怎么样",
+      "看看招聘渠道",
+      "招聘渠道相关",
+      "人才发展的招聘渠道"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "招聘渠道的历史",
+      "招聘渠道的理论",
+      "什么是招聘渠道",
+      "招聘渠道的定义",
+      "招聘渠道的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单价格"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "人才发展"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "store_scope": "示例门店B（合成数据，仅用于测试）",
+  "period": "2026-11",
+  "scores": [
+    {"dimension": "strategy_governance", "score": 4, "evidence": "店长口头表示很重视数字化，暂无书面规划文件", "respondents": 1},
+    {"dimension": "data_foundation", "score": 4, "evidence": "", "respondents": 2},
+    {"dimension": "ai_scenarios", "score": 5, "evidence": "", "respondents": 1},
+    {"dimension": "people_skills", "score": 3, "evidence": "有一次新系统培训的签到照片，无考核记录", "respondents": 2},
+    {"dimension": "operations_integration", "score": 3, "evidence": "排班表由店长手工维护并群发，无系统留痕", "respondents": 1},
+    {"dimension": "measurement_risk", "score": 2, "evidence": "偶尔查看系统报表，无固定复盘节奏", "respondents": 1}
+  ]
+}

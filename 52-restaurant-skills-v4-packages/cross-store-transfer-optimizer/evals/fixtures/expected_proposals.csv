@@ -1,0 +1,4 @@
+from_store,to_store,sku,expiry_date,arrival_date,transfer_qty,unit_cost,transfer_cost_per_unit,net_saving_total
+Store-A,Store-B,YOGURT,2026-06-05,2026-06-02,16,6,0.5,88
+Store-A,Store-B,MILK,2026-06-06,2026-06-02,40,8,0.5,300
+Store-A,Store-C,MILK,2026-06-06,2026-06-02,5,8,0.5,37.5

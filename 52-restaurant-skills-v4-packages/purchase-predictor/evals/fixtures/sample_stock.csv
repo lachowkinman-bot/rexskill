@@ -1,0 +1,4 @@
+ingredient,current_stock,on_order,unit,pack_size,shelf_life_days
+番茄,3,0,kg,5,3
+猪肉,12,0,kg,5,3
+大米,5,10,kg,10,90

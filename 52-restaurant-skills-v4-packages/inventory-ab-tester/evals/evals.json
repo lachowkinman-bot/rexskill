@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "trig-01",
+      "kind": "trigger",
+      "input": "我们店做了两周库存损耗AB测试，A组用旧备货量、B组用新备货表，CSV已附上，含 date/store/item/group 和期初、购入、使用、报损、结存、售出份数。帮我比较两组损耗率有没有差异。",
+      "expected": "触发本技能：先确认 A/B 只差备货量这一变量、每组天数与星期平衡，再运行 scripts/ab_test_inventory.py，按汇总损耗率与日层置信区间给出是否推广的结论。"
+    },
+    {
+      "id": "trig-02",
+      "kind": "trigger",
+      "input": "帮我做个库存损耗AB测试报告：A是原来的备货做法，B是新贴日期标签并先进先出，数据我发你 CSV。",
+      "expected": "触发本技能：核对必填列与库存恒等式，运行脚本输出 JSON 与 Markdown 报告；标签与先进先出作为单一组合变量处理，不拆分归因。"
+    },
+    {
+      "id": "trig-03",
+      "kind": "trigger",
+      "input": "备货测试一下：上一周和这一周分别用了两种切配批量，想知道哪种库存损耗低、值不值得在全店推广。",
+      "expected": "触发本技能：指出连续两周对照的时间混杂风险，要求事件日历与缺货护栏，再用脚本按日层口径比较，结论措辞与设计强度匹配。"
+    },
+    {
+      "id": "notrig-01",
+      "kind": "no-trigger",
+      "input": "什么是库存AB测试？给我一个简单定义。",
+      "expected": "不触发执行：直接解释概念即可，不索要数据、不运行脚本。"
+    },
+    {
+      "id": "notrig-02",
+      "kind": "no-trigger",
+      "input": "帮我分析本月食材成本构成和毛利结构，看看是哪道菜拖累了毛利。",
+      "expected": "不触发本技能：这是食材成本/毛利分析，应路由到相应成本技能，不要按 AB 组别处理。"
+    },
+    {
+      "id": "notrig-03",
+      "kind": "no-trigger",
+      "input": "库存预警一下：鸡蛋按现在的销量只够卖两天，帮我看看要不要补订。",
+      "expected": "不触发本技能：这是库存预警/补订问题，没有 A/B 对照与实验问题，不运行 AB 测试脚本。"
+    },
+    {
+      "id": "notrig-04",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？餐厅几点开门？",
+      "expected": "不触发：与库存损耗实验无关，按一般问答处理。"
+    },
+    {
+      "id": "exec-01",
+      "kind": "execution",
+      "input": "运行 scripts/ab_test_inventory.py，输入 evals/fixtures/ab_inventory_sample.csv（合成示例数据）。",
+      "expected": "退出码 0，生成 ab_test_summary.json 与 ab_test_report.md 并通过复读校验；汇总损耗率 A=14.73%、B=8.52%，B-A=-6.21 个百分点，日层 95% CI 不跨 0，恒等式异常行 0。报告须标注该数据为合成示例，不作为真实门店绩效。"
+    },
+    {
+      "id": "exec-02",
+      "kind": "execution",
+      "input": "运行 scripts/ab_test_inventory.py，输入 evals/fixtures/ab_inventory_missing_columns.csv。",
+      "expected": "退出码 2，错误信息明确列出 missing required columns: group, waste_qty；不生成误导性结论，提示补齐列后重跑。"
+    },
+    {
+      "id": "exec-03",
+      "kind": "execution",
+      "input": "我只有汇总数：A 组报损 90、可用量 600；B 组报损 60、可用量 620。只想知道损耗率差多少。",
+      "expected": "可先算汇总损耗率 A=15.00%、B=9.68%，差 -5.32 个百分点、相对 -35.5%；同时声明没有逐日数据时无法做日层检验、看星期平衡与缺货护栏，不能据此宣布统计显著或直接推广，应索取门店-品项-日明细再跑脚本。"
+    },
+    {
+      "id": "amb-01",
+      "kind": "ambiguous",
+      "input": "帮我做个 AB 测试看看效果怎么样。",
+      "expected": "先澄清再执行：询问测什么指标、是否与库存损耗有关、A/B 各是什么做法、分组单位与周期；在意图明确前不触发脚本计算。"
+    },
+    {
+      "id": "miss-01",
+      "kind": "missing-input",
+      "input": "帮我跑一下库存 AB 测试，给我出报告。",
+      "expected": "不猜数据：列出所需 CSV 列（date/store/item/group/期初/购入/使用/报损/结存/售出份数）与 A/B 变量定义，向用户索取；未提供前不输出任何效果数字。"
+    }
+  ]
+}

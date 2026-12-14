@@ -1,0 +1,67 @@
+{
+  "skill_name": "review-detective",
+  "skill_id": "review-detective",
+  "version": "2.0.0",
+  "triggers": [
+    "评价分析",
+    "评论侦探",
+    "评价挖掘"
+  ],
+  "aliases": [
+    "评价分析",
+    "评论侦探"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行review-detective",
+      "评价分析",
+      "评论侦探",
+      "评价挖掘"
+    ],
+    "natural_language": [
+      "帮我分析一下评价分析情况",
+      "我想看看评价分析怎么样",
+      "评价分析数据给我看看",
+      "做个评价分析报告",
+      "评价分析分析",
+      "帮我生成评价分析",
+      "评价分析一下最近的数据",
+      "需要一份评价分析"
+    ],
+    "fuzzy_match": [
+      "最近评价分析怎么样",
+      "看看评价分析",
+      "评价分析相关",
+      "顾客洞察的评价分析"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "评价分析的历史",
+      "评价分析的理论",
+      "什么是评价分析",
+      "评价分析的定义",
+      "评价分析的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单价格"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "顾客洞察"
+  }
+}

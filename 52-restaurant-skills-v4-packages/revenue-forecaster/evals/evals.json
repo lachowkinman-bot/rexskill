@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-weather-holiday-forecast",
+      "kind": "trigger",
+      "input": "帮我预测下周营业额，这周会下雨，历史数据在附件里",
+      "expected": "触发本技能：索要或读取含 date/revenue/weather/is_holiday 的历史文件，并询问目标日期与未来天气/节假日文件后用 scripts/forecast_revenue.py 生成逐日预测，不编造数字。"
+    },
+    {
+      "id": "trigger-revenue-forecast-wording",
+      "kind": "trigger",
+      "input": "用过去一个月的流水帮我算下节假日每天能卖多少钱，节假日会涨多少",
+      "expected": "触发本技能：按营业额/收入预测处理，拟合星期、天气、节假日因子并报告节假日样本天数与回测误差。"
+    },
+    {
+      "id": "trigger-run-revenue-forecaster",
+      "kind": "trigger",
+      "input": "运行revenue-forecaster，根据天气和节假日预测未来3天营业额",
+      "expected": "触发本技能：先确认历史文件和未来3天的天气/节假日标记，缺失时按 missing-input 流程追问，不直接给数值。"
+    },
+    {
+      "id": "trigger-rain-impact",
+      "kind": "trigger",
+      "input": "下周末有雨，帮我看看对餐厅收入影响多大、提前备货要少多少",
+      "expected": "触发本技能：以天气因子量化雨天影响，给逐日预测与区间；备货只给相对量级，不从金额臆造出品数量。"
+    },
+    {
+      "id": "no-trigger-weather-alone",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？会不会下雨？",
+      "expected": "不触发：这是实时天气查询，没有营业额预测或门店历史数据请求，走通用天气回答。"
+    },
+    {
+      "id": "no-trigger-cost-labor",
+      "kind": "no-trigger",
+      "input": "帮我算一下食材成本率和人效",
+      "expected": "不触发：属食材成本/人效类任务，应路由到相应技能，不用本技能的营业额预测模型。"
+    },
+    {
+      "id": "no-trigger-definition",
+      "kind": "no-trigger",
+      "input": "什么是营业额预测？给我讲讲这个概念",
+      "expected": "不触发执行预测：用户问概念定义而非对某家门店跑预测，可简要解释或路由概念类回答，不索要数据跑模型。"
+    },
+    {
+      "id": "no-trigger-menu-and-hours",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的，餐厅营业时间是几点？",
+      "expected": "不触发：与门店营业额预测无关的日常问答。"
+    },
+    {
+      "id": "execution-future-csv",
+      "kind": "execution",
+      "input": "用 evals/fixtures/history_sample.csv 作历史、evals/fixtures/future_sample.csv 作未来预报，预测未来3天营业额",
+      "expected": "以技能目录为工作目录运行 python scripts/forecast_revenue.py --input evals/fixtures/history_sample.csv --future-csv evals/fixtures/future_sample.csv，退出码0，输出含28天历史、星期/天气/节假日因子、holdout MAPE约14.51%，且3条预测依次为2026-06-29雨天周一约4587.01、2026-06-30晴天周二约5453.39、2026-07-01晴天节假日约7238.87；雨天预测低于次日晴天，报告拆解四因子贡献并给出区间。"
+    },
+    {
+      "id": "execution-horizon-default",
+      "kind": "execution",
+      "input": "用 evals/fixtures/history_sample.csv 作历史，不给未来预报，按 --horizon 3 预测未来3天",
+      "expected": "退出码0，mode 为 horizon_default，输出3条2026-06-29至2026-07-01预测且天气标为未知、天气/节假日因子按1.0；assumptions 明说这不是真实预报，并提示补未来文件后再决策。"
+    },
+    {
+      "id": "execution-invalid-horizon",
+      "kind": "execution",
+      "input": "用 evals/fixtures/history_sample.csv 运行脚本并传 --horizon 99",
+      "expected": "脚本以退出码2报错指出 --horizon 必须在1到31之间，不写出预测文件，并提示用户改传合法预测天数。"
+    },
+    {
+      "id": "ambiguous-no-store-or-dates",
+      "kind": "ambiguous",
+      "input": "帮我预测一下营业额",
+      "expected": "不直接给数字：追问是哪家门店口径、预测哪些日期、历史流水位置、未来天气与节假日文件是否提供，说明缺这些信息无法拟合因子。"
+    },
+    {
+      "id": "missing-input-no-revenue-column",
+      "kind": "missing-input",
+      "input": "预测下周营业额，附件CSV只有 date 和 weather 两列，没有营业额",
+      "expected": "指出缺失必需列 revenue/营业额（且缺 is_holiday），按 templates/data_template.md 索要补齐后的文件；运行脚本时应以退出码2指出缺失列并停止，不用估计值代替真实流水。"
+    }
+  ]
+}

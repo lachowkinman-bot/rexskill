@@ -1,0 +1,37 @@
+{
+  "entity": "",
+  "sources": [
+    {
+      "file": "bank_statement.csv",
+      "kind": "bank",
+      "rows": 34
+    },
+    {
+      "file": "journal_entries.xlsx!序时账",
+      "kind": "journal",
+      "rows": 114
+    },
+    {
+      "file": "opening_trial_balance.xlsx!期初科目余额表",
+      "kind": "opening",
+      "rows": 11
+    },
+    {
+      "file": "tax_receipts.csv",
+      "kind": "tax",
+      "rows": 6
+    }
+  ],
+  "warnings": [],
+  "counts": {
+    "journal": 114,
+    "opening": 11,
+    "bank": 34,
+    "tax": 6
+  },
+  "journal_debit_total": "710135.62",
+  "journal_credit_total": "710135.62",
+  "opening_debit_total": "170000.00",
+  "opening_credit_total": "170000.00",
+  "note": "Journal balance is verified by validate_balance.py, not assumed here."
+}

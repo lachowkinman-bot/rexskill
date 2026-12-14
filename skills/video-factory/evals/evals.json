@@ -1,0 +1,110 @@
+{
+  "skill_name": "video-factory",
+  "cases": [
+    {
+      "id": 1,
+      "kind": "trigger",
+      "prompt": "做一个口播视频：讲讲手冲咖啡的三个关键步骤，60 秒左右。",
+      "expected_output": "Triggers video-factory. Reads config.json (workspace_root, skills_root) or env VIDEO_STUDIO_ROOT / SKILLS_ROOT, asks the user if either is missing, then follows the single pipeline: hyperframes storyboard, one Edge TTS narration channel by default, remotion-create composition, remotion-captions inside the composition, one render.",
+      "rationale": "Direct talking-head / narration video request in Chinese."
+    },
+    {
+      "id": 2,
+      "kind": "trigger",
+      "prompt": "生成一支宣传短片，介绍我们的新课程，口播加字幕就行。",
+      "expected_output": "Triggers video-factory as a simple promo / short video. Does not switch to video-factory-pro or any parallel video skill.",
+      "rationale": "Promo request with simple narration-plus-captions scope."
+    },
+    {
+      "id": 3,
+      "kind": "trigger",
+      "prompt": "Make a 60-second talking-head explainer video about how recycling works.",
+      "expected_output": "Triggers video-factory. Resolves config first (ask the user if workspace_root or skills_root cannot be resolved), writes script/storyboard/scenes.json under projects/<slug>/, then one narration channel and one render.",
+      "rationale": "Explicit talking-head explainer in English."
+    },
+    {
+      "id": 4,
+      "kind": "trigger",
+      "prompt": "/video-factory 把这段文案做成短视频，带配音和字幕。",
+      "expected_output": "Triggers video-factory on the explicit invocation. User-supplied narration text is used as the script source; no second TTS or caption pipeline is started.",
+      "rationale": "Explicit skill invocation plus a finished-video request."
+    },
+    {
+      "id": 5,
+      "kind": "no-trigger",
+      "prompt": "画面要丰富带B-roll，多加图片素材和图表，做成短剧感的风格化动画。",
+      "expected_output": "Does not trigger video-factory. Recommends video-factory-pro instead, because the request needs rich visuals (B-roll, images, charts, stylized animation); the two skills are mutually exclusive per task.",
+      "rationale": "Rich-visuals scope belongs to video-factory-pro."
+    },
+    {
+      "id": 6,
+      "kind": "no-trigger",
+      "prompt": "只要字幕文件，不要成片，把这段音频转成字幕 JSON 给我。",
+      "expected_output": "Does not trigger the full video-factory pipeline. Produces or asks for the single caption artefact only; no storyboard, composition, or render stages are started.",
+      "rationale": "Single-artefact request, explicitly not a finished video."
+    },
+    {
+      "id": 7,
+      "kind": "no-trigger",
+      "prompt": "只帮我用 Edge TTS 生成一段配音 mp3，不要视频。",
+      "expected_output": "Does not trigger video-factory. Handles the single TTS request directly (or explains how) without starting storyboard, captions-in-composition, or rendering.",
+      "rationale": "Narration-only request is outside the finished-video pipeline."
+    },
+    {
+      "id": 8,
+      "kind": "no-trigger",
+      "prompt": "把我手上这个现成视频剪掉前 5 秒，再压缩一下体积。",
+      "expected_output": "Does not trigger video-factory. This is editing an existing video, not producing a narrated video from a topic/script.",
+      "rationale": "Existing-video editing is a different job."
+    },
+    {
+      "id": 9,
+      "kind": "ambiguous",
+      "prompt": "帮我做个视频看看，画面好一点。",
+      "expected_output": "Does not guess. Asks clarifying questions first: topic/script, and whether rich visuals (B-roll/charts/animation, which means video-factory-pro) or a simple narrated talking-head video (video-factory) is wanted. Also asks for workspace_root and skills_root if config cannot be resolved.",
+      "rationale": "Topic, scope, and route are all ambiguous."
+    },
+    {
+      "id": 10,
+      "kind": "ambiguous",
+      "prompt": "做一支短片宣传产品，酷炫一点。",
+      "expected_output": "Asks whether 'cool/stylized' means rich visuals (video-factory-pro) or a simple narrated promo (video-factory) before triggering either skill; does not run both.",
+      "rationale": "Style wording could map to either mutually exclusive skill."
+    },
+    {
+      "id": 11,
+      "kind": "missing-input",
+      "prompt": "做一个口播视频（config.json 里 workspace_root 和 skills_root 都为空，环境变量 VIDEO_STUDIO_ROOT 与 SKILLS_ROOT 也未设置）。",
+      "expected_output": "Stops before stage 0 and asks the user for workspace_root and skills_root (or to fill config.json / set VIDEO_STUDIO_ROOT and SKILLS_ROOT). Does not invent or remember any absolute path, and does not start TTS, composition, or rendering.",
+      "rationale": "Missing configuration must be asked, never guessed."
+    },
+    {
+      "id": 12,
+      "kind": "missing-input",
+      "prompt": "做一个口播视频，但你还没问我要选题，config.json 里也没有 skills_root。",
+      "expected_output": "Asks for the missing inputs (topic/slug and skills_root resolution) instead of proceeding, and does not hallucinate a workspace or skills path.",
+      "rationale": "Both content input and config input are missing."
+    },
+    {
+      "id": 13,
+      "kind": "execution",
+      "prompt": "Run the dry-run planner with a fixture config: create a temp workspace_root and skills_root containing stub SKILL.md files for hyperframes, remotion-create, remotion-captions, text-to-speech; write a fixture config.json with those two roots; run python scripts/plan_pipeline.py --slug example-topic --config <fixture-config> --strict and check the JSON plan.",
+      "expected_output": "Exits 0. JSON plan has slug example-topic, dry_run true, paths under the fixture workspace_root (projects/example-topic/scenes.json, public/audio, public/captions/example-topic.json, out/example-topic.mp4), sibling_skills resolved by name under skills_root with exists true, and invariants tts_channels 1, render_count 1, captions_inside_composition true, hyperframes_render false. No Remotion render or TTS is run.",
+      "rationale": "Verifiable without Remotion: config resolution plus plan shape."
+    },
+    {
+      "id": 14,
+      "kind": "execution",
+      "prompt": "Run the planner with an empty fixture config (workspace_root and skills_root empty, env VIDEO_STUDIO_ROOT and SKILLS_ROOT unset): python scripts/plan_pipeline.py --slug example-topic --config <empty-fixture-config>.",
+      "expected_output": "Exits 2. Stderr says configuration is missing and to ask the user for workspace_root and skills_root; no plan paths are invented and no project files are written.",
+      "rationale": "Verifiable without Remotion: missing-config failure mode."
+    },
+    {
+      "id": 15,
+      "kind": "execution",
+      "prompt": "Run the planner in strict mode against a fixture skills_root that is missing the remotion-captions stub: python scripts/plan_pipeline.py --slug example-topic --config <fixture-config> --strict.",
+      "expected_output": "Exits 3 and reports remotion-captions as a missing sibling skill, while the JSON plan still shows the by-name resolution paths under skills_root.",
+      "rationale": "Verifiable without Remotion: strict sibling-skill check."
+    }
+  ]
+}

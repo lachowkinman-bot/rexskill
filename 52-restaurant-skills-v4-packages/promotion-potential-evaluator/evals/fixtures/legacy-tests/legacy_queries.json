@@ -1,0 +1,67 @@
+{
+  "skill_name": "promotion-potential-evaluator",
+  "skill_id": "promotion-potential-evaluator",
+  "version": "2.0.0",
+  "triggers": [
+    "促销潜力",
+    "活动潜力",
+    "促销评估"
+  ],
+  "aliases": [
+    "促销潜力",
+    "活动评估"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行promotion-potential-evaluator",
+      "促销潜力",
+      "活动潜力",
+      "促销评估"
+    ],
+    "natural_language": [
+      "帮我分析一下促销潜力情况",
+      "我想看看促销潜力怎么样",
+      "促销潜力数据给我看看",
+      "做个促销潜力报告",
+      "促销潜力分析",
+      "帮我生成促销潜力",
+      "促销潜力一下最近的数据",
+      "需要一份促销潜力"
+    ],
+    "fuzzy_match": [
+      "最近促销潜力怎么样",
+      "看看促销潜力",
+      "促销潜力相关",
+      "营销增长的促销潜力"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "促销潜力的历史",
+      "促销潜力的理论",
+      "什么是促销潜力",
+      "促销潜力的定义",
+      "促销潜力的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单价格"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "营销增长"
+  }
+}

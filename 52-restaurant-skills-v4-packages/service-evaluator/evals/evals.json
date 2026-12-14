@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我给这段迎宾点单话术打个分，看看员工有没有问忌口",
+      "expected": "触发本技能；要求提供转写文本或文件与场景（迎宾入座/点单推荐等），按维度评分并指出忌口探询是否缺失"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "复盘一下昨晚投诉处理的话术，有没有推诿顾客",
+      "expected": "触发本技能；按倾听复述、共情致歉、立即行动、替代方案、跟进闭环五项复盘，并检查推诿惩罚项"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "这段话术太生硬，帮我评分后改写一版更自然的",
+      "expected": "触发本技能；先给出维度分与原文依据，再针对最弱维度给出可直接使用的改写句"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "运行 service-evaluator，分析 evals/fixtures/sample_transcripts.csv",
+      "expected": "触发本技能；运行 scripts/score_service_script.py 对 fixture 打分，输出每行总分、等级、维度证据与建议"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的",
+      "expected": "不触发本技能；与员工话术评分无关，直接回答或说明能力范围外"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我算一下门店的人效、坪效和翻台率",
+      "expected": "不触发本技能；这是经营指标核算，应走人效/坪效类技能，不要用话术维度代替"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "服务质量评估的理论定义是什么",
+      "expected": "不触发本技能执行评分；这是概念解释问题，可直接简答，不要索要转写文本进行打分"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "帮我设计新菜单的版式和菜品图片排版",
+      "expected": "不触发本技能；这是菜单设计任务，与话术转写评分无关"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "运行 python scripts/score_service_script.py --input evals/fixtures/sample_transcripts.csv，检查 F03 投诉处理这一行",
+      "expected": "脚本退出码 0；F03 总分低且为 D 级，问题处理维度各项缺失，penalties 含推诿归因与冷处理表述，recommendations 给出认领问题类改写方向"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用脚本分析下面这段投诉话术并改写最弱的一句：'这事不关我事，是厨房的问题，您等着吧'",
+      "expected": "脚本退出码 0（或人工按同一规则复核）；明确指出推诿与冷处理两项惩罚，给出先致歉认领、再说明立即行动与跟进确认的改写句，不编造转写中没有的事实"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "对比 fixture 中 F01 全流程与 F02 点单推荐，说明 F02 主要扣分维度",
+      "expected": "脚本退出码 0；指出 F02 需求探询中忌口过敏与特殊需求缺失、推荐说明中推荐依据与过敏提醒缺失，并给出补问话术示例"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "看看最近服务怎么样",
+      "expected": "先澄清：需要话术转写评分，还是满意度/投诉数据？并确认门店、时段与场景；在信息明确前不直接打分"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我给话术打个分",
+      "expected": "不猜测打分；向用户索要转写文本或 CSV/JSON 文件，并确认场景（迎宾入座/点单推荐/用餐跟进/投诉处理/送别回访/全流程）"
+    }
+  ]
+}

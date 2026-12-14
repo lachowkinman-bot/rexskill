@@ -1,0 +1,21 @@
+{
+  "xlsx": {
+    "file": "templates/template.xlsx",
+    "sheets": ["说明", "活动数据输入", "计算结果"],
+    "input_columns": ["campaign", "channel", "days", "spend", "revenue", "orders", "baseline_daily_revenue", "baseline_daily_orders", "gross_margin_rate", "incremental_rate"]
+  },
+  "docx": {
+    "file": "templates/template.docx",
+    "sections": ["结论摘要", "口径与假设", "按渠道结果", "盈亏平衡与敏感性", "建议与下一步", "附录：数据来源"]
+  },
+  "script": {
+    "path": "scripts/calc_marketing_roi.py",
+    "input": "CSV exported from 活动数据输入",
+    "output": "JSON with per-campaign ROI and totals"
+  },
+  "requirements": {
+    "increment_method": "baseline_daily_revenue (preferred) or incremental_rate with a stated source",
+    "spend_scope": "all merchant-borne marketing cost",
+    "gross_margin_rate_range": "(0, 1]"
+  }
+}

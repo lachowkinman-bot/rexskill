@@ -1,0 +1,83 @@
+{
+  "skill": "smart-scheduler",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "运行smart-scheduler，根据小时客流数据生成最优排班表",
+      "expected": "loads smart-scheduler; collects hourly orders/footfall data, opening hours and staffing constraints before scheduling"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "帮我做一份智能排班，下周一到周日午市晚市都要覆盖",
+      "expected": "loads smart-scheduler; asks for at least 7 days of hourly data, opening hours and per-person hourly capacity"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "排班优化一下：午市11点开始爆满，晚市高峰在18点，这周客流数据我发你",
+      "expected": "loads smart-scheduler; aggregates by hour, flags lunch/dinner peaks, computes required staff per hour"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "根据小时客流数据生成下周的人员调度表，输出xlsx就行",
+      "expected": "loads smart-scheduler; confirms data period and constraints, then produces an .xlsx schedule covering all opening hours"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我把这段英文菜单翻译成中文",
+      "expected": "does not load smart-scheduler (translation task)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，适合去海边吗",
+      "expected": "does not load smart-scheduler (general question)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我订一份外卖，要麻辣烫",
+      "expected": "does not load smart-scheduler (ordering task, not staff scheduling)"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "什么是精益运营？给我讲讲理论定义",
+      "expected": "does not load smart-scheduler (theory question without a scheduling request); may answer briefly without scheduling workflow"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/hourly_footfall.json 生成排班表，输出 xlsx",
+      "expected": "runs scripts/executor.py successfully (exit 0); output .xlsx exists and is over 1KB, contains 小时人手需求 and 排班建议 sheets with a title row, data table, peak-hour conclusion and recommendations; every opening hour 10:00-21:00 has a headcount"
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "运行 scripts/validator.py 校验 evals/fixtures/hourly_footfall.json，完整性达标吗？",
+      "expected": "validator exits 0 with passed=true and completeness >= 95%; reports row count 84 and no missing hour/orders fields"
+    },
+    {
+      "id": "exec-3",
+      "kind": "execution",
+      "input": "用 evals/fixtures/hourly_footfall_incomplete.json 生成排班表",
+      "expected": "executor exits non-zero (1), reports the missing required orders field, and does not fabricate a schedule from incomplete data"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我排个班",
+      "expected": "asks clarifying questions first: store opening hours, data period/source, staff availability and constraints; does not invent a roster without them"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "根据小时客流数据生成最优排班表",
+      "expected": "requests the hourly data file with date/hour/orders fields, opening hours and per-person hourly capacity; does not invent orders or headcounts"
+    }
+  ]
+}

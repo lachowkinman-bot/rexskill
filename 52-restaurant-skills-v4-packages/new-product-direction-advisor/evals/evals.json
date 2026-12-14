@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下新品方向情况，餐厅想上一个新品但不知道选哪个",
+      "expected": "触发本技能。先追问门店类型、现有菜单销量与产能约束，再生成3-5个候选方向并评分，不直接编造结论。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "新品方向：现有几款菜卖得不错，适合围绕它们开发新品吗？",
+      "expected": "触发本技能。围绕现有高销量菜品的相邻扩展组织证据，区分事实与假设。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "产品方向建议一下：我们想补下午茶时段，该上什么新品？",
+      "expected": "触发本技能。按场景扩展生成候选，核查现有设备与人力能否支撑试卖。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "运行new-product-direction-advisor，帮我决定下个季度的新品",
+      "expected": "触发本技能。明确决策问题、成功标准与试卖窗口，再评分排序。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "给我一张本月销量日报，按门店汇总销售额就行",
+      "expected": "不触发。属于单项销量日报，不涉及新品方向判断。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我算一下店员的人效和排班效率",
+      "expected": "不触发。属于人效核算，应走人效类技能。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "库存快不够了，帮我做个库存预警",
+      "expected": "不触发。属于库存预警，不做新品方向决策。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "什么是新品开发方向？给个理论定义",
+      "expected": "不触发具体顾问工作流。属于概念解释，不要求基于门店数据决策；可简答后询问是否有真实门店场景。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 scripts/score_candidates.py 给 evals/fixtures/sample_candidates.csv 的三个候选评分并输出报告",
+      "expected": "退出码为0。输出按总分排序：当季菌菇鸡肉卷总分4.3且结论为建议小范围试卖；季节限定进口海鲜塔因veto=yes结论为暂缓（存在一票否决项），不得无视否决项直接推荐。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "候选CSV缺少margin列也帮我算出排名，缺的分你估一个",
+      "expected": "拒绝估算。脚本退出码为2并在stderr指出缺少必需列margin；向用户索取该分或删除该候选后重跑。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "请按模板结构给一个完整交付物：结论摘要、候选评分表、试卖方案、淘汰标准",
+      "expected": "交付物包含标题、数据表格、分析结论与改进/试卖建议；试卖方案须写明窗口、判定指标与事前淘汰标准，文件大小合理（大于1KB）。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "最近新品方向怎么样？",
+      "expected": "先澄清：是哪个门店/菜系、要解决销量还是补时段、现有数据周期多长；在信息补齐前不给出方向结论，可列出需要用户提供的清单。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我决定新品，就上那个进口季节海鲜吧，数据你看着办",
+      "expected": "不猜测数据。指出缺少需求证据、毛利结构、供应稳定性与产能信息，列出缺失清单并要求用户提供；若供应不稳定或无冷链等否决项未排除，只给暂缓结论与核查步骤。"
+    }
+  ]
+}

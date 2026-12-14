@@ -1,0 +1,142 @@
+{
+  "skill_name": "promotion-potential-evaluator",
+  "input": "evals/fixtures/candidates.csv",
+  "weights": {
+    "business_results": 0.25,
+    "people_management": 0.25,
+    "operations_execution": 0.2,
+    "leadership": 0.15,
+    "learning_agility": 0.1,
+    "integrity": 0.05
+  },
+  "validation": {
+    "passed": true,
+    "completeness": 100.0,
+    "candidate_count": 3,
+    "errors": 0,
+    "warnings": 0,
+    "issues": []
+  },
+  "candidates": [
+    {
+      "candidate_id": "CAND-001",
+      "target_role": "store_manager",
+      "evidence_months": 6.0,
+      "scores": {
+        "business_results": 4.5,
+        "people_management": 4.0,
+        "operations_execution": 4.5,
+        "leadership": 4.0,
+        "learning_agility": 4.5,
+        "integrity": 5.0
+      },
+      "labels": {
+        "business_results": "业务结果",
+        "people_management": "带人育人",
+        "operations_execution": "运营执行",
+        "leadership": "领导力",
+        "learning_agility": "学习敏捷",
+        "integrity": "品行合规"
+      },
+      "weighted_total_100": 86.5,
+      "lowest_dimensions": [
+        {
+          "dimension": "people_management",
+          "label": "带人育人",
+          "score": 4.0
+        },
+        {
+          "dimension": "leadership",
+          "label": "领导力",
+          "score": 4.0
+        }
+      ],
+      "below_minimum_dimensions": [],
+      "recommendation": "建议晋升"
+    },
+    {
+      "candidate_id": "CAND-002",
+      "target_role": "store_manager",
+      "evidence_months": 6.0,
+      "scores": {
+        "business_results": 5.0,
+        "people_management": 2.5,
+        "operations_execution": 4.0,
+        "leadership": 3.0,
+        "learning_agility": 3.5,
+        "integrity": 4.0
+      },
+      "labels": {
+        "business_results": "业务结果",
+        "people_management": "带人育人",
+        "operations_execution": "运营执行",
+        "leadership": "领导力",
+        "learning_agility": "学习敏捷",
+        "integrity": "品行合规"
+      },
+      "weighted_total_100": 73.5,
+      "lowest_dimensions": [
+        {
+          "dimension": "people_management",
+          "label": "带人育人",
+          "score": 2.5
+        },
+        {
+          "dimension": "leadership",
+          "label": "领导力",
+          "score": 3.0
+        }
+      ],
+      "below_minimum_dimensions": [
+        "带人育人"
+      ],
+      "recommendation": "有条件晋升（培养后复评）"
+    },
+    {
+      "candidate_id": "CAND-003",
+      "target_role": "store_manager",
+      "evidence_months": 4.0,
+      "scores": {
+        "business_results": 3.5,
+        "people_management": 3.5,
+        "operations_execution": 3.0,
+        "leadership": 3.0,
+        "learning_agility": 3.0,
+        "integrity": 2.5
+      },
+      "labels": {
+        "business_results": "业务结果",
+        "people_management": "带人育人",
+        "operations_execution": "运营执行",
+        "leadership": "领导力",
+        "learning_agility": "学习敏捷",
+        "integrity": "品行合规"
+      },
+      "weighted_total_100": 64.5,
+      "lowest_dimensions": [
+        {
+          "dimension": "integrity",
+          "label": "品行合规",
+          "score": 2.5
+        },
+        {
+          "dimension": "operations_execution",
+          "label": "运营执行",
+          "score": 3.0
+        }
+      ],
+      "below_minimum_dimensions": [
+        "品行合规"
+      ],
+      "recommendation": "暂缓晋升（品行门槛未通过）"
+    }
+  ],
+  "summary": {
+    "candidate_count": 3,
+    "recommendations": {
+      "建议晋升": 1,
+      "有条件晋升（培养后复评）": 1,
+      "暂缓晋升（品行门槛未通过）": 1
+    }
+  }
+}

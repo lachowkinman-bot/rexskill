@@ -1,0 +1,6 @@
+{
+  "_note": "已交付且**冻结**的旧片清单。run_gates.py 会把这些片子的既有问题归类为「历史遗留」——如实显示但不阻塞新片交付；不在本清单里的片子，其任何 FAIL 都算阻塞项。复制到项目 assets/reference/_legacy_films.json 后按需增补。",
+  "date": "YYYY-MM-DD",
+  "reason": "已交付成片，按决定不重渲、不改内容；既有问题如实记录",
+  "films": []
+}

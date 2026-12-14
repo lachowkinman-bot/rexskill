@@ -1,0 +1,6 @@
+competitor,item,own_price,competitor_price,own_cost,own_volume,competitor_volume
+竞品甲,招牌套餐A,38,35,16,1200,1500
+竞品甲,单人餐B,25,25,10,800,750
+竞品甲,双人餐C,68,58,28,300,520
+竞品乙,招牌套餐A,38,42,16,1200,900
+竞品乙,新品套餐D,45,39,19,200,650

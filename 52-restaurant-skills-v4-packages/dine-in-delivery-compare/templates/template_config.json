@@ -1,0 +1,38 @@
+{
+  "template_config": {
+    "purpose": "dine_in vs delivery channel comparison report layout (blank templates, no business data)",
+    "output_formats": {
+      "xlsx": {
+        "description": "渠道对比数据表，数字来自 scripts/compare_channels.py 输出",
+        "sheets": [
+          {"name": "渠道对比", "columns": ["渠道", "订单数", "订单份额%", "金额", "营收份额%", "客单价", "平均评分(n)", "平均等待分钟(n)", "等待定义", "评分量表"]},
+          {"name": "差异", "columns": ["指标", "值", "口径说明"]},
+          {"name": "菜品结构", "columns": ["渠道", "菜品", "数量", "数量份额%", "金额份额%"]},
+          {"name": "原始数据", "columns": ["date", "channel", "orders", "revenue", "rating", "rating_n", "wait_min", "item", "quantity"]},
+          {"name": "跟踪", "columns": ["指标", "基线期值", "目标值", "责任人", "截止日", "状态"]}
+        ]
+      },
+      "docx": {
+        "description": "渠道对比报告，章节与 templates/report_template.md 一致",
+        "sections": ["封面信息", "执行摘要", "渠道对比表", "菜品偏好", "局限与混杂因素", "建议与跟踪", "附录：口径与脚本输出摘要"]
+      },
+      "pptx": {
+        "description": "渠道对比汇报，数字口径与数据表相同",
+        "slides": ["标题", "期间与口径", "渠道对比表", "份额与客单价解读", "菜品结构（如有）", "局限与建议"]
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["channel", "revenue"],
+      "conditional_columns": ["orders (aggregated mode)", "item and quantity (item preference)"],
+      "optional_columns": ["date", "rating", "rating_n", "wait_min"],
+      "recommended_min_dates": 7,
+      "both_channels_required": true
+    },
+    "quality_checks": [
+      "两渠道日期集合一致；不足7天时结论限定范围",
+      "评分带 rating_n 与量表；n<30 标注低置信",
+      "等待逐渠道注明定义，不跨定义排名",
+      "生成文件存在、非空且可打开后才可声称已交付"
+    ]
+  }
+}

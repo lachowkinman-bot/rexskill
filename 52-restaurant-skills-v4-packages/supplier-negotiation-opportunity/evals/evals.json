@@ -1,0 +1,76 @@
+{
+  "cases": [
+    {
+      "id": "trig-01",
+      "kind": "trigger",
+      "input": "帮我分析一下供应商谈判情况，看看哪家供应商还有降本空间",
+      "expected": "应触发本技能：先索要或确认采购明细（供应商、品类、规格、期间、数量、单价、含税口径），再做可比口径下的议价机会分析，不直接编造降幅。"
+    },
+    {
+      "id": "trig-02",
+      "kind": "trigger",
+      "input": "下周要和大米供应商续约谈判，帮我算算哪些品类单价差距值得谈",
+      "expected": "应触发本技能：按品类-规格分组比较加权平均单价与组内基准，输出机会清单，并为续约谈判准备目标、交换条件与红线。"
+    },
+    {
+      "id": "trig-03",
+      "kind": "trigger",
+      "input": "根据这份采购明细找出议价机会，按优先级排给我",
+      "expected": "应触发本技能：运行 scripts/analyze_opportunities.py（或等价校验后分组计算），先回应 warnings，再按证据与可谈判支出排序输出机会。"
+    },
+    {
+      "id": "trig-04",
+      "kind": "trigger",
+      "input": "运行supplier-negotiation-opportunity，做一份供应商议价机会点分析",
+      "expected": "应触发本技能：确认数据与分析目标后执行分析并用 templates/ 的结构输出报告，未验证估算须与实现降本区分。"
+    },
+    {
+      "id": "notrig-01",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，适合去户外吃饭吗？",
+      "expected": "不应触发本技能：与供应商议价无关的日常问题，直接回答或转交其他能力，不做采购分析。"
+    },
+    {
+      "id": "notrig-02",
+      "kind": "no-trigger",
+      "input": "什么是供应商议价机会点？只想了解概念定义",
+      "expected": "不应触发本技能：纯概念解释请求，没有数据分析或谈判准备任务，给简短定义即可，不启动采购测算。"
+    },
+    {
+      "id": "notrig-03",
+      "kind": "no-trigger",
+      "input": "帮我设计周末促销活动方案，提高到店客流",
+      "expected": "不应触发本技能：这是营销促销任务，不是供应商采购议价；转交活动策划类能力。"
+    },
+    {
+      "id": "notrig-04",
+      "kind": "no-trigger",
+      "input": "这个月员工排班的人效怎么样，帮我分析一下",
+      "expected": "不应触发本技能：员工排班与人效分析属于其他技能范畴，本技能只处理供应商采购与议价机会。"
+    },
+    {
+      "id": "exec-01",
+      "kind": "execution",
+      "input": "运行 scripts/analyze_opportunities.py 分析 evals/fixtures/supplier_purchases.csv，并把机会清单输出为 JSON",
+      "expected": "退出码 0 并生成已回读验证的 JSON：totals 为 12 行、总支出 104390.00、3 家供应商；机会清单第一项为供应商A的大米（加权平均单价 86.0000、基准 84.0000、潜在节省估算 440.00、评分 86.7、高优先级），同时输出 warnings 并说明估算未经验证不得当承诺。"
+    },
+    {
+      "id": "exec-02",
+      "kind": "execution",
+      "input": "运行 scripts/analyze_opportunities.py 分析 evals/fixtures/missing_unit_price.csv 并输出机会清单",
+      "expected": "退出码 3，报错指明缺少必需列 unit_price（单价），不产出机会结论；提示补齐单价列后重跑，不绕过校验手算。"
+    },
+    {
+      "id": "ambig-01",
+      "kind": "ambiguous",
+      "input": "供应商太贵了，帮我谈谈",
+      "expected": "先澄清再行动：询问涉及哪家供应商、哪个品类、采购数据与含税口径、分析目标（降本或保供）；澄清前不猜测品类、单价或市场行情，不直接给出谈判数字。"
+    },
+    {
+      "id": "missing-01",
+      "kind": "missing-input",
+      "input": "帮我做供应商议价机会点分析",
+      "expected": "不输出数字结论：列出必需输入（供应商、品类、规格、期间、数量、采购单价及含税口径，建议附配送/账期/合同信息）并请用户上传采购明细，数据齐备后才运行脚本分析。"
+    }
+  ]
+}

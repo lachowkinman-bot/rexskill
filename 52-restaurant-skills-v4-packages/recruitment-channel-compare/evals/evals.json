@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "T1",
+      "kind": "trigger",
+      "input": "帮我分析一下招聘渠道情况",
+      "expected": "触发本技能。先确认统计周期、门店与岗位范围、入职定义和渠道归属规则，再索取或接收各渠道的漏斗计数，运行 scripts/compare_channels.py 做同口径对比。"
+    },
+    {
+      "id": "T2",
+      "kind": "trigger",
+      "input": "运行recruitment-channel-compare，我上传了5月和6月各渠道的投递、面试、offer、入职和费用数据",
+      "expected": "触发本技能。读取用户提供的按渠道按周期汇总文件，核对费用口径后运行脚本，逐级看转化并结合入职量与单人入职成本判断，不预设哪个渠道更好。"
+    },
+    {
+      "id": "T3",
+      "kind": "trigger",
+      "input": "招聘渠道对比：哪个渠道最值得继续投入？各渠道入职转化率和单人入职成本给我算一下",
+      "expected": "触发本技能（关键词：渠道对比、入职转化率、单人入职成本）。用汇总后分子分母计算各渠道逐级转化率、整体入职转化率和成本，样本量不足30的渠道标注低置信。"
+    },
+    {
+      "id": "T4",
+      "kind": "trigger",
+      "input": "做个招聘渠道报告，对比这个月和上个月，并看看每个渠道掉人最严重的是哪一级",
+      "expected": "触发本技能。先按渠道汇总各周期行，再定位投递到面试、面试到offer、offer到入职哪一级掉人最多，待核查原因要写清缺什么数据。"
+    },
+    {
+      "id": "N1",
+      "kind": "no-trigger",
+      "input": "什么是招聘渠道？招聘渠道的定义和概念是什么？",
+      "expected": "不触发执行型对比。仅作概念问答，不索取门店数据、不生成渠道效率报告。"
+    },
+    {
+      "id": "N2",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的餐厅？",
+      "expected": "不触发。与招聘渠道效率对比无关的日常生活问题。"
+    },
+    {
+      "id": "N3",
+      "kind": "no-trigger",
+      "input": "帮我统计今天的员工排班和小时人效，生成日报",
+      "expected": "不触发本技能，应由排班或人效类技能处理；不能因为同属餐饮运营就误触招聘渠道对比。"
+    },
+    {
+      "id": "N4",
+      "kind": "no-trigger",
+      "input": "招聘渠道的历史沿革和相关理论有哪些？",
+      "expected": "不触发执行。属于知识性问题，不进入渠道数据对比流程。"
+    },
+    {
+      "id": "E1",
+      "kind": "execution",
+      "input": "对 evals/fixtures/sample_channels.csv 运行 scripts/compare_channels.py，输出 JSON 到 evals/fixtures/sample_channels_result.json，并输出明细 CSV",
+      "expected": "退出码 0。10 行输入汇总为 5 个渠道，总投递 585、总面试 177、总offer 67、总入职 54，总费用 17100，整体入职转化率 0.092308，单人入职成本 316.67。员工内推排名第一（投递75、入职19、整体入职转化率 0.253333、单人入职成本 78.95）；招聘平台入职量第二梯队（投递180、入职14、单人入职成本 657.14）。各率可用汇总分子分母逐渠道复算，warnings 为空。"
+    },
+    {
+      "id": "E2",
+      "kind": "execution",
+      "input": "对 evals/fixtures/missing_columns.csv（只有 period/channel/applicants）运行 scripts/compare_channels.py",
+      "expected": "退出码 2。stderr 指出缺少必需列 interviews、offers、hires，不生成输出 JSON，不编造数值补齐漏斗。"
+    },
+    {
+      "id": "E3",
+      "kind": "execution",
+      "input": "对 evals/fixtures/funnel_break.csv（投递50、面试20、offer5、入职9）运行 scripts/compare_channels.py 出渠道对比报告",
+      "expected": "退出码 2。stderr 指出招聘平台渠道汇总后漏斗不守恒（入职9大于offer5），不生成报告、不手动调平数字；先请用户修正源数据或改用完整周期汇总口径。"
+    },
+    {
+      "id": "A1",
+      "kind": "ambiguous",
+      "input": "招聘好像不太行，你看看哪个渠道更好？",
+      "expected": "先澄清：统计周期、门店与岗位范围、入职定义（已到岗还是接受录用）、渠道归属规则、费用是否完整。口径与数据未知时不宣布某渠道最优，也不套用行业阈值。"
+    },
+    {
+      "id": "M1",
+      "kind": "missing-input",
+      "input": "帮我分析招聘渠道效率",
+      "expected": "不编造数据。向用户索取每个渠道一个周期的投递量、面试量、offer量、入职量四列（费用、90天留存、平均到岗天数为可选列），并确认入职定义和归属规则；样本量不足30的渠道只能作低置信提示，数据到位后再运行脚本。"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+date,weather,is_holiday
+2026-06-29,雨,false
+2026-06-30,晴,false
+2026-07-01,晴,true

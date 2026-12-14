@@ -1,0 +1,23 @@
+{
+  "input_columns": [
+    {"name": "feedback_text", "required": true, "description": "反馈原文，一行一条"},
+    {"name": "date", "required": false, "description": "反馈日期，YYYY-MM-DD"},
+    {"name": "store", "required": false, "description": "门店标识，分组用"},
+    {"name": "policy_topic", "required": false, "description": "政策主题，分组用"},
+    {"name": "respondent_role", "required": false, "description": "受访角色，如店长或员工"}
+  ],
+  "output_files": {
+    "summary.json": "总行数、有效行数、完整率、三类计数与占比、净情感值、平均分、混合句数、警告列表、可选分组统计",
+    "labeled.csv": "逐条 label、score、positive_hits、negative_hits、mixed、text 与分组列"
+  },
+  "workbook_sheets_if_requested": [
+    {"name": "汇总", "contents": "summary.json 的总体指标"},
+    {"name": "逐条判定", "contents": "labeled.csv 全部行"},
+    {"name": "分组汇总", "contents": "按门店或政策主题的条数、占比与净情感值"}
+  ],
+  "quality_checks": [
+    "文本完整率不低于 95%，不足时披露空行数",
+    "有效样本少于 30 条时同时报告条数与比例",
+    "每个关键结论至少有一条原文证据"
+  ]
+}

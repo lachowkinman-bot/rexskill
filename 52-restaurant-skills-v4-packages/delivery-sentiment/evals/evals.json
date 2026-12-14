@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "trigger-01",
+      "kind": "trigger",
+      "input": "帮我分析一下最近两周外卖评价的情感趋势，看看差评是不是变多了",
+      "expected": "触发本技能：按日期与等长窗口对比正面率/负面率，缺数据时先索要评价导出，不要编造数字"
+    },
+    {
+      "id": "trigger-02",
+      "kind": "trigger",
+      "input": "配送评价的情绪最近怎么样？按平台拆一下",
+      "expected": "触发本技能：分析配送相关评价情感，并按平台拆分（无平台字段时明说无法拆分）"
+    },
+    {
+      "id": "trigger-03",
+      "kind": "trigger",
+      "input": "做一份外卖舆情情绪趋势报告，要对比最近7天和之前7天",
+      "expected": "触发本技能：运行 scripts/analyze_sentiment.py 做等长窗口对比并输出三份结果文件"
+    },
+    {
+      "id": "trigger-04",
+      "kind": "trigger",
+      "input": "运行 delivery-sentiment，分析这份外卖评价导出",
+      "expected": "触发本技能：读取用户提供的导出文件运行趋势脚本，退出码0后报告文件与窗口结论"
+    },
+    {
+      "id": "no-trigger-01",
+      "kind": "no-trigger",
+      "input": "帮我订一份外卖，今天想吃点热乎的",
+      "expected": "不触发：这是订餐请求，不是对自有门店评价数据做情感趋势分析"
+    },
+    {
+      "id": "no-trigger-02",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的餐厅推荐",
+      "expected": "不触发：这是找餐厅推荐，与门店自有评价的情感趋势分析无关"
+    },
+    {
+      "id": "no-trigger-03",
+      "kind": "no-trigger",
+      "input": "什么是外卖评价情感分析？给个概念定义",
+      "expected": "不触发执行：只回答概念问题，不运行脚本、不虚构某门店的趋势数字"
+    },
+    {
+      "id": "no-trigger-04",
+      "kind": "no-trigger",
+      "input": "帮我看一下下个月的食材成本和排班",
+      "expected": "不触发：这是成本与排班问题，属于其他技能"
+    },
+    {
+      "id": "ambiguous-01",
+      "kind": "ambiguous",
+      "input": "最近评价不太好，帮我看看怎么回事",
+      "expected": "先澄清：询问评价导出的文件位置、时间范围与平台口径；在拿到数据前不给出窗口或归因结论"
+    },
+    {
+      "id": "missing-input-01",
+      "kind": "missing-input",
+      "input": "分析一下外卖评价情感趋势",
+      "expected": "不编造结果：向用户索要评价导出（CSV/JSON），列明必需字段为可解析日期加评分或评论文本，平台与门店可选"
+    },
+    {
+      "id": "execution-01",
+      "kind": "execution",
+      "input": "用正斜杠路径运行 scripts/analyze_sentiment.py --input evals/fixtures/sample_reviews.csv --output-dir <用户指定输出目录> --recent-days 7",
+      "expected": "退出码0，生成 sentiment_summary.json、sentiment_daily.csv、sentiment_report.md；核对数字为42条评价，之前7天正面率76.2%、最近7天正面率33.3%、负面率9.5%升至52.4%；脚本写后重读校验通过"
+    },
+    {
+      "id": "execution-02",
+      "kind": "execution",
+      "input": "对一份只有 rating 和 content、没有日期列的 CSV 运行 scripts/analyze_sentiment.py",
+      "expected": "退出码2，错误信息指明缺少日期字段及可接受别名；不生成被当作成功的报告"
+    },
+    {
+      "id": "execution-03",
+      "kind": "execution",
+      "input": "读取夹具 evals/fixtures/sample_reviews.csv 后，找出星级与评论文本情感不一致的评价",
+      "expected": "报告2条不一致：2026-01-06 平台甲5星对负面文本、2026-01-11 平台乙1星对正面文本；标为不一致单列，不静默归入任一类别"
+    },
+    {
+      "id": "execution-04",
+      "kind": "execution",
+      "input": "对只有评论文本、没有评分列的评价导出运行 scripts/analyze_sentiment.py",
+      "expected": "退出码0，按文本情感词标注已标注评价，平均评分为无评分，不用文本分冒充星级均值"
+    }
+  ]
+}

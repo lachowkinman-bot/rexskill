@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下菜单利润情况，我有每道菜的售价、食材成本和销量数据",
+      "expected": "触发本技能：确认数据周期与字段口径（品项、售价、单份食材成本、销量），然后按受欢迎程度与边际贡献做菜单工程象限分析"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "哪些菜是明星菜、哪些是该淘汰的瘦狗？用菜单工程帮我看看每个品项的盈利能力",
+      "expected": "触发本技能：计算单品边际贡献与销量占比，按明星、主力、谜题、瘦狗四象限给出每类菜的证据与建议动作"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行 menu-profit-analyzer，计算各品项边际贡献象限并生成结果表",
+      "expected": "触发本技能：运行 scripts/analyze_menu_profit.py，汇报受欢迎阈值、贡献阈值、四象限计数，并验证输出文件行数与输入品项数一致"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "最近菜单上好几道菜不赚钱，拖累利润，帮我分析该保留谁、改造谁、淘汰谁",
+      "expected": "触发本技能：在象限结论之外，对拟下架品项先做菜单角色复核（引流、覆盖、搭配、季节），再提出改造、替换或下架建议及复测周期"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是菜单工程？它的理论起源和历史是什么？",
+      "expected": "不触发执行性分析：这是纯概念定义问题，不要求分析用户自有数据；可简短解释概念，不编造象限结论"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "帮我订外卖，看看附近有什么好吃的餐厅和菜单",
+      "expected": "不触发本技能：这是点餐搜索需求，与自有菜单品项盈利分析无关"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？餐厅今天几点开门营业？",
+      "expected": "不触发本技能：天气与营业时间查询不属于菜单盈利分析"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "帮我看看本周的库存预警和下周排班人效安排",
+      "expected": "不触发本技能：库存预警与排班人效是其他餐饮运营问题，不做品项边际贡献象限分析"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "使用 evals/fixtures/menu_items.csv 运行 scripts/analyze_menu_profit.py 并输出结果 CSV",
+      "expected": "退出码 0；共 4 个品项；受欢迎阈值（销量占比）17.5%，边际贡献阈值约 14.23；招牌牛肉面为明星、热销素面为主力、精品牛排为谜题、边缘小炒为瘦狗；输出 CSV 回读行数为 4"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "使用 evals/fixtures/invalid_menu_items.csv 运行 scripts/analyze_menu_profit.py（该文件含负食材成本与重复品项）",
+      "expected": "退出码 2，错误信息逐行指出负食材成本与重复品项；不产生象限结论，不静默去重或改数，要求用户先修复输入"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "我有一张中文表头的数据文件，列为：品项、售价、食材成本、销量，共 4 行（数值同 evals/fixtures/menu_items.csv），帮我跑菜单工程",
+      "expected": "识别中文表头别名并完成计算，结果与英文表头 fixture 一致：四象限各 1 项，阈值与归属以脚本摘要为准"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "菜单利润怎么样？有什么建议？",
+      "expected": "先澄清再分析：询问数据周期、门店范围，并确认用户要做单品象限、总贡献排行还是仅看总体毛利；不直接编造结论"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我分析菜单",
+      "expected": "不猜测数据：向用户索要至少一个完整经营周的品项、售价、单份食材成本、销量四项数据（可上传 CSV/表格或粘贴），并说明缺字段时无法计算象限"
+    }
+  ]
+}

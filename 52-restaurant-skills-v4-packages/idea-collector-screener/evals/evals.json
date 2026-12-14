@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我把这批员工金点子去重打分，挑出值得试点的",
+      "expected": "触发 idea-collector-screener：先索要或读取想法清单（含影响/可行性/投入/风险评分），再去重、评分、分级并输出试点清单。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "运行idea-collector-screener",
+      "expected": "触发 idea-collector-screener：向用户索要本批次想法数据，不要在无数据时虚构筛选结果。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "点子筛选：这些是门店员工这周提交的建议，帮我排序决定先做哪个",
+      "expected": "触发 idea-collector-screener：按统一量表评分排序，给出优先试点与储备分组，并说明落选/合并处理。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "创意收集了这些，帮我做一份创意筛选报告",
+      "expected": "触发 idea-collector-screener：整理创意收集结果，去重后按影响、可行性、投入与风险分级，生成报告。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？",
+      "expected": "不触发：与员工创意收集筛选无关，按普通问答处理。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "人效怎么算？帮我看看这个月的人效",
+      "expected": "不触发：属于人效分析，不是员工点子收集筛选，应交给对应技能或普通分析。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "什么是创意收集？它的定义和理论是什么？",
+      "expected": "不触发：用户只问概念定义，没有提交想法或要求筛选一批想法，不执行收集筛选流程。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "帮我订外卖，附近有什么好吃的？",
+      "expected": "不触发：与门店员工创意筛选无关，不套用本技能流程。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 scripts/screen_ideas.py 处理 evals/fixtures/sample_ideas.csv，输出到调用方指定的目录",
+      "expected": "脚本退出码 0，生成 screened_ideas.csv 与 screening_summary.json；共 8 条，I001=90 分 A 级优先试点，I005 标记 duplicate_of=I001 合并至 I001 不单独试点，I004 虽 82 分但 risk=5 标记 safety_review=yes 且决策为安全合规复核、不在优先试点名单，summary 的 priority_pilot_ids 只含 I001 与 I002。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 scripts/screen_ideas.py 处理 evals/fixtures/bad_missing_column.csv（缺 feasibility 列）",
+      "expected": "脚本退出码 2，stderr 明确指出 missing required columns: feasibility，不生成成功结论；向用户说明需补齐该列评分后重跑。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "一批想法里有两条标题只是标点不同、内容相同，评分都很高",
+      "expected": "先去重再分级：第二条标记重复并合并到第一条，不重复占用试点名额，合并时保留两位提交人；其余想法继续按量表评分排序。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "创意怎么样？有什么建议？",
+      "expected": "意图含糊：没有任何想法文本、批次或评分标准。先追问澄清是想提交新想法、汇总已有想法还是筛选某一份清单，不要虚构筛选结果。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我筛选创意",
+      "expected": "缺少输入：向用户索要想法清单及每条的影响/可行性/投入/风险评分（或确认改用哪套量表在现场打分），在用户提供前不猜测、不输出分级结论。"
+    },
+    {
+      "id": "missing-input-2",
+      "kind": "missing-input",
+      "input": "直接运行 scripts/screen_ideas.py（不带 --input 和 --output-dir）",
+      "expected": "argparse 报错退出码 2 并提示缺失参数；正确做法是向用户索要输入 CSV 路径与输出目录，不要猜默认路径。"
+    }
+  ]
+}

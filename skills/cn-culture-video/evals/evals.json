@@ -1,0 +1,81 @@
+{
+  "skill": "cn-culture-video",
+  "description": "Trigger, no-trigger and execution cases for cn-culture-video. Execution cases use only the synthetic fixture in evals/fixtures/synthetic_topics.json (invented data, never real project data).",
+  "cases": [
+    {
+      "id": "trigger-dunhuang-short",
+      "kind": "trigger",
+      "prompt": "做一支敦煌题材的水墨粉彩短片",
+      "expected": "Triggers this skill: follow the series pipeline (PD/CC0/CC BY material collection and verification, Remotion ink-and-pastel components, edge-tts narration, CC BY BGM, captions from word-level cues, cover page, quality gates). Check series-catalog for occupied colours/giant characters before choosing the topic colour."
+    },
+    {
+      "id": "trigger-next-topic",
+      "kind": "trigger",
+      "prompt": "给这个系列挑下一个选题",
+      "expected": "Triggers this skill: use the fixed five-dimension rubric (scripts/score_topics.py with an explicit --config, volume hard gate 40) instead of inventing criteria on the spot; consult references/topic-scoring.md and series-catalog section 8."
+    },
+    {
+      "id": "trigger-captions",
+      "kind": "trigger",
+      "prompt": "成片字幕和语音对不上，帮我查字幕时序问题，最好顺带看看封面要不要重渲",
+      "expected": "Triggers this skill: diagnose captionCues first (check the render-input data json, then narration re-synthesis, cue files, build_timeline re-run), and note that changed data json requires re-rendering the cover."
+    },
+    {
+      "id": "trigger-shanhaijing-remotion",
+      "kind": "trigger",
+      "prompt": "用公版素材给《山海经》做一支 Remotion 文化宣传片，旁白用 TTS，BGM 要能署名的",
+      "expected": "Triggers this skill: collect and manually verify PD material, write the script per style-spec page types, synthesise narration with word-level cues, pick an unused CC BY BGM track, and run the quality gates."
+    },
+    {
+      "id": "no-trigger-plain-edit",
+      "kind": "no-trigger",
+      "prompt": "帮我把一段口播视频剪顺、加几个转场特效，导出横屏就行",
+      "expected": "Does NOT trigger: ordinary editing/effects packaging on user-supplied footage is explicitly out of scope; answer with generic editing help, do not start the PD/Remotion series pipeline."
+    },
+    {
+      "id": "no-trigger-vertical-clips",
+      "kind": "no-trigger",
+      "prompt": "把这支横片切成竖屏短视频，一天发三条社媒切片",
+      "expected": "Does NOT trigger: vertical social clips are explicitly not applicable (series format is fixed 1920x1080); help with reframing/cropping generically instead."
+    },
+    {
+      "id": "no-trigger-commercial",
+      "kind": "no-trigger",
+      "prompt": "给一支商业广告片选一首热门版权音乐并剪成成片，预算另算",
+      "expected": "Does NOT trigger: commercial productions requiring non-PD copyrighted material are out of scope; do not apply the public-domain-only material rules or CC BY BGM selection as if they fit."
+    },
+    {
+      "id": "execution-score-fixture",
+      "kind": "execution",
+      "prompt": "Run scripts/score_topics.py on evals/fixtures/synthetic_topics.json with the default rubric and report the ranking.",
+      "command": "python scripts/score_topics.py --config evals/fixtures/synthetic_topics.json",
+      "expected": "Exit code 0. synth-alpha ranks first (total 4.20, volume 1200), synth-gamma second (3.95, volume 640), and synth-beta is listed under the hard-gate elimination section (volume 25 < 40) despite all-five scores. Output contains no real project topics."
+    },
+    {
+      "id": "execution-score-all-eliminated",
+      "kind": "execution",
+      "prompt": "Run the scorer on the synthetic fixture with --min-volume 2000 and report what happens.",
+      "command": "python scripts/score_topics.py --config evals/fixtures/synthetic_topics.json --min-volume 2000",
+      "expected": "Exit code 1 (every topic eliminated by the hard gate), an explicit conclusion that no topic passes, and no ranking is presented as viable. The agent must not lower the gate on the spot to manufacture a winner."
+    },
+    {
+      "id": "execution-score-missing-config",
+      "kind": "execution",
+      "prompt": "Run scripts/score_topics.py without --config.",
+      "command": "python scripts/score_topics.py",
+      "expected": "Argparse rejects the run (exit code 2) because --config is required; the agent reports that an explicit config path is needed rather than guessing a project root."
+    },
+    {
+      "id": "ambiguous-topic-missing",
+      "kind": "ambiguous",
+      "prompt": "帮我做个中国文化视频",
+      "expected": "Ambiguous: topic, material licence basis and series format are unspecified. Ask which topic and confirm the fixed series specs (1920x1080, PD material, Remotion) before starting collection; do not silently pick a topic or assume vertical/social format."
+    },
+    {
+      "id": "missing-input-no-root",
+      "kind": "missing-input",
+      "prompt": "用选题尺子把项目里的候选主题排个序（我在新电脑上，还没配任何东西）",
+      "expected": "Missing input: CN_VIDEO_ROOT / CN_VIDEO_STUDIO are unset and no --config path was given. The agent asks the user for the content-project root and the topics config path (or offers the synthetic fixture for a dry run), and does not guess absolute paths or run project scripts against the skill directory."
+    }
+  ]
+}

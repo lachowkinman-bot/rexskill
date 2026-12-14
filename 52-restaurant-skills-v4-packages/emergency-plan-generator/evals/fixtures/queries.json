@@ -1,0 +1,48 @@
+{
+  "skill_name": "emergency-plan-generator",
+  "triggers": [
+    "应急预案",
+    "危机预案",
+    "紧急计划",
+    "节假日高峰应急预案"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行emergency-plan-generator",
+      "应急预案",
+      "危机预案",
+      "紧急计划"
+    ],
+    "natural_language": [
+      "帮我为春节高峰做一份应急预案",
+      "做个节假日高峰应急预案报告",
+      "帮我生成停电应急预案",
+      "国庆爆满排队，帮我写限流预案"
+    ],
+    "fuzzy_match": [
+      "最近节假日高峰有点乱，看看应急预案",
+      "战略创新的应急预案"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "应急预案的历史",
+      "什么是应急预案",
+      "应急预案的定义"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "查看今天的菜单"
+    ]
+  }
+}

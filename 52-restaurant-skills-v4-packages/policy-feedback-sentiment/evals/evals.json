@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "运行 policy-feedback-sentiment，分析 evals/fixtures/sample_feedback.csv，按门店分组",
+      "expected": "触发本技能：以该 CSV 为输入运行 scripts/analyze_sentiment.py，--group-by store,policy_topic，输出 summary.json 与 labeled.csv"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "总部新排班政策下来了，门店反馈情绪怎么样，帮我看看是支持还是抵触",
+      "expected": "触发本技能：向用户索要反馈原文（或确认已附文件）后按政策执行反馈情感分析处理；无原文时不编造结论"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "把这批员工对考勤新规的反馈文本做个情感分析，按政策主题汇总负面率",
+      "expected": "触发本技能：对员工政策反馈文本逐条判定并按政策主题汇总负面条数、占比与净情感值"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "组织沟通反馈分析：看看各店对这次培训政策的意见倾向",
+      "expected": "触发本技能：以门店为分组分析培训政策反馈的方向与原话证据"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我分析顾客对新菜品的点评情感，看看差评集中在哪道菜",
+      "expected": "不触发本技能：对象是顾客点评而非员工对总部政策的反馈，应走顾客情感分析"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "讲讲组织沟通理论的发展历史和代表学者",
+      "expected": "不触发本技能：纯理论知识问答，没有待分析的反馈文本或统计任务"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我算一下上个月各门店的人效和食材成本，顺便看看库存预警",
+      "expected": "不触发本技能：属于人效、成本与库存分析，与政策反馈情感无关"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "分析 evals/fixtures/sample_feedback.csv（虚构演示数据），按 store,policy_topic 分组，输出每个门店的正负面条数和净情感值",
+      "expected": "脚本退出码 0；summary.json：total_rows=12、valid_rows=11、empty_rows=1、completeness=0.9167、counts 正面6/负面5/中性0、positive_rate=0.5455、negative_rate=0.4545、net_sentiment=0.0909、mixed_rows=2，且含完整率与小样本两条警告；分组 门店A n=3 净值-0.3333、门店B n=3 净值0.3333、门店C n=5 净值0.2；labeled.csv 共 11 行并标注 n<30 不稳定"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "判断这三条政策反馈的情感：①没有困难，挺顺利的 ②我反对，太麻烦，执行不了 ③方向是好的，但检查标准不明确",
+      "expected": "逐条判定：①正面（困难被否定翻转+顺利），②负面（反对、麻烦、执行不了共3处负面），③混合且净为负面（好为正面、不明确翻转负面，mixed=true）；不得把③只报为单边反对"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "政策反馈怎么样？",
+      "expected": "先澄清再分析：索要反馈来源文件或粘贴文本、针对哪项政策、时间范围与分组维度；在数据到手前不给出支持或抵触的结论"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "运行 policy-feedback-sentiment",
+      "expected": "不执行分析：指出缺少必需输入，请用户提供反馈文件（CSV/TSV/JSON/TXT）或粘贴文本及政策对象；脚本无 --input 时退出码为 2，不得猜测文件路径或编造样本"
+    }
+  ]
+}

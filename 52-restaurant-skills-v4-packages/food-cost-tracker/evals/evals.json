@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "T1",
+      "kind": "trigger",
+      "input": "帮我分析一下食材成本情况",
+      "expected": "触发本技能。先确认门店、周期、营业收入口径与耗用口径，再索取或接收数据运行 scripts/food_cost.py 计算食材成本率并筛查异常周期。"
+    },
+    {
+      "id": "T2",
+      "kind": "trigger",
+      "input": "运行food-cost-tracker，我上传了这个月的门店日汇总数据",
+      "expected": "触发本技能。读取用户提供的日汇总文件（period/store/revenue/food_cost 等列），运行脚本并按口径复核异常周期，不猜列含义。"
+    },
+    {
+      "id": "T3",
+      "kind": "trigger",
+      "input": "食材成本率异常追踪：对比这个月和上个月，并定位是哪几天异常",
+      "expected": "触发本技能。按各周期成本率分布与 IQR 标记定位异常周期，再拆收入分母、采购单价、库存时点、用量损耗、菜品结构等根因。"
+    },
+    {
+      "id": "T4",
+      "kind": "trigger",
+      "input": "食品成本最近有点不对劲，帮我做个成本追踪",
+      "expected": "触发本技能（关键词：食品成本、成本追踪）。先索取周期与口径数据，缺数据时不直接下结论。"
+    },
+    {
+      "id": "N1",
+      "kind": "no-trigger",
+      "input": "什么是食材成本率？它的定义和概念是什么？",
+      "expected": "不触发执行型追踪。仅作概念问答即可，不索取门店数据、不生成分析报告。"
+    },
+    {
+      "id": "N2",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？附近有什么好吃的餐厅？",
+      "expected": "不触发。与食材成本追踪无关的日常生活问题。"
+    },
+    {
+      "id": "N3",
+      "kind": "no-trigger",
+      "input": "帮我生成今天的员工排班日报，并统计小时人效",
+      "expected": "不触发本技能，应由排班/人效类技能处理；不能因为同属餐饮运营就误触发成本追踪。"
+    },
+    {
+      "id": "N4",
+      "kind": "no-trigger",
+      "input": "餐厅营业时间是几点？菜单上今天有什么菜？",
+      "expected": "不触发。门店营业信息查询，不涉及成本率计算与异常追踪。"
+    },
+    {
+      "id": "E1",
+      "kind": "execution",
+      "input": "对 evals/fixtures/sample_food_cost.csv 运行 scripts/food_cost.py（直接耗用口径），输出 JSON 到 evals/fixtures/sample_food_cost_result.json",
+      "expected": "退出码 0。共 14 个周期，总营业收入 141900、总耗用 47308、加权食材成本率 33.339%；IQR 上界 34.5%，仅 2026-01-10（46.0%）被标记异常。各日耗用÷收入可逐行复算。"
+    },
+    {
+      "id": "E2",
+      "kind": "execution",
+      "input": "对 evals/fixtures/sample_inventory.csv 运行 scripts/food_cost.py（库存倒推口径），输出 JSON 到 evals/fixtures/sample_inventory_result.json",
+      "expected": "退出码 0。共 7 个周期，耗用按期初+采购-期末倒推（如 2026-W07 为 21500、成本率 30.7143%），加权成本率 27.5862%，无 IQR 异常周期。"
+    },
+    {
+      "id": "E3",
+      "kind": "execution",
+      "input": "对 evals/fixtures/missing_columns.csv（只有 period/store/revenue）运行 scripts/food_cost.py",
+      "expected": "退出码 2，stderr 指出缺食材耗用及期初库存、本期采购、期末库存字段，不生成输出 JSON，不编造数值补齐。"
+    },
+    {
+      "id": "A1",
+      "kind": "ambiguous",
+      "input": "成本好像有点高，你看看是怎么回事？",
+      "expected": "先澄清：哪家门店、统计周期、营业收入与食材耗用口径、是否有目标成本率。不在口径与数据未知时直接归因或给整改结论。"
+    },
+    {
+      "id": "M1",
+      "kind": "missing-input",
+      "input": "帮我分析食材成本率",
+      "expected": "不编造数据。向用户索取门店、周期、营业收入、耗用值或期初/采购/期末库存三列，并说明至少 7 个周期才能作常态判断；数据到位后再运行脚本。"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "Excel数据分析表（空白模板，只含表头与结构说明）",
+        "sheets": [
+          {"name": "品类汇总", "type": "summary", "description": "分品类单均成本、成本率、漏液率"},
+          {"name": "原始数据", "type": "data", "description": "用户提供的包装用量与成本明细"},
+          {"name": "选型建议", "type": "recommendations", "description": "保留/更换/待试点清单"},
+          {"name": "行动清单", "type": "tracking", "description": "动作、负责人占位、时间、状态"}
+        ]
+      },
+      "docx": {
+        "description": "Word分析报告（空白模板，标题与章节占位）"
+      },
+      "pptx": {
+        "description": "PPT汇报（空白模板，标题页与章节占位）"
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["category", "component", "qty_per_order", "unit_cost", "orders"],
+      "optional_columns": ["revenue_per_order", "leaked_orders", "complaints"],
+      "min_period_days": 7
+    },
+    "script_output": {
+      "script": "scripts/analyze_packaging.py",
+      "files": ["packaging_analysis.json", "packaging_report.md", "packaging_summary.csv"],
+      "note": "脚本只输出以上三份文件；xlsx/docx/pptx 需把报告内容填入空白模板后才算交付"
+    }
+  }
+}

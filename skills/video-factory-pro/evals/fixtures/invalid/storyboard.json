@@ -1,0 +1,75 @@
+{
+  "slug": "broken-pro",
+  "preset": "unknownPreset",
+  "bpm": 96,
+  "fps": 30,
+  "bgmPrompt": "short",
+  "sections": [
+    {
+      "sectionId": "sec01",
+      "purpose": "hook",
+      "cuts": [
+        {
+          "cutId": "c0101",
+          "beats": [1, 1],
+          "durationSec": 6.0,
+          "shotType": "特写",
+          "angle": "平视",
+          "movement": "Push In",
+          "atmosphere": "冷调",
+          "composition": {
+            "lens": "35mm"
+          },
+          "visualSource": "magic",
+          "visual": "x",
+          "anchorWords": [],
+          "narration": "这一句台词明显比镜头时长更长所以必然会触发多道门禁失败而且还要继续明显更长一些",
+          "transition": "fade",
+          "captionKeywords": [],
+          "soundEffect": ""
+        },
+        {
+          "cutId": "c0102",
+          "beats": [1, 3],
+          "durationSec": 6.0,
+          "shotType": "",
+          "angle": "",
+          "movement": "",
+          "atmosphere": "",
+          "composition": {},
+          "visualSource": "code",
+          "visual": "short",
+          "anchorWords": [],
+          "narration": "",
+          "transition": "fade",
+          "captionKeywords": [],
+          "soundEffect": ""
+        },
+        {
+          "cutId": "c0103",
+          "beats": [5, 5],
+          "durationSec": 6.0,
+          "shotType": "全景",
+          "angle": "平视",
+          "movement": "Static Shot",
+          "atmosphere": "冷调",
+          "composition": {
+            "lens": "24mm",
+            "cameraPosition": "正面",
+            "composition": "对称",
+            "eyeline": "观众",
+            "focus": "标题",
+            "stability": "stable"
+          },
+          "visualSource": "code",
+          "visual": "A described closing visual that is long enough",
+          "anchorWords": ["收尾"],
+          "narration": "收尾了",
+          "transition": "fade",
+          "captionKeywords": ["收尾"],
+          "soundEffect": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+campaign_id,campaign_name,region,stores,start_date,end_date,priority,prep_lead_days,inflexible
+U001,全国固定档活动,华北,S201,2026-11-02,2026-11-08,5,7,yes
+U002,区域固定活动,华北,S201,2026-11-05,2026-11-11,4,7,yes

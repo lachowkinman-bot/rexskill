@@ -1,0 +1,42 @@
+{
+  "template_config": {
+    "output_formats": {
+      "xlsx": {
+        "description": "复购诊断数据表（空白模板，无真实数据）",
+        "sheets": [
+          { "name": "口径说明", "type": "summary", "description": "口径、窗口、最小复购次数、会员标识规则" },
+          { "name": "月度复购", "type": "monthly", "description": "逐月订单数、活跃会员数、复购会员数、复购率" },
+          { "name": "分段分解", "type": "breakdown", "description": "按门店与渠道的本期/上期活跃、复购会员数与率" },
+          { "name": "假设与证据", "type": "hypotheses", "description": "假设、支持证据、反证条件、验证动作" },
+          { "name": "行动跟踪", "type": "actions", "description": "行动、负责人、截止日、验证指标、复盘日" }
+        ],
+        "formatting": {
+          "header_style": { "fill_color": "4472C4", "font_color": "FFFFFF", "font_bold": true },
+          "number_format": { "rate": "0.0000", "integer": "0" }
+        }
+      },
+      "docx": {
+        "description": "复购诊断报告（空白模板，无真实数据）",
+        "sections": [
+          { "name": "封面", "type": "cover", "required": true },
+          { "name": "执行摘要", "type": "executive_summary", "required": true },
+          { "name": "数据与口径", "type": "data_and_caliber", "required": true },
+          { "name": "变化分解", "type": "decomposition", "required": true },
+          { "name": "假设与证据", "type": "hypotheses", "required": true },
+          { "name": "行动清单", "type": "actions", "required": true },
+          { "name": "附录", "type": "appendix", "required": false }
+        ]
+      }
+    },
+    "data_requirements": {
+      "required_columns": ["member_id", "order_date", "store_id", "channel"],
+      "date_format": "YYYY-MM-DD",
+      "min_months": 2,
+      "small_sample_threshold_active_members": 30
+    },
+    "quality_checks": {
+      "pre_output": ["口径已写明", "校验脚本通过", "警告已转述"],
+      "post_output": ["文件可打开且非空", "表头完整", "绝对数与率可对账"]
+    }
+  }
+}

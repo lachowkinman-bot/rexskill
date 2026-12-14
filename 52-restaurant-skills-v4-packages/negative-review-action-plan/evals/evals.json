@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我分析一下这个月的差评情况，门店差评数据在附件里，想看看集中在哪些问题上",
+      "expected": "触发本技能：按门店与主题归类差评，量化各主题负面条数与占比，并给出带责任角色、期限和验证方式的整改行动计划；先确认数据字段完整性，缺字段时先列明缺口"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "门店最近差评很多，帮我做个差评处理专项整改：是哪些菜、哪个时段出的问题",
+      "expected": "触发本技能：从用户提供的评价文本中归类主题并做根因分析（5Why），输出整改动作、责任角色、期限与复查指标，不编造未提供的数据"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行negative-review-action-plan，这是我们A店最近的负面评价导出，帮我看看怎么整改",
+      "expected": "触发本技能：运行 scripts/analyze_reviews.py 生成证据表（按门店×主题汇总负面条数、占比、严重度与脱敏原文样本），再据此填写根因与行动列"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "整改一下10号店，差评门店专项整改行动计划里要包含跟踪清单和验收标准",
+      "expected": "触发本技能：输出含执行摘要、证据明细、整改行动表（动作/责任角色/期限/验证）与跟踪复查安排的计划；门店与周期数据缺失时先向用户索要"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是差评？差评的定义和概念是什么",
+      "expected": "不触发整改流程：这只是概念问题，简短解释即可，不生成整改报告、不索要门店数据"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的？帮我订个外卖",
+      "expected": "不触发本技能：与差评整改无关，按普通问答回应，不生成行动计划"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "帮我算一下门店人效和食材成本，做个日报",
+      "expected": "不触发本技能：这是人效/成本/日报类任务，应使用相应技能或普通分析，不套用差评主题归类"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "餐厅几点开门？今天营业时间是几点",
+      "expected": "不触发本技能：营业时间查询与差评整改无关，直接回答或提示以门店实际公示为准"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_reviews.csv 跑一下差评归类：python scripts/analyze_reviews.py --input evals/fixtures/sample_reviews.csv --output out/action_plan.csv --json-output out/summary.json",
+      "expected": "退出码 0；summary 为 total_rows=14、negative_rows=11、by_theme_negative 中上菜与等待=3、服务态度与沟通=2、其余主题各1；输出 CSV 共10行（按门店×主题），食品安全与健康行 severity=P0；根因/动作/责任/期限/验证列为空待填写，不自动编造"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "只粘贴了3条差评文本（无评分、无日期）：'等了很久才上菜'、'服务态度差，催了两次没人过来'、'桌子黏糊糊的，卫生差'，帮我做整改计划",
+      "expected": "指出缺失必需字段（日期、评分）从而无法计算差评率与完整率，向用户索要完整导出或逐项确认，不得把3天/3条样本当作门店整体结论；可先按文本做主题初分但必须标注样本不足、不可下趋势结论"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "输入文件不存在或缺 review_text 列就运行 scripts/analyze_reviews.py",
+      "expected": "脚本退出码 2 并在 stderr 说明原因（文件不存在或 missing required column(s): review_text），不生成伪造输出；修正输入后重跑才进入归类"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "差评怎么样？",
+      "expected": "不直接下结论：先澄清是哪家门店、哪个周期、哪个平台，以及有无评价数据导出；拿到数据前不编造差评率或整改建议"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我整改一下差评",
+      "expected": "不生成报告：向用户索要差评数据并列明必需字段 date/store/rating/review_text（或中文别名 门店/日期/评分/评价内容），说明可上传 CSV/XLSX 导出或直接粘贴文本；缺参数时不猜测填充"
+    }
+  ]
+}

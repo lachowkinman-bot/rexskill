@@ -1,0 +1,65 @@
+{
+  "skill": "skill-from-masters",
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我把我们销售冠军的打法做成一个 skill",
+      "expected": "loads skill-from-masters and starts with task narrowing + case collection"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "这个技能能用，但我想按真正专家的做法再完善一下",
+      "expected": "loads skill-from-masters to iterate an existing skill with golden/failure cases"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "从大师创建技能：我要做一个面试官 skill",
+      "expected": "loads skill-from-masters"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我写一封辞职邮件",
+      "expected": "does not load skill-from-masters (not a skill-authoring task)"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "解释一下什么是知识图谱",
+      "expected": "does not load skill-from-masters (general concept question)"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "检查这段 Python 代码有没有 bug",
+      "expected": "does not load skill-from-masters (code review, not skill authoring)"
+    },
+    {
+      "id": "exec-1",
+      "kind": "execution",
+      "input": "为'餐饮差评分析'做一个 skill，可用案例：某连锁店用差评归类把客诉率降了 30%；某店只统计星级导致误判。",
+      "expected": "narrows the task, extracts the golden case (quantified) and the failure case, derives must-do/cannot-do patterns, explains with theory, and drafts a SKILL.md whose frontmatter has only name/description/license"
+    },
+    {
+      "id": "exec-2",
+      "kind": "execution",
+      "input": "完善已有 skill：它把触发词写在 aliases 字段里，模型从不触发。",
+      "expected": "diagnoses that only name+description are read, merges trigger phrases into description, removes non-standard fields, and re-checks the quality checklist"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我优化一下这个 skill",
+      "expected": "asks what to optimize (triggering? output quality?) and whether expert cases exist before rewriting"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "做一个 skill",
+      "expected": "asks for the task domain, the concrete scenario and any real cases before starting"
+    }
+  ]
+}

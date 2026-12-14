@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "A店鲜牛奶剩很多快过期、B店明天缺货，帮我做跨店调拨方案，要带批次有效期和到货日",
+      "expected": "触发本技能：按批次有效期、预留量、在途天数与经济性测算富余和缺口，输出含来源店、目标店、SKU、数量、有效期、到货日的调拨建议"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "两家门店的库存表在附件里（有门店、SKU、数量、日均用量、有效期），算一下哪些原料能从富余店调到缺货店",
+      "expected": "触发本技能：先校验字段，再用脚本生成调拨建议与未满足缺口清单，不手算凑数"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "运行cross-store-transfer-optimizer，基准日2026-06-01，在途1天、到货后覆盖3天，输出调拨清单",
+      "expected": "触发本技能：参数齐全时直接运行 scripts/optimize_transfers.py 并交付建议表与汇总对账"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "帮我算一下这家店的人效和坪效有没有达标",
+      "expected": "不触发本技能：这是单店效率核算，无门店间调拨诉求，转对应经营分析处理"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "这个月食材成本率为什么超标了，帮我拆一下是哪个品类的问题",
+      "expected": "不触发本技能：这是成本核算/分析，不生成任何门店间调拨建议"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "向供应商采购下单补50kg鸡翅，顺便看看哪些原料快跌破安全库存了",
+      "expected": "不触发本技能：这是向供应商补货与安全库存预警；没有第二门店富余库存时不做跨店调拨（若后续提供别店富余数据再转入本技能）"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_inventory.csv 运行 scripts/optimize_transfers.py，as-of 2026-06-01、lead-days 1、cover-days 3、min-transfer-qty 5、min-days-after-arrival 2、transfer-cost-per-unit 0.5，输出调拨建议",
+      "expected": "退出码0；输出与 evals/fixtures/expected_proposals.csv 逐行一致（3行：A→B YOGURT 16、A→B MILK 40、A→C MILK 5，总量61，总净节省425.5）；汇总中有效期拦下17、不经济10、低于最小批量3、未分配5、过期15，且富余总量96对账平衡"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "同一批 evals/fixtures/sample_inventory.csv 改在途天数为 lead-days 3（其余参数同上），重新测算调拨建议",
+      "expected": "退出码0；仅1行建议：Store-A→Store-B MILK 50（有效期2026-06-06，到货2026-06-04，净节省375）；YOGURT临期批因到货后剩余有效期不足2天被拦下，汇总 shelf_life_blocked_qty 为36"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "帮我调拨一下库存",
+      "expected": "先澄清再测算：询问哪些门店/SKU、提供分批次库存表（含有效期、预留量）、基准日与在途/覆盖天数；在信息补齐前不给出任何调拨数量"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "给个跨店调拨方案吧",
+      "expected": "不运行脚本、不编造数字；列明缺失输入（inventory CSV 必需列、as-of、lead-days、cover-days）并向用户索取，说明补齐后可生成建议"
+    },
+    {
+      "id": "missing-input-2",
+      "kind": "missing-input",
+      "input": "库存表如下（有 store_id、sku、on_hand_qty、daily_usage，但没有 expiry_date 列），直接帮我算调拨",
+      "expected": "拒绝无有效期数据测算：说明 expiry_date 为必需列、缺失时无法做有效期门槛与富余判定，请补列后重跑；若强行运行脚本应退出码2并指出缺失列，不生成建议文件"
+    }
+  ]
+}

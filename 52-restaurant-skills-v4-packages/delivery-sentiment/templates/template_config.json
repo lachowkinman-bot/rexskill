@@ -1,0 +1,26 @@
+{
+  "skill": "delivery-sentiment",
+  "input": {
+    "formats": ["csv", "json"],
+    "date_aliases": ["date", "review_date", "created_at", "comment_date", "评价日期", "评论日期", "日期", "时间"],
+    "rating_aliases": ["rating", "score", "star", "stars", "评分", "星级", "评价星级"],
+    "text_aliases": ["content", "review_text", "text", "comment", "评价内容", "评论内容", "内容", "评价"],
+    "platform_aliases": ["platform", "平台"],
+    "required": ["date", "rating or text"]
+  },
+  "comparison": {
+    "recent_days_default": 7,
+    "window_rule": "recent window ends at max review date; prior window is the immediately preceding equal-length window"
+  },
+  "outputs": {
+    "sentiment_summary.json": "overall rates, window comparison, daily, platforms, topics, warnings, discordant examples",
+    "sentiment_daily.csv": ["date", "reviews", "labelled", "positive_rate", "negative_rate", "avg_rating", "discordant"],
+    "sentiment_report.md": "human-readable report following report_template.md"
+  },
+  "blank_workbook_sheets": ["说明", "每日趋势", "平台汇总", "话题汇总"],
+  "quality_checks": [
+    "re-read JSON output and compare totals",
+    "count daily CSV rows against analysed days",
+    "report file must be non-trivial in size"
+  ]
+}

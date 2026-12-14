@@ -1,0 +1,89 @@
+{
+  "skill": "video-factory-pro",
+  "cases": [
+    {
+      "id": "trigger-rich-broll",
+      "kind": "trigger",
+      "prompt": "画面要丰富，带图表和B-roll的短视频",
+      "expected": "Trigger this skill: rich visuals with charts and B-roll rather than plain talking-head subtitles."
+    },
+    {
+      "id": "trigger-benchmark",
+      "kind": "trigger",
+      "prompt": "对标这个标杆视频做分镜，节奏照它来",
+      "expected": "Trigger this skill, then run the optional benchmark shot-analysis path once a benchmark file is supplied."
+    },
+    {
+      "id": "trigger-stylized-data",
+      "kind": "trigger",
+      "prompt": "做一支水墨风格、带数据可视化图表的竖屏短视频",
+      "expected": "Trigger this skill: stylized preset plus data-visualization visuals."
+    },
+    {
+      "id": "trigger-versions",
+      "kind": "trigger",
+      "prompt": "同一选题出三个版本对比一下画面风格",
+      "expected": "Trigger this skill: multi-version iteration with versioned outputs that do not overwrite each other."
+    },
+    {
+      "id": "no-trigger-fast-plain",
+      "kind": "no-trigger",
+      "prompt": "只要口播+字幕的快速出片",
+      "expected": "Do not trigger this skill; route to the sibling skill video-factory for plain talking-head subtitles with fast output."
+    },
+    {
+      "id": "no-trigger-script-only",
+      "kind": "no-trigger",
+      "prompt": "帮我把这段口播稿润色一下，不用做视频",
+      "expected": "Do not trigger this skill; this is text editing only, with no video production requested."
+    },
+    {
+      "id": "no-trigger-unrelated",
+      "kind": "no-trigger",
+      "prompt": "给这张海报加上联系二维码并导出图片",
+      "expected": "Do not trigger this skill; this is static image editing, not a video pipeline task."
+    },
+    {
+      "id": "exec-valid-storyboard",
+      "kind": "execution",
+      "prompt": "Run scripts/check-storyboard.mjs on evals/fixtures/valid/storyboard.json with evals/fixtures/valid/beats.json",
+      "expected": "The storyboard gate passes every assertion and exits 0.",
+      "command": "node scripts/check-storyboard.mjs evals/fixtures/valid/storyboard.json --beats evals/fixtures/valid/beats.json --no-log",
+      "expectedExitCode": 0
+    },
+    {
+      "id": "exec-invalid-storyboard",
+      "kind": "execution",
+      "prompt": "Run scripts/check-storyboard.mjs on evals/fixtures/invalid/storyboard.json with evals/fixtures/invalid/beats.json",
+      "expected": "The storyboard gate reports failures (unknown preset, missing payoff, bad beats claims, oversized cuts) and exits 2.",
+      "command": "node scripts/check-storyboard.mjs evals/fixtures/invalid/storyboard.json --beats evals/fixtures/invalid/beats.json --no-log",
+      "expectedExitCode": 2
+    },
+    {
+      "id": "exec-selftest",
+      "kind": "execution",
+      "prompt": "Run scripts/selftest.mjs to verify the bundled gates against both synthetic fixtures",
+      "expected": "Self-test reports all expectations matched and exits 0.",
+      "command": "node scripts/selftest.mjs",
+      "expectedExitCode": 0
+    },
+    {
+      "id": "ambiguous-visual-quality",
+      "kind": "ambiguous",
+      "prompt": "做个视频，画面好一点",
+      "expected": "Ask whether the user wants the rich-visual pipeline (charts, B-roll, presets, multi-version) or a fast plain talking-head video, and which asset source to use; do not assume a route."
+    },
+    {
+      "id": "missing-input-benchmark",
+      "kind": "missing-input",
+      "prompt": "对标这个视频做分镜",
+      "expected": "Ask the user to supply the benchmark video file and, for rendering stages, workspace_root/skills_root via config or env vars; never guess a machine-specific absolute path."
+    },
+    {
+      "id": "missing-input-no-beats",
+      "kind": "missing-input",
+      "prompt": "检查我这份分镜过了没有",
+      "expected": "If beats.json is missing, report the beat-claim and duration-reconcile gates as SKIP (or run with --strict-beats) and ask for beats.json instead of claiming a full pass."
+    }
+  ]
+}

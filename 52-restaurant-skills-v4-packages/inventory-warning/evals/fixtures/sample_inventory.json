@@ -1,0 +1,9 @@
+{
+  "items": [
+    {"sku": "SKU-001", "item_name": "冷鲜鸡胸肉（示例）", "opening_qty": 50, "inbound_qty": 100, "consumed_qty": 120, "closing_qty": 30, "prev_consumed_qty": 80, "lead_time_days": 2, "safety_stock_qty": 20},
+    {"sku": "SKU-002", "item_name": "大米（示例）", "opening_qty": 200, "inbound_qty": 0, "consumed_qty": 35, "closing_qty": 165, "prev_consumed_qty": 30, "lead_time_days": 3, "safety_stock_qty": 50},
+    {"sku": "SKU-003", "item_name": "特色酱料（示例）", "opening_qty": 40, "inbound_qty": 0, "consumed_qty": 0, "closing_qty": 40, "prev_consumed_qty": 5, "lead_time_days": 3, "safety_stock_qty": 10},
+    {"sku": "SKU-004", "item_name": "青菜（示例）", "opening_qty": 80, "inbound_qty": 70, "consumed_qty": 140, "closing_qty": 10, "prev_consumed_qty": 135, "lead_time_days": 1, "safety_stock_qty": 15},
+    {"sku": "SKU-005", "item_name": "餐盒（示例）", "opening_qty": 60, "inbound_qty": 40, "consumed_qty": 50, "closing_qty": 48, "prev_consumed_qty": 52, "lead_time_days": 2, "safety_stock_qty": 20}
+  ]
+}

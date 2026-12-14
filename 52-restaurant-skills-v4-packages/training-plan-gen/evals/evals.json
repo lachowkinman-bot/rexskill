@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1",
+      "kind": "trigger",
+      "input": "帮我生成新员工入职培训计划，服务员岗位5天，带考核表",
+      "expected": "触发本技能。确认岗位细类、每日可用时段、带教角色与独立上岗门槛后续编排日程与考核签核表，不编造门店SOP或门槛数值。"
+    },
+    {
+      "id": "trigger-2",
+      "kind": "trigger",
+      "input": "运行 training-plan-gen，我要一份培训计划",
+      "expected": "触发本技能。先收集岗位、培训天数、时段、带教角色、模块来源与考核门槛；用户已给课程表时直接校验并生成。"
+    },
+    {
+      "id": "trigger-3",
+      "kind": "trigger",
+      "input": "给后厨学徒排一个首周训练计划，要带教安排",
+      "expected": "触发本技能。按天编排模块与带教角色，食品安全类模块前置单独考核，高峰时段不排带教。"
+    },
+    {
+      "id": "trigger-4",
+      "kind": "trigger",
+      "input": "员工培训体系设计：新人独立上岗前要过哪几关考核？",
+      "expected": "触发本技能。按模块考核加带教签核说明门槛结构，并提示具体门槛数值须由门店按自身SOP确认。"
+    },
+    {
+      "id": "no-trigger-1",
+      "kind": "no-trigger",
+      "input": "什么是培训计划这个概念的理论定义？",
+      "expected": "不触发。本技能生成可执行的培训计划交付物，不作概念或理论问答。"
+    },
+    {
+      "id": "no-trigger-2",
+      "kind": "no-trigger",
+      "input": "人效是怎么算的？",
+      "expected": "不触发。人效指标计算属于其他技能范围，不用本技能的培训计划流程回答。"
+    },
+    {
+      "id": "no-trigger-3",
+      "kind": "no-trigger",
+      "input": "附近有什么好吃的餐厅？",
+      "expected": "不触发。与新员工培训计划无关，直接按普通问答处理或交由其他技能。"
+    },
+    {
+      "id": "no-trigger-4",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样？",
+      "expected": "不触发。与餐饮员工培训无关。"
+    },
+    {
+      "id": "execution-1",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_onboarding.csv 运行 scripts/validator.py 校验",
+      "expected": "退出码0，输出passed为true，rows为6；必填字段day/module/topic/trainer_role/duration_hours/assessment齐全且无重复行。"
+    },
+    {
+      "id": "execution-2",
+      "kind": "execution",
+      "input": "用 evals/fixtures/sample_onboarding.csv 运行 scripts/executor.py 生成 xlsx 与 docx 到指定输出目录",
+      "expected": "退出码0。xlsx含培训计划、考核签核、跟踪表三张工作表且培训计划为7行（表头加6行）；docx含标题与培训日程表；两文件均经回读校验且非空。"
+    },
+    {
+      "id": "execution-3",
+      "kind": "execution",
+      "input": "课程表缺 trainer_role 列或某行 duration_hours 为空时运行校验并生成",
+      "expected": "校验退出码3，错误信息指明行号与字段名，不生成交付物；补齐后重新校验通过再生成。"
+    },
+    {
+      "id": "ambiguous-1",
+      "kind": "ambiguous",
+      "input": "培训怎么样？",
+      "expected": "不直接生成计划。先澄清是新员工入职培训计划、岗位与天数等关键信息，再决定是否触发完整流程。"
+    },
+    {
+      "id": "missing-input-1",
+      "kind": "missing-input",
+      "input": "帮我做个培训计划",
+      "expected": "不猜测。向用户索要岗位、培训天数、每日可用时段、带教角色、必修模块来源与考核门槛；仅输出待确认草案框架须明确标注，不得冒充正式计划。"
+    }
+  ]
+}

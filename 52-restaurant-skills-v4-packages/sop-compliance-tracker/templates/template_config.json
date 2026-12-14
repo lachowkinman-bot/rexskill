@@ -1,0 +1,29 @@
+{
+  "data_requirements": {
+    "required_columns": ["store_id", "check_date", "sop_item", "checked", "compliant"],
+    "optional_columns": ["category", "auditor", "notes"],
+    "date_format": "YYYY-MM-DD",
+    "completeness_threshold_pct": 95,
+    "default_threshold_pct": 85,
+    "recommended_min_window_days": 7
+  },
+  "script_outputs": {
+    "json": "总体/按门店/按检查项/门店x检查项达标率、低于阈值标记、反复低项、关键项低达标",
+    "csv": "每行一组门店x检查项的 checked/compliant/rate_pct/flagged"
+  },
+  "document_templates": {
+    "xlsx": {
+      "sheets": ["按门店汇总", "按检查项汇总", "反复低项", "整改跟踪"]
+    },
+    "docx": {
+      "sections": ["封面信息", "执行摘要", "按门店汇总", "按检查项汇总", "反复低项与关键项", "整改跟踪表", "口径说明"]
+    },
+    "pptx": {
+      "slides": ["标题", "执行摘要", "按门店汇总", "按检查项汇总", "反复低项", "整改与复查计划"]
+    }
+  },
+  "quality_checks": {
+    "pre_analysis": ["文件存在且可读", "必填列齐全", "compliant<=checked", "日期格式正确", "完整性>=95%"],
+    "post_output": ["输出文件存在且非空", "每个达标率可由达标数/检查数复算", "阈值与周期已写明"]
+  }
+}

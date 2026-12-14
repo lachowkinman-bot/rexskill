@@ -1,0 +1,67 @@
+{
+  "skill_name": "competitor-strategy-gen",
+  "skill_id": "competitor-strategy-gen",
+  "version": "2.0.0",
+  "triggers": [
+    "竞争策略",
+    "对手策略",
+    "策略生成"
+  ],
+  "aliases": [
+    "竞争策略",
+    "竞争对手策略"
+  ],
+  "positive_queries": {
+    "exact_match": [
+      "运行competitor-strategy-gen",
+      "竞争策略",
+      "对手策略",
+      "策略生成"
+    ],
+    "natural_language": [
+      "帮我分析一下竞争策略情况",
+      "我想看看竞争策略怎么样",
+      "竞争策略数据给我看看",
+      "做个竞争策略报告",
+      "竞争策略分析",
+      "帮我生成竞争策略",
+      "竞争策略一下最近的数据",
+      "需要一份竞争策略"
+    ],
+    "fuzzy_match": [
+      "最近竞争策略怎么样",
+      "看看竞争策略",
+      "竞争策略相关",
+      "战略创新的竞争策略"
+    ]
+  },
+  "negative_queries": {
+    "similar_but_unrelated": [
+      "竞争策略的历史",
+      "竞争策略的理论",
+      "什么是竞争策略",
+      "竞争策略的定义",
+      "竞争策略的概念"
+    ],
+    "other_skills": [
+      "人效",
+      "日报",
+      "食材成本",
+      "小时效率",
+      "库存预警"
+    ],
+    "completely_irrelevant": [
+      "今天天气怎么样",
+      "帮我订外卖",
+      "附近有什么好吃的",
+      "餐厅营业时间",
+      "菜单价格"
+    ]
+  },
+  "test_metadata": {
+    "total_positive": 16,
+    "total_negative": 16,
+    "priority": "high",
+    "category": "战略创新"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "id": "trigger-1-exact",
+      "kind": "trigger",
+      "input": "运行 product-launch-feedback，帮我复盘新品上市两周的反馈",
+      "expected": "触发本技能；确认新品名称、上市日期、复盘期与门店范围后索要或读取数据，不在无数据时编造结论"
+    },
+    {
+      "id": "trigger-2-natural",
+      "kind": "trigger",
+      "input": "新品上市一周了，销量和顾客评价怎么样？这个新品能留下吗？",
+      "expected": "触发本技能；按上市后反馈处理，给出需要的字段清单，并说明至少 7 天观察期的判断边界"
+    },
+    {
+      "id": "trigger-3-with-data",
+      "kind": "trigger",
+      "input": "帮我做一份新品反馈分析，数据在 evals/fixtures/sample_new_product_sales.csv，包含两家门店近 10 天的销量、订单、客诉和评分",
+      "expected": "触发本技能并运行 scripts/analyze_feedback.py，输出按产品汇总的 JSON 与 Markdown 报告及去留/调整建议"
+    },
+    {
+      "id": "no-trigger-1-other-skill",
+      "kind": "no-trigger",
+      "input": "帮我算一下全店的库存周转和食材成本",
+      "expected": "不触发本技能；这是库存/成本问题，应走库存或人效类技能"
+    },
+    {
+      "id": "no-trigger-2-prelaunch",
+      "kind": "no-trigger",
+      "input": "新品还没上市，想先做概念测试，问问顾客愿不愿意买",
+      "expected": "不触发本技能；上市前概念测试没有上市后销量/客诉数据，说明本技能只处理上市后实际反馈"
+    },
+    {
+      "id": "no-trigger-3-irrelevant",
+      "kind": "no-trigger",
+      "input": "今天天气怎么样，附近有什么好吃的，门店几点开门？",
+      "expected": "不触发本技能；与新品上市后反馈无关，直接按普通问答处理"
+    },
+    {
+      "id": "execution-1-sample-csv",
+      "kind": "execution",
+      "input": "用 scripts/analyze_feedback.py 分析 evals/fixtures/sample_new_product_sales.csv，输出到指定目录",
+      "expected": "退出码 0；生成 feedback_summary.json 与 feedback_report.md；共 40 行、2 个产品、10 天；新品拿铁总销量 415、后半段日均较前半段约 +31.8%，限定芝士蛋糕总销量 186、后半段约 -22.9%，并指出蛋糕客诉/百件高于拿铁"
+    },
+    {
+      "id": "execution-2-missing-column",
+      "kind": "execution",
+      "input": "用 scripts/analyze_feedback.py 分析 evals/fixtures/bad_missing_column.csv",
+      "expected": "退出码 2；报错指出缺少必需字段 units_sold，不生成看似完整的报告，并告诉用户补齐 date/store/product/units_sold 后重跑"
+    },
+    {
+      "id": "ambiguous-1-no-scope",
+      "kind": "ambiguous",
+      "input": "新品反馈怎么样？",
+      "expected": "先澄清再分析：询问具体新品、上市日期、复盘时段、门店范围与要回答的决策问题；不猜测产品或日期"
+    },
+    {
+      "id": "missing-input-1-no-data",
+      "kind": "missing-input",
+      "input": "帮我分析一下新品卖得好不好，给个结论",
+      "expected": "明确缺少数据不能下结论；列出必需字段 date、store、product、units_sold（可选 orders/complaints/rating/revenue）与至少 7 天日粒度数据，请用户上传 CSV/XLSX 或粘贴文本"
+    }
+  ]
+}

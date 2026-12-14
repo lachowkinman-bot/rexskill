@@ -1,0 +1,514 @@
+{
+  "store": "示例门店A（合成数据，仅供测试）",
+  "opening_hours": {
+    "open": 10,
+    "close": 22
+  },
+  "productivity_orders_per_staff_hour": 15,
+  "rows": [
+    {
+      "date": "2026-05-04",
+      "hour": 10,
+      "orders": 11,
+      "footfall": 15
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 11,
+      "orders": 36,
+      "footfall": 50
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 12,
+      "orders": 56,
+      "footfall": 78
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 13,
+      "orders": 47,
+      "footfall": 66
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 14,
+      "orders": 18,
+      "footfall": 25
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 15,
+      "orders": 14,
+      "footfall": 20
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 16,
+      "orders": 14,
+      "footfall": 20
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 17,
+      "orders": 27,
+      "footfall": 38
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 18,
+      "orders": 76,
+      "footfall": 106
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 19,
+      "orders": 64,
+      "footfall": 90
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 20,
+      "orders": 36,
+      "footfall": 50
+    },
+    {
+      "date": "2026-05-04",
+      "hour": 21,
+      "orders": 16,
+      "footfall": 22
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 10,
+      "orders": 12,
+      "footfall": 17
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 11,
+      "orders": 33,
+      "footfall": 46
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 12,
+      "orders": 60,
+      "footfall": 84
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 13,
+      "orders": 43,
+      "footfall": 60
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 14,
+      "orders": 19,
+      "footfall": 27
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 15,
+      "orders": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 16,
+      "orders": 13,
+      "footfall": 18
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 17,
+      "orders": 29,
+      "footfall": 41
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 18,
+      "orders": 70,
+      "footfall": 98
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 19,
+      "orders": 68,
+      "footfall": 95
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 20,
+      "orders": 38,
+      "footfall": 53
+    },
+    {
+      "date": "2026-05-05",
+      "hour": 21,
+      "orders": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 10,
+      "orders": 13,
+      "footfall": 18
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 11,
+      "orders": 35,
+      "footfall": 49
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 12,
+      "orders": 55,
+      "footfall": 77
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 13,
+      "orders": 45,
+      "footfall": 63
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 14,
+      "orders": 17,
+      "footfall": 24
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 15,
+      "orders": 16,
+      "footfall": 22
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 16,
+      "orders": 14,
+      "footfall": 20
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 17,
+      "orders": 26,
+      "footfall": 36
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 18,
+      "orders": 74,
+      "footfall": 104
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 19,
+      "orders": 62,
+      "footfall": 87
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 20,
+      "orders": 40,
+      "footfall": 56
+    },
+    {
+      "date": "2026-05-06",
+      "hour": 21,
+      "orders": 16,
+      "footfall": 22
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 10,
+      "orders": 12,
+      "footfall": 17
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 11,
+      "orders": 37,
+      "footfall": 52
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 12,
+      "orders": 58,
+      "footfall": 81
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 13,
+      "orders": 41,
+      "footfall": 57
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 14,
+      "orders": 19,
+      "footfall": 27
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 15,
+      "orders": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 16,
+      "orders": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 17,
+      "orders": 28,
+      "footfall": 39
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 18,
+      "orders": 68,
+      "footfall": 95
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 19,
+      "orders": 66,
+      "footfall": 92
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 20,
+      "orders": 37,
+      "footfall": 52
+    },
+    {
+      "date": "2026-05-07",
+      "hour": 21,
+      "orders": 17,
+      "footfall": 24
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 10,
+      "orders": 12,
+      "footfall": 17
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 11,
+      "orders": 34,
+      "footfall": 48
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 12,
+      "orders": 61,
+      "footfall": 85
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 13,
+      "orders": 44,
+      "footfall": 62
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 14,
+      "orders": 17,
+      "footfall": 24
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 15,
+      "orders": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 16,
+      "orders": 14,
+      "footfall": 20
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 17,
+      "orders": 30,
+      "footfall": 42
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 18,
+      "orders": 72,
+      "footfall": 101
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 19,
+      "orders": 60,
+      "footfall": 84
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 20,
+      "orders": 39,
+      "footfall": 55
+    },
+    {
+      "date": "2026-05-08",
+      "hour": 21,
+      "orders": 16,
+      "footfall": 22
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 10,
+      "orders": 13,
+      "footfall": 18
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 11,
+      "orders": 41,
+      "footfall": 57
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 12,
+      "orders": 65,
+      "footfall": 91
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 13,
+      "orders": 54,
+      "footfall": 76
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 14,
+      "orders": 21,
+      "footfall": 29
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 15,
+      "orders": 16,
+      "footfall": 22
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 16,
+      "orders": 17,
+      "footfall": 24
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 17,
+      "orders": 31,
+      "footfall": 43
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 18,
+      "orders": 88,
+      "footfall": 123
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 19,
+      "orders": 74,
+      "footfall": 104
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 20,
+      "orders": 41,
+      "footfall": 57
+    },
+    {
+      "date": "2026-05-09",
+      "hour": 21,
+      "orders": 19,
+      "footfall": 27
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 10,
+      "orders": 14,
+      "footfall": 20
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 11,
+      "orders": 38,
+      "footfall": 53
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 12,
+      "orders": 69,
+      "footfall": 97
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 13,
+      "orders": 49,
+      "footfall": 69
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 14,
+      "orders": 22,
+      "footfall": 31
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 15,
+      "orders": 17,
+      "footfall": 24
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 16,
+      "orders": 15,
+      "footfall": 21
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 17,
+      "orders": 33,
+      "footfall": 46
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 18,
+      "orders": 80,
+      "footfall": 112
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 19,
+      "orders": 78,
+      "footfall": 109
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 20,
+      "orders": 44,
+      "footfall": 62
+    },
+    {
+      "date": "2026-05-10",
+      "hour": 21,
+      "orders": 17,
+      "footfall": 24
+    }
+  ]
+}
