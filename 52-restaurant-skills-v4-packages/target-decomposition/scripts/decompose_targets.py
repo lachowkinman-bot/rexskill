@@ -227,7 +227,20 @@ def main(argv: list[str] | None = None) -> int:
                 f"- 月份权重来源: {month_source}",
                 f"- 起始月份标签: {labels[0]} .. {labels[-1]}",
                 "",
-                "说明: 本表只完成数值分解；每家店每月目标的责任角色、检查点与复盘节奏见 SKILL.md 的跟踪要求，交付前补齐。",
+                "说明: 本表只完成数值分解；责任角色、检查点与复盘节奏见下表，交付前由用户补齐。",
+                "",
+                "## 跟踪与纠偏",
+                "",
+                "| 门店 | 月度目标 | 责任人 | 月度检查点 | 偏差阈值 | 触发后的纠偏动作 |",
+                "|---|---:|---|---|---|---|",
+            ]
+            lines += [
+                f"| {(s[0] if isinstance(s, (tuple, list)) and s else s) or f'门店{i + 1}'} | 见明细 | [待填] | 每月 5 日核对上月达成 | ±10% | 复核客流/成本假设 → 调整下月目标或补促销 → 记录原因并复测 |"
+                for i, s in enumerate(stores)
+            ]
+            lines += [
+                "",
+                "> 阈值与动作是默认占位，须按门店实际经营节奏调整；不得把占位符当交付内容。",
             ]
             report_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
             if report_path.stat().st_size == 0:

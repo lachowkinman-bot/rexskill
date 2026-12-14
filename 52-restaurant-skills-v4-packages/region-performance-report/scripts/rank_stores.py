@@ -234,6 +234,8 @@ def write_outputs(
     period: str,
     csv_path: Path,
     md_path: Path,
+    owner: str = "[待填]",
+    deadline: str = "[待填]",
 ) -> None:
     denom_label, productivity_label = DENOMINATOR_LABEL[denominator]
     fieldnames = [
@@ -300,6 +302,35 @@ def write_outputs(
         "- 排名仅基于本次提交的同一周期、同一分母口径；营业天数不足一周、停业装修或业态不同的门店应单独标注或分组比较，不要直接混排。"
     )
     lines.append("- 人效并列按四舍五入到分的人效判定；末位原因须结合排班、客流等事实核实，本表不作根因结论。")
+    staff_median = statistics.median([r["denominator"] for r in ordered])
+    aov_values = [r["avg_order_value"] for r in ordered if r.get("avg_order_value") is not None]
+    aov_median = statistics.median(aov_values) if aov_values else None
+    bottom_n = ordered[-3:] if len(ordered) >= 3 else ordered[-1:]
+    lines += [
+        "",
+        "## 末位门店诊断行动闭环",
+        "",
+        "| 门店 | 排名 | 相对区域中位 | 营业额环比 | 待核实事实 | 建议动作 | 负责人 | 截止日 | 复测指标 |",
+        "|---:|---:|---:|---:|---|---|---|---|---|",
+    ]
+    for r in bottom_n:
+        facts = []
+        change = r.get("revenue_change_pct")
+        if change is not None and change < -5:
+            facts.append(f"营业额环比 {change:+.1f}%")
+        if len(ordered) >= 4 and r["denominator"] > staff_median:
+            facts.append("人数/工时高于区域中位")
+        if aov_median is not None and r.get("avg_order_value") is not None and r["avg_order_value"] < aov_median:
+            facts.append("客单价低于区域中位")
+        if r.get("vs_median_pct") is not None and r["vs_median_pct"] < -10:
+            facts.append(f"人效低于区域中位 {abs(r['vs_median_pct']):.1f}%")
+        fact_text = "；".join(facts) if facts else "指标接近区域中位，需核实营业天数/停业装修"
+        lines.append(
+            f"| {r['store_name']} | {r['rank']} | {_fmt_pct(r['vs_median_pct'])} | {_fmt_pct(change)} "
+            f"| {fact_text} | 按顺序核实：营业天数 → 排班工时 → 客流 → 客单价；确认原因后制定整改并下周复测 "
+            f"| {owner} | {deadline} | 下周同口径{productivity_label} |"
+        )
+    lines += ["", "> 只列事实与待核实项；核实后再写原因与措施，不在本表中直接下根因结论。"]
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     # Output verification: both files exist, are non-empty, and the CSV
@@ -321,6 +352,8 @@ def main(argv=None) -> int:
     parser.add_argument("--output-csv", help="排名 CSV 输出路径（默认放在输入文件旁）")
     parser.add_argument("--output-md", help="Markdown 周报输出路径（默认放在输入文件旁）")
     parser.add_argument("--period", default="", help="周期标签，如 2026年第14周")
+    parser.add_argument("--owner", default="[待填]", help="行动闭环的责任人（交付前必须填写）")
+    parser.add_argument("--deadline", default="[待填]", help="行动闭环的截止日（交付前必须填写）")
     args = parser.parse_args(argv)
 
     input_path = Path(args.input)
@@ -337,7 +370,7 @@ def main(argv=None) -> int:
     try:
         csv_path.parent.mkdir(parents=True, exist_ok=True)
         md_path.parent.mkdir(parents=True, exist_ok=True)
-        write_outputs(ordered, median, denominator, notes, args.period, csv_path, md_path)
+        write_outputs(ordered, median, denominator, notes, args.period, csv_path, md_path, args.owner, args.deadline)
     except (OSError, RuntimeError) as exc:
         print(f"输出失败: {exc}", file=sys.stderr)
         return 1

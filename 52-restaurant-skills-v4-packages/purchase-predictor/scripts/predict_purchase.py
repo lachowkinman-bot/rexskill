@@ -264,6 +264,8 @@ def build_forecast(history, units, all_dates, stock, target, demand_factor, safe
             "basis": basis,
             "confidence": confidence,
             "warnings": "; ".join(warnings),
+            "target_date": target.isoformat(),
+            "demand_factor": demand_factor,
         })
     return rows, global_warnings
 
