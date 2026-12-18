@@ -1,6 +1,6 @@
 ---
 name: meeting-briefing-gen
-description: Generates restaurant store-manager meeting data briefings that summarise per-store revenue, orders, weighted average ticket and previous-period change, with flagged drops and a fill-in action list. 当用户需要为店长会议或区域例会准备关键数据简报、会议报告/PPT提纲，并指出各门店环比异常与待办行动时使用，关键词包括店长会议、会议简报、数据简报、简报生成、经营简报。
+description: Generates restaurant store-manager meeting data briefings that summarise per-store revenue, orders, weighted average ticket and previous-period change, with flagged drops and a fill-in action list. 当用户需要为店长会议或区域例会准备关键数据简报、会议报告/PPT提纲，并指出各门店环比异常与待办行动时使用，关键词包括店长会议、会议简报、数据简报、简报生成、经营简报。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: negative-review-action-plan
-description: 餐饮差评门店专项整改分析技能：按主题、门店与时段归类差评和负面评价，量化差评率与集中问题，形成带责任角色、期限和验证方式的整改行动计划。当用户要求分析差评、处理负面评价、制作差评整改或危机管理计划，或提到差评、整改、差评处理时使用。
+description: 餐饮差评门店专项整改分析技能：按主题、门店与时段归类差评和负面评价，量化差评率与集中问题，形成带责任角色、期限和验证方式的整改行动计划。当用户要求分析差评、处理负面评价、制作差评整改或危机管理计划，或提到差评、整改、差评处理时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

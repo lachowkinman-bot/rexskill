@@ -1,6 +1,6 @@
 ---
 name: competitor-menu-analyzer
-description: 对比本店菜单与竞争对手菜单的结构，包括分类覆盖与占比、菜品重合与独有、同名菜品标价差和价位分布，并标注规格、渠道与日期口径差异。当用户提到竞品菜单、竞争对手菜单结构对比、对手菜单分析、菜单对标，或上传两份菜单要求逐项比较时使用。
+description: 对比本店菜单与竞争对手菜单的结构，包括分类覆盖与占比、菜品重合与独有、同名菜品标价差和价位分布，并标注规格、渠道与日期口径差异。当用户提到竞品菜单、竞争对手菜单结构对比、对手菜单分析、菜单对标，或上传两份菜单要求逐项比较时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

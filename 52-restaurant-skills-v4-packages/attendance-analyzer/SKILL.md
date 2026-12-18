@@ -1,6 +1,6 @@
 ---
 name: attendance-analyzer
-description: "Analyzes restaurant attendance and labor productivity （考勤分析、人效分析） from CSV/XLSX exports by comparing scheduled vs actual hours, overtime, absence and revenue per labor hour. Use when the user asks to analyze employee attendance, work hours, scheduled vs actual punches, overtime or 人效/工时效率 for a single store, or to turn an attendance export into a summary and action list. Keywords: 考勤， 工时， 排班， 人效， 员工效率， attendance, overtime, labor productivity."
+description: "Analyzes restaurant attendance and labor productivity （考勤分析、人效分析） from CSV/XLSX exports by comparing scheduled vs actual hours, overtime, absence and revenue per labor hour. Use when the user asks to analyze employee attendance, work hours, scheduled vs actual punches, overtime or 人效/工时效率 for a single store, or to turn an attendance export into a summary and action list. Keywords: 考勤， 工时， 排班， 人效， 员工效率， attendance, overtime, labor productivity." 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

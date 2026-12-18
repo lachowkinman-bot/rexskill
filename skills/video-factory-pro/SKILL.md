@@ -1,6 +1,6 @@
 ---
 name: video-factory-pro
-description: Produces rich-visual short videos with beat-flow scripts, three-layer storyboards, word-anchored B-roll and charts, Ken Burns motion, particles, infographics, style presets, deterministic quality gates, benchmark shot analysis and multi-version iteration. Use when the user asks for richer visuals, charts or infographics, B-roll, a short-drama feel, a shoppable-montage style, stylized animation, data-visualization video, benchmarking against a reference video, or comparing multiple versions. For plain talking-head subtitles with fast output use video-factory instead; one video task uses only one of the two skills.
+description: Produces rich-visual short videos with beat-flow scripts, three-layer storyboards, word-anchored B-roll and charts, Ken Burns motion, particles, infographics, style presets, deterministic quality gates, benchmark shot analysis and multi-version iteration. Use when the user asks for richer visuals, charts or infographics, B-roll, a short-drama feel, a shoppable-montage style, stylized animation, data-visualization video, benchmarking against a reference video, or comparing multiple versions. For plain talking-head subtitles with fast output use video-factory instead; one video task uses only one of the two skills. 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ai-maturity-assessor
-description: 当用户说「AI成熟度」「餐饮AI成熟度自评」「数字化转型」或要求做餐厅数字化成熟度、AI应用成效自评和 AI 评估报告时使用。面向餐饮门店与连锁运营，逐维度评估战略治理、数据基础、AI 场景、人员技能、运营融合与风险度量，给出有证据支撑的成熟度等级和改进路线图。
+description: 当用户说「AI成熟度」「餐饮AI成熟度自评」「数字化转型」或要求做餐厅数字化成熟度、AI应用成效自评和 AI 评估报告时使用。面向餐饮门店与连锁运营，逐维度评估战略治理、数据基础、AI 场景、人员技能、运营融合与风险度量，给出有证据支撑的成熟度等级和改进路线图。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

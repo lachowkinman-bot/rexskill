@@ -1,6 +1,6 @@
 ---
 name: ltv-predictor
-description: 根据餐饮门店订单或会员交易数据预测顾客生命周期价值（LTV/CLV），按队列与分层估算历史及未来贡献、复购与留存，并标明可回测的预测口径。当用户要求计算或预测LTV、CLV、客户生命周期价值、顾客价值分层、复购价值或会员价值时使用；关键词：LTV、CLV、生命周期价值、客户价值、复购预测、留存预测、cohort队列。
+description: 根据餐饮门店订单或会员交易数据预测顾客生命周期价值（LTV/CLV），按队列与分层估算历史及未来贡献、复购与留存，并标明可回测的预测口径。当用户要求计算或预测LTV、CLV、客户生命周期价值、顾客价值分层、复购价值或会员价值时使用；关键词：LTV、CLV、生命周期价值、客户价值、复购预测、留存预测、cohort队列。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

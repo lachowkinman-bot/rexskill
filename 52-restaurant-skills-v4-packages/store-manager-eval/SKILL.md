@@ -1,6 +1,6 @@
 ---
 name: store-manager-eval
-description: Evaluates restaurant store managers against capability dimensions and builds targeted coaching plans from assessment scores or review records. Use when the user asks for 店长能力评估、店长评估、经理评估、店长考核、人才评估、多店管理中的店长辅导, or invokes store-manager-eval to score or compare managers, identify capability gaps, or set a 30/60/90-day improvement plan. Do not use for menu, ordering, weather, scheduling alone, or purely definitional questions about evaluation theory.
+description: Evaluates restaurant store managers against capability dimensions and builds targeted coaching plans from assessment scores or review records. Use when the user asks for 店长能力评估、店长评估、经理评估、店长考核、人才评估、多店管理中的店长辅导, or invokes store-manager-eval to score or compare managers, identify capability gaps, or set a 30/60/90-day improvement plan. Do not use for menu, ordering, weather, scheduling alone, or purely definitional questions about evaluation theory. 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

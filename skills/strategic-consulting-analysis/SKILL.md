@@ -1,6 +1,6 @@
 ---
 name: strategic-consulting-analysis
-description: Provides MBB-style strategic consulting analysis including industry research, competitive analysis, strategic planning and business-model design, with SWOT, Porter's five forces, PESTLE, value-chain, business-model canvas and balanced-scorecard frameworks for catering, hospitality, tourism, ecommerce, beauty, new retail and healthcare. Use when the user asks for 战略分析、行业研究、竞争分析、商业计划书、商业模式、SWOT、波特五力、PESTLE、价值链、平衡计分卡、战略规划, or mentions market entry, competitor benchmarking or a strategy report.
+description: Provides MBB-style strategic consulting analysis including industry research, competitive analysis, strategic planning and business-model design, with SWOT, Porter's five forces, PESTLE, value-chain, business-model canvas and balanced-scorecard frameworks for catering, hospitality, tourism, ecommerce, beauty, new retail and healthcare. Use when the user asks for 战略分析、行业研究、竞争分析、商业计划书、商业模式、SWOT、波特五力、PESTLE、价值链、平衡计分卡、战略规划, or mentions market entry, competitor benchmarking or a strategy report. 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

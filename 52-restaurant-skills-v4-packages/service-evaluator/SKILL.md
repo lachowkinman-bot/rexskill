@@ -1,6 +1,6 @@
 ---
 name: service-evaluator
-description: Evaluates restaurant staff service scripts and transcripts (greetings, ordering recommendations, check-backs, complaint handling, farewells), scoring each dimension with quoted evidence and rewrite suggestions. 当用户需要对餐饮员工话术、服务录音转写、迎宾点单话术或投诉处理话术进行评分、质检、复盘、改写辅导时使用。
+description: Evaluates restaurant staff service scripts and transcripts (greetings, ordering recommendations, check-backs, complaint handling, farewells), scoring each dimension with quoted evidence and rewrite suggestions. 当用户需要对餐饮员工话术、服务录音转写、迎宾点单话术或投诉处理话术进行评分、质检、复盘、改写辅导时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

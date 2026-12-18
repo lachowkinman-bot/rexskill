@@ -1,6 +1,6 @@
 ---
 name: region-performance-report
-description: 为连锁餐饮区域经理生成约10家门店的周度人效排名与经营周报，输出每店营业额除以在岗人数或总工时的人效、相对区域中位的差距和上周对比，避免跨口径误比。当用户要求区域经理周报、区域业绩汇报、多店人效排名、10家门店对比或区域经营汇总时使用。
+description: 为连锁餐饮区域经理生成约10家门店的周度人效排名与经营周报，输出每店营业额除以在岗人数或总工时的人效、相对区域中位的差距和上周对比，避免跨口径误比。当用户要求区域经理周报、区域业绩汇报、多店人效排名、10家门店对比或区域经营汇总时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

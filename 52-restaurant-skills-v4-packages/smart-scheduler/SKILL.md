@@ -1,6 +1,6 @@
 ---
 name: smart-scheduler
-description: 当用户提到排班、智能排班、排班优化、人员调度，或需要根据小时客流数据生成最优排班表、按精益运营思路排班时使用。适用于餐饮单店运营管理：根据小时客流与订单数据计算各时段所需人手、识别高峰与低谷，生成可执行的排班表（.xlsx/.docx）。触发词包括运行smart-scheduler、排班、根据小时客流数据生成最优排班表、精益运营。
+description: 当用户提到排班、智能排班、排班优化、人员调度，或需要根据小时客流数据生成最优排班表、按精益运营思路排班时使用。适用于餐饮单店运营管理：根据小时客流与订单数据计算各时段所需人手、识别高峰与低谷，生成可执行的排班表（.xlsx/.docx）。触发词包括运行smart-scheduler、排班、根据小时客流数据生成最优排班表、精益运营。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

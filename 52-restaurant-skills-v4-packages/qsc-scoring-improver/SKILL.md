@@ -1,6 +1,6 @@
 ---
 name: qsc-scoring-improver
-description: 餐饮门店质量、服务与清洁（QSC）检查评分与整改分析技能，能按门店、维度、关键项和扣分项生成可复核的评分结论。当用户提到QSC评分、全门店QSC检查、质量服务清洁检查、QSC报告、明厨亮灶检查扣分、卫生检查不及格，或上传QSC检查表要求算分、排名、找主要扣分项、做复检对比时使用。
+description: 餐饮门店质量、服务与清洁（QSC）检查评分与整改分析技能，能按门店、维度、关键项和扣分项生成可复核的评分结论。当用户提到QSC评分、全门店QSC检查、质量服务清洁检查、QSC报告、明厨亮灶检查扣分、卫生检查不及格，或上传QSC检查表要求算分、排名、找主要扣分项、做复检对比时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: training-plan-gen
-description: Generates editable new-employee onboarding training plans for a single restaurant store, including day-by-day schedules, trainer assignments, and assessment sign-off checklists in Word and Excel. Use when the user asks for 新员工入职培训计划、培训计划、训练计划、员工培训安排、培训体系设计或运行 training-plan-gen, for example to plan a new hire's first week, mentor pairing, or competency assessment.
+description: Generates editable new-employee onboarding training plans for a single restaurant store, including day-by-day schedules, trainer assignments, and assessment sign-off checklists in Word and Excel. Use when the user asks for 新员工入职培训计划、培训计划、训练计划、员工培训安排、培训体系设计或运行 training-plan-gen, for example to plan a new hire's first week, mentor pairing, or competency assessment. 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

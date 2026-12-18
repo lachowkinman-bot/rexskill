@@ -1,6 +1,6 @@
 ---
 name: city-intro-doc
-description: 城市介绍白模数据纪录片制作技能，可把任意中国城市做成代码渲染的 1080p 介绍片并生成封面图与许可清单(CREDITS.md)。Use when 用户要做城市介绍片或城市宣传片、数据可视化视频、白模风格短片、城市封面图，或给出参考视频要求参考片复现其风格时，即使没有说“白模”二字也适用。Do not use for 普通视频剪辑或拼接、家庭与旅行 vlog 剪辑、PPT 制作、单张海报设计，或与城市数据叙事无关的视频。
+description: 城市介绍白模数据纪录片制作技能，可把任意中国城市做成代码渲染的 1080p 介绍片并生成封面图与许可清单(CREDITS.md)。Use when 用户要做城市介绍片或城市宣传片、数据可视化视频、白模风格短片、城市封面图，或给出参考视频要求参考片复现其风格时，即使没有说“白模”二字也适用。Do not use for 普通视频剪辑或拼接、家庭与旅行 vlog 剪辑、PPT 制作、单张海报设计，或与城市数据叙事无关的视频。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

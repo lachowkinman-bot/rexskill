@@ -1,6 +1,6 @@
 ---
 name: promotion-roi-calculator
-description: 当用户需要评估餐饮门店促销活动是否值得、计算促销ROI、活动回报或促销效果，或判断满减、打折、买赠和平台活动带来的增量收入与增量毛利时使用。触发词包括促销ROI、ROI分析、活动回报、促销效果、促销活动效果评估。适用于已有活动期与可比基线期的收入、订单或毛利数据，并需判断继续、调整或停止的场景。
+description: 当用户需要评估餐饮门店促销活动是否值得、计算促销ROI、活动回报或促销效果，或判断满减、打折、买赠和平台活动带来的增量收入与增量毛利时使用。触发词包括促销ROI、ROI分析、活动回报、促销效果、促销活动效果评估。适用于已有活动期与可比基线期的收入、订单或毛利数据，并需判断继续、调整或停止的场景。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

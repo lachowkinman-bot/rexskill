@@ -1,6 +1,6 @@
 ---
 name: cashflow-warning-system
-description: 为餐饮门店提供现金流预警与短期改善分析，识别余额风险、到期支出峰值与回款滞后并给出分级预警和改善清单。当用户要求分析现金流、现金流预警、资金预警或财务预警，提到运行cashflow-warning-system、余额不足、应付到期、工资租金叠加或回款延迟时使用。
+description: 为餐饮门店提供现金流预警与短期改善分析，识别余额风险、到期支出峰值与回款滞后并给出分级预警和改善清单。当用户要求分析现金流、现金流预警、资金预警或财务预警，提到运行cashflow-warning-system、余额不足、应付到期、工资租金叠加或回款延迟时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

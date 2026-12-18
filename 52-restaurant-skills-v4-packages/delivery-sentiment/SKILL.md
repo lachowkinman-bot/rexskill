@@ -1,6 +1,6 @@
 ---
 name: delivery-sentiment
-description: 分析外卖平台评价与配送评价的情感趋势，按日期、平台和负面话题拆分正面率、负面率与平均评分，并对比最近窗口与之前等长窗口的变化。当用户要求分析外卖评价情感、配送评价情绪、差评趋势、外卖舆情变化或生成情感趋势报告时使用。触发词包括外卖评价、配送评价、外卖情绪、舆情分析、运行 delivery-sentiment。
+description: 分析外卖平台评价与配送评价的情感趋势，按日期、平台和负面话题拆分正面率、负面率与平均评分，并对比最近窗口与之前等长窗口的变化。当用户要求分析外卖评价情感、配送评价情绪、差评趋势、外卖舆情变化或生成情感趋势报告时使用。触发词包括外卖评价、配送评价、外卖情绪、舆情分析、运行 delivery-sentiment。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

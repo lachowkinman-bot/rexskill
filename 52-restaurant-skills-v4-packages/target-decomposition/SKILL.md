@@ -1,6 +1,6 @@
 ---
 name: target-decomposition
-description: 当用户需要把餐饮年度营业额、利润或综合KPI目标按门店、月份或品类分解、拆分并校验合计时使用，覆盖年度目标分解、KPI分解、指标分解、目标管理和多店目标拆分场景，产出可追踪的门店月度目标表与复盘清单。
+description: 当用户需要把餐饮年度营业额、利润或综合KPI目标按门店、月份或品类分解、拆分并校验合计时使用，覆盖年度目标分解、KPI分解、指标分解、目标管理和多店目标拆分场景，产出可追踪的门店月度目标表与复盘清单。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

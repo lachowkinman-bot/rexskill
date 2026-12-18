@@ -1,6 +1,6 @@
 ---
 name: skill-from-masters
-description: 用实践专家的真实案例创建或完善高质量技能：先找黄金案例与失败案例，归纳有效与无效模式，再用理论解释原因。当用户要"做一个 skill""创建技能""完善技能""从大师创建技能""基于真实案例做技能"或提到 skill from masters 时使用；也适用于已有技能需要按专家实战经验迭代的场景。
+description: 用实践专家的真实案例创建或完善高质量技能：先找黄金案例与失败案例，归纳有效与无效模式，再用理论解释原因。当用户要"做一个 skill""创建技能""完善技能""从大师创建技能""基于真实案例做技能"或提到 skill from masters 时使用；也适用于已有技能需要按专家实战经验迭代的场景。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

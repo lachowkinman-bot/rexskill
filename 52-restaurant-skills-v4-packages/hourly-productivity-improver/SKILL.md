@@ -1,6 +1,6 @@
 ---
 name: hourly-productivity-improver
-description: 面向餐饮门店工时与营业额数据的人效诊断：当用户提到人效优化、员工小时产出率、小时效率、时段效率或高峰时段产出，并要求按小时或班次计算产出、比较峰谷差异或改进排班时使用。适用于已有日期、时段、营业额与工时口径数据的分析；无工时口径时不做虚构排名。
+description: 面向餐饮门店工时与营业额数据的人效诊断：当用户提到人效优化、员工小时产出率、小时效率、时段效率或高峰时段产出，并要求按小时或班次计算产出、比较峰谷差异或改进排班时使用。适用于已有日期、时段、营业额与工时口径数据的分析；无工时口径时不做虚构排名。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

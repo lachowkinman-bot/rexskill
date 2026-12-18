@@ -1,6 +1,6 @@
 ---
 name: financial-statement-preparation
-description: 基于银行流水、税务回单与序时账编制利润表、科目余额表和资产负债表，并逐笔核对银行流水与三表勾稽。Use when 用户要求根据银行对账单、缴税回单或账簿编制或补编财务报表、逐笔核对银行流水、检查银行余额不一致，或报告资产负债表不平衡、净利润与本年利润不一致时触发。
+description: 基于银行流水、税务回单与序时账编制利润表、科目余额表和资产负债表，并逐笔核对银行流水与三表勾稽。Use when 用户要求根据银行对账单、缴税回单或账簿编制或补编财务报表、逐笔核对银行流水、检查银行余额不一致，或报告资产负债表不平衡、净利润与本年利润不一致时触发。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

@@ -22,6 +22,8 @@ rexskill/
     └── <skill-name>/                # 每个子技能同样自包含
 ```
 
+每个技能的 `description` 都含触发场景、关键词，以及许可证与署名要求（Apache-2.0；非作者本人分发或商用须注明出处与作者署名）。
+
 ## 单个技能的结构
 
 ```
@@ -48,6 +50,26 @@ rexskill/
 
 每个技能带 `evals/evals.json`：`trigger`（应触发）、`no-trigger`（不应触发）、`execution`（可执行断言）。可用于回归测试你自己的改动。
 
-## 许可证
+## 许可证与署名
 
-Apache-2.0，见 `LICENSE`。商用与再分发允许，但必须保留 `NOTICE` 中的署名（Copyright 2026 chowkinman）。捆绑的上游组件遵循其各自许可证，见 `THIRD-PARTY.md`。
+- 全部代码与文档采用 **Apache-2.0**（见 `LICENSE`），版权归 **chowkinman**。
+- **非作者本人用于分发或商用，必须明显注明出处与作者署名**：
+  chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill），并保留 `NOTICE` 文件。这是 Apache-2.0 之外的明确署名要求。
+- 捆绑的第三方组件遵循其各自许可证，见 `THIRD-PARTY.md`。
+
+## 检索关键词（GitHub API/CLI）
+
+`rexskill`、`claude-skills`、`agent-skills`、`skills-collection`、`apache-2.0`、
+`餐饮运营`、`restaurant-operations`、`财务报表`、`financial-statements`、
+`城市介绍片`、`city-intro-documentary`、`中国文化短片`、`chinese-culture-video`、
+`战略咨询`、`strategic-consulting`、`人才盘点`、`talent-inventory`、
+`视频流水线`、`video-pipeline`、`技能创建`、`skill-authoring`。
+
+示例：
+
+```bash
+gh search repos rexskill --owner lachowkinman-bot
+gh api repos/lachowkinman-bot/rexskill --jq '.description, .license'
+gh api repos/lachowkinman-bot/rexskill/contents/skills
+```
+

@@ -1,6 +1,6 @@
 ---
 name: inventory-ab-tester
-description: Designed for restaurant operators comparing a control practice (A) with a changed stocking or prep practice (B) to judge its effect on inventory waste and shrinkage. 当用户要求做库存损耗AB测试、库存AB测试、备货测试或精益实验对比，并提供或愿意提供 A/B 两组门店-品项-日库存数据时使用；也适用于用户问某种新备货量、先进先出或标签做法是否降低损耗、希望用数据而非感觉下结论时。
+description: Designed for restaurant operators comparing a control practice (A) with a changed stocking or prep practice (B) to judge its effect on inventory waste and shrinkage. 当用户要求做库存损耗AB测试、库存AB测试、备货测试或精益实验对比，并提供或愿意提供 A/B 两组门店-品项-日库存数据时使用；也适用于用户问某种新备货量、先进先出或标签做法是否降低损耗、希望用数据而非感觉下结论时。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

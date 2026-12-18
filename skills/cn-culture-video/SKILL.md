@@ -1,6 +1,6 @@
 ---
 name: cn-culture-video
-description: Produces Chinese-culture ink-and-pastel promo videos from public-domain material using Remotion, edge-tts narration and CC BY BGM. Use when the user asks for 中国文化短片、水墨粉彩、公版素材、Remotion 宣传片、选题评估 or 字幕时序 work — e.g. making a Dunhuang, Shanhaijing or heritage short, picking the next series topic, collecting or verifying PD assets, or fixing captions, covers and environment setup. Not applicable to ordinary video editing or effects packaging, vertical social-media clips, or commercial productions that require non-PD copyrighted material.
+description: Produces Chinese-culture ink-and-pastel promo videos from public-domain material using Remotion, edge-tts narration and CC BY BGM. Use when the user asks for 中国文化短片、水墨粉彩、公版素材、Remotion 宣传片、选题评估 or 字幕时序 work — e.g. making a Dunhuang, Shanhaijing or heritage short, picking the next series topic, collecting or verifying PD assets, or fixing captions, covers and environment setup. Not applicable to ordinary video editing or effects packaging, vertical social-media clips, or commercial productions that require non-PD copyrighted material. 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

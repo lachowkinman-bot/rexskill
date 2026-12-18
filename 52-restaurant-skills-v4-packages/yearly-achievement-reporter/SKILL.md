@@ -1,6 +1,6 @@
 ---
 name: yearly-achievement-reporter
-description: 帮助餐饮门店管理者与区域经理生成年度运营总结与年终业绩报告，统一口径汇总全年营收、订单、客单价、食材毛利、人效与坪效，输出指标表并标出异常月份以待门店核实根因。当用户要求年度总结、年度运营总结报告、年终报告、年度业绩或绩效回顾，或说运行 yearly-achievement-reporter 时使用。
+description: 帮助餐饮门店管理者与区域经理生成年度运营总结与年终业绩报告，统一口径汇总全年营收、订单、客单价、食材毛利、人效与坪效，输出指标表并标出异常月份以待门店核实根因。当用户要求年度总结、年度运营总结报告、年终报告、年度业绩或绩效回顾，或说运行 yearly-achievement-reporter 时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

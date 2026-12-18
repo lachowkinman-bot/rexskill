@@ -1,6 +1,6 @@
 ---
 name: price-sensitivity-analyzer
-description: Analyses restaurant menu price sensitivity from user-supplied item, price and quantity data, computing arc elasticity per dish. 当用户要求分析菜品价格敏感度、价格弹性、涨价或降价后销量变化，或评估菜单定价策略是否敏感时使用；触发关键词包括价格敏感、价格弹性、定价策略、菜单定价敏感度分析。适用于已有价格与销量数据、需要逐菜品比较不同价格点表现的餐饮场景；不适用于纯理论定义问答、点餐查询或没有数据的泛泛讨论。
+description: Analyses restaurant menu price sensitivity from user-supplied item, price and quantity data, computing arc elasticity per dish. 当用户要求分析菜品价格敏感度、价格弹性、涨价或降价后销量变化，或评估菜单定价策略是否敏感时使用；触发关键词包括价格敏感、价格弹性、定价策略、菜单定价敏感度分析。适用于已有价格与销量数据、需要逐菜品比较不同价格点表现的餐饮场景；不适用于纯理论定义问答、点餐查询或没有数据的泛泛讨论。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

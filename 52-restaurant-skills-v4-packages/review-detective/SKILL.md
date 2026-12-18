@@ -1,6 +1,6 @@
 ---
 name: review-detective
-description: 当用户需要分析餐厅差评、昨日差评或近期负面评价时使用：运行 review-detective、自动分析昨日差评关键词、评价分析、评论侦探、评价挖掘，或要求基于服务补救体系做差评关键词与主题归因并输出 .docx/.xlsx。不用于差评概念问答、好评营销文案、订位订餐或人效/库存等其他运营报表。
+description: 当用户需要分析餐厅差评、昨日差评或近期负面评价时使用：运行 review-detective、自动分析昨日差评关键词、评价分析、评论侦探、评价挖掘，或要求基于服务补救体系做差评关键词与主题归因并输出 .docx/.xlsx。不用于差评概念问答、好评营销文案、订位订餐或人效/库存等其他运营报表。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

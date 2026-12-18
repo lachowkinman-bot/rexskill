@@ -1,6 +1,6 @@
 ---
 name: video-factory
-description: Produces a finished narrated video (short, promo, or talking-head explainer) from a topic, script, or storyboard need. Use when the user asks to make a video, short video, promo, talking-head explainer, 口播视频, or 宣传短片, including requests such as “做一个口播视频” or “生成一支宣传短片”. For visually rich work with B-roll, charts, or stylized animation, use video-factory-pro instead; the two skills are mutually exclusive per task.
+description: Produces a finished narrated video (short, promo, or talking-head explainer) from a topic, script, or storyboard need. Use when the user asks to make a video, short video, promo, talking-head explainer, 口播视频, or 宣传短片, including requests such as “做一个口播视频” or “生成一支宣传短片”. For visually rich work with B-roll, charts, or stylized animation, use video-factory-pro instead; the two skills are mutually exclusive per task. 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

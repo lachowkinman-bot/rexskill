@@ -1,6 +1,6 @@
 ---
 name: industry-trend-reporter
-description: 餐饮行业趋势简报技能：基于门店自身数据与可溯源的外部行业资料，研判餐饮趋势并整理为趋势报告、行业分析或趋势简报（Markdown/JSON 摘要，可按模板整理为 docx/pptx/xlsx）。当用户要求做餐饮行业趋势报告、行业趋势分析、餐饮趋势研判、趋势对比、月度或季度趋势简报，或说运行 industry-trend-reporter 时使用。触发关键词包括行业趋势、趋势报告、餐饮趋势、餐饮行业趋势简报、行业分析。适用于餐饮门店管理者、区域经理与运营、战略创新岗位；只问定义概念，或与趋势无关的日常经营问题时不要使用。
+description: 餐饮行业趋势简报技能：基于门店自身数据与可溯源的外部行业资料，研判餐饮趋势并整理为趋势报告、行业分析或趋势简报（Markdown/JSON 摘要，可按模板整理为 docx/pptx/xlsx）。当用户要求做餐饮行业趋势报告、行业趋势分析、餐饮趋势研判、趋势对比、月度或季度趋势简报，或说运行 industry-trend-reporter 时使用。触发关键词包括行业趋势、趋势报告、餐饮趋势、餐饮行业趋势简报、行业分析。适用于餐饮门店管理者、区域经理与运营、战略创新岗位；只问定义概念，或与趋势无关的日常经营问题时不要使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: collaboration-audience-analyzer
-description: 计算餐饮跨界联名合作双方的顾客/会员客群重叠程度，给出重叠与独占人数、Jaccard 系数、重叠系数及联名定位建议。当用户提到联名受众、联名分析、合作分析、跨界营销联名、会员客群重叠，或要求比较两家门店或品牌的顾客名单有多少同一批人时使用；不适用于只问联名概念定义，或与客群无关的人效、库存等运营指标。
+description: 计算餐饮跨界联名合作双方的顾客/会员客群重叠程度，给出重叠与独占人数、Jaccard 系数、重叠系数及联名定位建议。当用户提到联名受众、联名分析、合作分析、跨界营销联名、会员客群重叠，或要求比较两家门店或品牌的顾客名单有多少同一批人时使用；不适用于只问联名概念定义，或与客群无关的人效、库存等运营指标。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

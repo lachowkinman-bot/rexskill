@@ -1,6 +1,6 @@
 ---
 name: repurchase-rate-diagnoser
-description: 诊断餐饮门店会员复购率下降、回头客减少或客户留存变差的原因，支持按月份、门店和渠道分解复购率变化并形成可验证的改进假设。当用户提到复购率下降、会员不复购、回头客变少、客户留存差、复购诊断、运行 repurchase-rate-diagnoser，或要求分析复购数据、对比两期复购表现并生成诊断报告时使用。
+description: 诊断餐饮门店会员复购率下降、回头客减少或客户留存变差的原因，支持按月份、门店和渠道分解复购率变化并形成可验证的改进假设。当用户提到复购率下降、会员不复购、回头客变少、客户留存差、复购诊断、运行 repurchase-rate-diagnoser，或要求分析复购数据、对比两期复购表现并生成诊断报告时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

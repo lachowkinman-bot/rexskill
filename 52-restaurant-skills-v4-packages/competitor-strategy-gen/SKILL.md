@@ -1,6 +1,6 @@
 ---
 name: competitor-strategy-gen
-description: 为餐饮门店制定竞争对手价格变动应对策略，比较自有与竞品同类菜品或套餐的价格、成本与销量差距。当用户提到竞品、竞争对手价格变动应对策略、竞争战略、竞争策略、对手策略、对手降价、对手涨价、策略生成或要求运行 competitor-strategy-gen 时使用。适用于同商圈竞品改价、新店开业抢客或连锁竞品促销时需要决定跟随、差异化或暂不跟随的门店管理者。
+description: 为餐饮门店制定竞争对手价格变动应对策略，比较自有与竞品同类菜品或套餐的价格、成本与销量差距。当用户提到竞品、竞争对手价格变动应对策略、竞争战略、竞争策略、对手策略、对手降价、对手涨价、策略生成或要求运行 competitor-strategy-gen 时使用。适用于同商圈竞品改价、新店开业抢客或连锁竞品促销时需要决定跟随、差异化或暂不跟随的门店管理者。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: recruitment-channel-compare
-description: 当用户要对比餐饮门店各招聘渠道的投递、面试、录用与入职效率，计算各渠道的面试转化率、整体入职转化率、单人入职成本或九十天留存表现，并判断哪个渠道更值得继续投入时使用本技能；适用于招聘渠道对比、渠道效率分析、招聘优化与招聘渠道复盘等场景。
+description: 当用户要对比餐饮门店各招聘渠道的投递、面试、录用与入职效率，计算各渠道的面试转化率、整体入职转化率、单人入职成本或九十天留存表现，并判断哪个渠道更值得继续投入时使用本技能；适用于招聘渠道对比、渠道效率分析、招聘优化与招聘渠道复盘等场景。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

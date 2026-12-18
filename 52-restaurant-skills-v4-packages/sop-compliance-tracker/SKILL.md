@@ -1,6 +1,6 @@
 ---
 name: sop-compliance-tracker
-description: 追踪并评分餐饮门店SOP合规与标准化检查结果，按门店和检查项汇总达标率并找出反复低于阈值的项。当用户要求做各门店SOP执行度分析、SOP合规追踪、标准化管理检查、上传检查记录对比门店或生成整改跟踪表时使用，关键词包括SOP、标准操作、合规追踪。
+description: 追踪并评分餐饮门店SOP合规与标准化检查结果，按门店和检查项汇总达标率并找出反复低于阈值的项。当用户要求做各门店SOP执行度分析、SOP合规追踪、标准化管理检查、上传检查记录对比门店或生成整改跟踪表时使用，关键词包括SOP、标准操作、合规追踪。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 

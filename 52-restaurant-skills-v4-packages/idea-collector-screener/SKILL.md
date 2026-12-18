@@ -1,6 +1,6 @@
 ---
 name: idea-collector-screener
-description: 员工创意金点子收集筛选助手，负责整理餐饮门店员工提交的创意、点子与改善建议并按影响、可行性、投入和风险筛选分级。当用户提出创意收集、点子筛选、创意筛选、员工金点子、合理化建议汇总，或要求对一批员工建议去重打分排序、决定采纳与试点时使用。
+description: 员工创意金点子收集筛选助手，负责整理餐饮门店员工提交的创意、点子与改善建议并按影响、可行性、投入和风险筛选分级。当用户提出创意收集、点子筛选、创意筛选、员工金点子、合理化建议汇总，或要求对一批员工建议去重打分排序、决定采纳与试点时使用。 协议 Apache-2.0；非作者本人分发或商用必须注明出处与作者署名：chowkinman（GitHub: lachowkinman-bot，https://github.com/lachowkinman-bot/rexskill）。
 license: Apache-2.0
 ---
 
